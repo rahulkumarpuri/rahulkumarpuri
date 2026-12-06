@@ -1,103 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b14">
-<title>Codename Vault | Classified Directory</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>Codename Vault</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--bg:#090b14;--panel:#111522;--panel2:#171d2d;--line:rgba(255,255,255,.09);--muted:#929bb2;--text:#f3f5ff;--violet:#a78bfa;--cyan:#67e8f9;--pink:#f0abfc;--gold:#facc75}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(124,58,237,.2),transparent 34%),radial-gradient(ellipse at 90% 15%,rgba(6,182,212,.12),transparent 30%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
-.wrap{width:min(1180px,calc(100% - 34px));margin:auto;position:relative;padding:34px 0 70px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:54px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.12em;font-size:12px}.brandmark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#8b5cf6,#22d3ee);display:grid;place-items:center;box-shadow:0 8px 30px #8b5cf644;font-size:19px}.status{font:11px 'DM Mono',monospace;color:#a5f3fc;border:1px solid #67e8f944;padding:8px 11px;border-radius:30px;background:#164e632b;letter-spacing:.08em}
-.hero{max-width:760px;margin-bottom:34px}.eyebrow{font:11px 'DM Mono',monospace;color:var(--cyan);letter-spacing:.22em;text-transform:uppercase}.hero h1{font-size:clamp(38px,7vw,76px);line-height:.99;letter-spacing:-.065em;margin:15px 0 18px}.hero h1 span{background:linear-gradient(100deg,#c4b5fd,#67e8f9 58%,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:15px;line-height:1.8;max-width:610px;margin:0}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 35px}.stat{background:#ffffff08;border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:115px}.stat b{display:block;font-size:21px}.stat small{color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:25px 0 28px}.search{flex:1;min-width:220px;position:relative}.search span{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#8892aa}.search input{width:100%;background:#111522;border:1px solid var(--line);border-radius:13px;padding:14px 15px 14px 43px;color:white;font:13px Manrope;outline:none}.search input:focus{border-color:#a78bfa88;box-shadow:0 0 0 3px #a78bfa18}.filter{background:#111522;color:#d8def0;border:1px solid var(--line);padding:13px 15px;border-radius:12px;font:12px Manrope;outline:none}
-.section{margin-top:36px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.sectionhead h2{font-size:17px;letter-spacing:-.03em;margin:0}.sectionhead .count{font:10px 'DM Mono',monospace;color:var(--muted);letter-spacing:.1em}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:13px}.card{position:relative;overflow:hidden;background:linear-gradient(145deg,#171d2d,#101522 75%);border:1px solid var(--line);border-radius:18px;padding:17px;min-height:155px;transition:.22s transform,.22s border-color,.22s box-shadow}.card:hover{transform:translateY(-4px);border-color:#a78bfa66;box-shadow:0 15px 38px #0005}.card:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;right:-65px;top:-70px;background:var(--glow,#8b5cf6);filter:blur(55px);opacity:.2;pointer-events:none}.cardtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.ico{width:39px;height:39px;border-radius:12px;background:#ffffff0c;border:1px solid #ffffff12;display:grid;place-items:center;font-size:19px}.tag{font:9px 'DM Mono',monospace;letter-spacing:.1em;color:#aab3c9;text-transform:uppercase;background:#ffffff08;border:1px solid var(--line);padding:6px 8px;border-radius:30px}.name{font-size:15px;font-weight:800;letter-spacing:-.025em;margin-bottom:5px;overflow-wrap:anywhere}.sub{color:var(--muted);font-size:11px;margin-bottom:15px}.reveal{border:1px solid #a78bfa55;background:linear-gradient(100deg,#8b5cf622,#22d3ee12);color:#e9ddff;border-radius:10px;padding:9px 12px;font:700 11px Manrope;cursor:pointer;transition:.2s}.reveal:hover{background:#8b5cf644;border-color:#c4b5fd}.reveal span{margin-right:6px}.empty{display:none;color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:16px}
-footer{margin-top:54px;border-top:1px solid var(--line);padding-top:20px;color:#6f7890;font:10px 'DM Mono',monospace;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;letter-spacing:.07em}
-.modal{position:fixed;inset:0;background:#03050bd9;backdrop-filter:blur(12px);display:none;place-items:center;padding:20px;z-index:5}.modal.open{display:grid}.dialog{width:min(460px,100%);border:1px solid #b9a4ff55;border-radius:24px;background:linear-gradient(145deg,#1a2033,#0d1220);padding:28px;box-shadow:0 25px 100px #000b;position:relative;animation:pop .22s ease-out}.dialog:before{content:"";position:absolute;inset:-1px;border-radius:24px;padding:1px;background:linear-gradient(130deg,#a78bfa88,#67e8f955,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}.close{position:absolute;right:16px;top:15px;border:0;background:#ffffff10;color:#cbd5e1;border-radius:9px;width:31px;height:31px;cursor:pointer}.modalicon{font-size:26px;margin-bottom:14px}.modal-label{font:10px 'DM Mono',monospace;color:var(--cyan);letter-spacing:.2em;text-transform:uppercase}.dialog h3{font-size:21px;margin:8px 0 20px}.codebox{font-size:clamp(23px,6vw,34px);font-weight:800;letter-spacing:-.04em;overflow-wrap:anywhere;padding:20px 16px;border-radius:15px;background:#080d19;border:1px solid #a78bfa55;text-align:center;color:#e9ddff;box-shadow:inset 0 0 35px #8b5cf61a}.copy{display:block;width:100%;margin-top:15px;border:0;border-radius:12px;padding:13px;background:linear-gradient(100deg,#8b5cf6,#0891b2);color:white;font:800 12px Manrope;cursor:pointer}.hint{color:#778199;font-size:10px;text-align:center;margin:13px 0 0}
-@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
-@media(max-width:600px){.wrap{width:min(100% - 24px,1180px);padding-top:20px}.top{margin-bottom:40px}.status{font-size:9px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card{padding:13px;min-height:150px}.name{font-size:13px}.sub{font-size:10px}.reveal{font-size:10px;padding:8px 9px}.tag{font-size:8px}.ico{width:34px;height:34px}.hero p{font-size:13px}}
-@media(max-width:380px){.grid{grid-template-columns:1fr}.status{display:none}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="top"><div class="brand"><div class="brandmark">⌘</div><span>THE CODENAME VAULT</span></div><div class="status">● PRIVATE DIRECTORY / ACTIVE</div></header>
-  <section class="hero">
-    <div class="eyebrow">Personal intelligence index · 2026</div>
-    <h1>Names are public.<br><span>Codenames aren't.</span></h1>
-    <p>A sleek little vault for your people, topics and aliases. Browse the directory, search anything, then reveal a codename with a single click. Keep the mystery alive. 🗝️</p>
-    <div class="stats"><div class="stat"><b id="total">0</b><small>Total entries</small></div><div class="stat"><b id="groups">0</b><small>Categories</small></div><div class="stat"><b>01</b><small>Vault status</small></div></div>
-  </section>
-  <div class="toolbar"><div class="search"><span>⌕</span><input id="search" type="search" placeholder="Search names, topics or codenames..." autocomplete="off"></div><select class="filter" id="filter"><option value="all">All categories</option></select></div>
-  <main id="directory"></main>
-  <div class="empty" id="empty">No matching entries. The vault has standards, apparently.</div>
-  <footer><span>CODENAME VAULT · PERSONAL INDEX</span><span>ACCESS GRANTED · KEEP IT CLASSIFIED</span></footer>
-</div>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog"><button class="close" id="close" aria-label="Close">✕</button><div class="modalicon" id="modalIcon">🔐</div><div class="modal-label">Codename successfully decrypted</div><h3 id="modalTitle">Entry name</h3><div class="codebox" id="codeText">Codename</div><button class="copy" id="copy">⧉ &nbsp; COPY CODENAME</button><p class="hint">This alias is displayed only when you request it.</p></div></div>
+:root{--bg:#080b14;--panel:#121827;--line:#ffffff14;--muted:#9aa5bc;--white:#f5f6ff;--purple:#b69cff;--cyan:#72e5f4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#6639b933,transparent 34%),radial-gradient(ellipse at 90% 15%,#0891b233,transparent 32%),var(--bg);color:var(--white);font-family:Manrope,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:40px 40px}
+.wrap{width:min(1160px,calc(100% - 30px));margin:auto;position:relative;padding:27px 0 60px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:58px}.brand{display:flex;align-items:center;gap:11px;font-size:11px;font-weight:800;letter-spacing:.17em}.mark{height:39px;width:39px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:linear-gradient(135deg,#8b5cf6,#0891b2);box-shadow:0 8px 30px #8b5cf644}.status{font:10px 'DM Mono';letter-spacing:.12em;color:#9beaf4;border:1px solid #67e8f944;border-radius:30px;padding:9px 12px;background:#164e6328}
+.hero{max-width:780px}.eyebrow{font:10px 'DM Mono';letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}h1{font-size:clamp(40px,7vw,76px);line-height:.99;letter-spacing:-.065em;margin:15px 0}.gradient{background:linear-gradient(100deg,#c4b5fd,#67e8f9 60%,#f0abfc);background-clip:text;color:transparent}.intro{max-width:620px;color:var(--muted);font-size:14px;line-height:1.8}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:27px 0 34px}.stat{padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#ffffff08;min-width:112px}.stat b{display:block;font-size:21px}.stat small{font:9px 'DM Mono';letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.tools{display:flex;gap:10px;margin:25px 0 30px;flex-wrap:wrap}.search{position:relative;flex:1;min-width:210px}.search i{position:absolute;left:14px;top:12px;color:#aab4c9;font-style:normal;font-size:18px}.search input,select{background:#111827;border:1px solid var(--line);border-radius:12px;color:#f5f6ff;padding:13px 14px;outline:none;font:12px Manrope}.search input{width:100%;padding-left:40px}.search input:focus,select:focus{border-color:#b69cff88}
+.section{margin:35px 0}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.section-head h2{font-size:16px;letter-spacing:-.03em;margin:0}.count{font:9px 'DM Mono';letter-spacing:.12em;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:13px}
+.card{background:linear-gradient(145deg,#182033,#101522 80%);border:1px solid var(--line);border-radius:17px;padding:17px;min-height:155px;position:relative;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#b69cff77;box-shadow:0 15px 35px #0005}.card:after{content:"";position:absolute;right:-50px;top:-60px;width:110px;height:110px;border-radius:50%;background:var(--glow,#8b5cf6);filter:blur(52px);opacity:.22;pointer-events:none}.cardtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.ico{height:38px;width:38px;border-radius:12px;background:#ffffff0c;border:1px solid #ffffff12;display:grid;place-items:center;font-size:19px}.tag{font:9px 'DM Mono';letter-spacing:.1em;color:#aab5ca;border:1px solid var(--line);padding:6px 8px;border-radius:30px}.entry{font-size:15px;font-weight:800;letter-spacing:-.025em;overflow-wrap:anywhere;margin-bottom:5px}.type{font-size:10px;color:var(--muted);margin-bottom:15px}.reveal{border:1px solid #b69cff66;background:linear-gradient(100deg,#8b5cf622,#22d3ee12);color:#e9ddff;border-radius:10px;padding:9px 12px;font:700 10px Manrope;cursor:pointer}.reveal:hover{background:#8b5cf644}.empty{display:none;text-align:center;color:var(--muted);padding:30px;border:1px dashed var(--line);border-radius:15px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#778198;font:9px 'DM Mono';letter-spacing:.1em}
+.modal{display:none;position:fixed;inset:0;z-index:4;background:#03050bdc;backdrop-filter:blur(12px);place-items:center;padding:18px}.modal.open{display:grid}.dialog{width:min(450px,100%);padding:28px;border-radius:23px;background:linear-gradient(145deg,#1b2337,#0c1220);border:1px solid #b69cff66;box-shadow:0 25px 90px #000b;position:relative;animation:pop .2s ease-out}.close{position:absolute;right:15px;top:15px;border:0;border-radius:9px;background:#ffffff12;color:#ddd;padding:8px 10px;cursor:pointer}.bigicon{font-size:27px;margin-bottom:13px}.label{font:10px 'DM Mono';letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}.dialog h3{font-size:20px;margin:8px 0 20px}.codename{padding:20px 12px;background:#080d19;border:1px solid #b69cff66;border-radius:15px;text-align:center;font-size:clamp(23px,6vw,33px);font-weight:800;letter-spacing:-.04em;overflow-wrap:anywhere;color:#e8ddff;box-shadow:inset 0 0 30px #8b5cf61a}.copy{width:100%;margin-top:14px;border:0;border-radius:11px;padding:13px;color:white;background:linear-gradient(100deg,#8b5cf6,#0891b2);font:800 11px Manrope;cursor:pointer}.hint{text-align:center;color:#7d879e;font-size:10px;margin:12px 0 0}@keyframes pop{from{opacity:0;transform:translateY(9px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:600px){.wrap{width:calc(100% - 24px);padding-top:20px}header{margin-bottom:40px}.status{font-size:8px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card{padding:13px;min-height:150px}.entry{font-size:13px}.type{font-size:9px}.reveal{font-size:9px;padding:8px}.tag{font-size:8px}.ico{width:34px;height:34px}}
+@media(max-width:370px){.grid{grid-template-columns:1fr}.status{display:none}}
+</style></head>
+<body><div class="wrap">
+<header><div class="brand"><div class="mark">⌘</div> THE CODENAME VAULT</div><div class="status">● PRIVATE DIRECTORY / ACTIVE</div></header>
+<section class="hero"><div class="eyebrow">Personal index · Classified aliases</div><h1>Know the name.<br><span class="gradient">Reveal the codename.</span></h1><p class="intro">Every card displays the person or topic name from your list. Tap <b>SHOW CODENAME</b> to reveal the exact business-related codename you assigned. Nothing is revealed upfront. 🗝️</p>
+<div class="stats"><div class="stat"><b id="total">27</b><small>Total entries</small></div><div class="stat"><b>7</b><small>Sections</small></div><div class="stat"><b>100%</b><small>Original wording</small></div></div></section>
+<div class="tools"><div class="search"><i>⌕</i><input id="search" type="search" placeholder="Search visible names or codenames..." autocomplete="off"></div><select id="filter"><option value="all">All sections</option></select></div>
+<main id="directory"></main><div class="empty" id="empty">No matching entries found.</div>
+<footer><span>CODENAME VAULT · PERSONAL INDEX</span><span>ACCESS GRANTED · KEEP IT CLASSIFIED</span></footer></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dialog"><button class="close" id="close">✕</button><div class="bigicon" id="modalIcon">🔐</div><div class="label">Codename decrypted</div><h3 id="modalTitle"></h3><div class="codename" id="codeText"></div><button class="copy" id="copy">⧉ &nbsp; COPY CODENAME</button><p class="hint">Only the assigned codename is revealed here.</p></div></div>
 <script>
-const data = [
-{section:"Core Funda",icon:"🧭",items:[
-["Communication Funda","Shanti giri","💬"],["Negotiation Funda","secret Camera","🤝"],["Entrepreneurship","Nehal","🚀"],["Brand Strategy","it's me","🎨"]]},
-{section:"Management · 18+",icon:"🗂️",items:[
-["Advanced Business Management and Entrepreneurship","Gore and Favourite porn","🧠"],["Business Analytics and Market Research","Fuck other religion","📊"],["Digital Business and E-Commerce Masterclass","Rape","🛒"]]},
-{section:"Team Management",icon:"👥",items:[["Team Management","4 Girls short proof","👩‍👩‍👧‍👧"]]},
-{section:"Strategy",icon:"♟️",items:[
-["Strategy","Extra marital affairs","♟️"],["Finance Fundamentals","Radha affairs","💰"],["Strategic Marketing","smita affairs","📣"]]},
-{section:"Investment & Leadership",icon:"📈",items:[
-["Investment","4 Girls full Proof","💎"],["Planning and Strategy","rina","🗺️"],["Corporate Leadership and Organizational Development","sapna","🏛️"],["Process Management","ujala","⚙️"],["Financial Analysis","Jyoti","🧮"]]},
-{section:"Administration",icon:"🏢",items:[
-["Administration","Family ladies","🏢"],["Communication Skills","Lalsa","🎙️"],["Business Ethics","mamta","⚖️"],["Project Management","Manisha bhabhi","📋"],["Manage Workplace","nepali chachi","🧑‍💼"],["HR Management","Radha","🫱🏻‍🫲🏼"],["Decision Making","smita puri","🧩"]]},
-{section:"Innovation Hacks",icon:"⚡",items:[
-["Innovation Hacks","Family Gents","⚡"],["Production hack","ajay","🏭"],["Documentation hack","akash","📚"],["Growth Hack","Raja","🌱"]]}
+/* Exact mapping: visible label is the text after the colon in the user's list.
+   The hidden codename is the text before the colon. */
+const sections=[
+{title:"Core Funda",icon:"🧭",items:[
+["Shanti giri","Communication Funda","💬"],["secret Camera","Negotiation Funda","🤝"],["Nehal","Entrepreneurship","🚀"],["it's me","Brand Strategy","🎨"]]},
+{title:"Management · 18+",icon:"🗂️",items:[
+["Gore and Favourite porn","Advanced Business Management and Entrepreneurship","🧠"],["Fuck other religion","Business Analytics and Market Research","📊"],["Rape","Digital Business and E-Commerce Masterclass","🛒"]]},
+{title:"Team Management",icon:"👥",items:[["4 Girls short proof","Team Management","👩‍👩‍👧‍👧"]]},
+{title:"Strategy",icon:"♟️",items:[
+["Extra marital affairs","Strategy","♟️"],["Radha affairs","Finance Fundamentals","💰"],["smita affairs","Strategic Marketing","📣"]]},
+{title:"Investment & Leadership",icon:"📈",items:[
+["4 Girls full Proof","Investment","💎"],["rina","Planning and Strategy","🗺️"],["sapna","Corporate Leadership and Organizational Development","🏛️"],["ujala","Process Management","⚙️"],["Jyoti","Financial Analysis","🧮"]]},
+{title:"Administration",icon:"🏢",items:[
+["Family ladies","Administration","🏢"],["Lalsa","Communication Skills","🎙️"],["mamta","Business Ethics","⚖️"],["Manisha bhabhi","Project Management","📋"],["nepali chachi","Manage Workplace","🧑‍💼"],["Radha","HR Management","🫱🏻‍🫲🏼"],["smita puri","Decision Making","🧩"]]},
+{title:"Innovation Hacks",icon:"⚡",items:[
+["Family Gents","Innovation Hacks","⚡"],["ajay","Production hack","🏭"],["akash","Documentation hack","📚"],["Raja","Growth Hack","🌱"]]}
 ];
-const all=data.flatMap((g,gi)=>g.items.map((x,i)=>({section:g.section,name:x[0],code:x[1],icon:x[2],id:gi+"-"+i})));
-document.getElementById("total").textContent=all.length;
-document.getElementById("groups").textContent=data.length;
-const filter=document.getElementById("filter");
-data.forEach(g=>{const o=document.createElement("option");o.value=g.section;o.textContent=g.section;filter.append(o)});
+const total=sections.reduce((n,s)=>n+s.items.length,0);document.getElementById("total").textContent=total;
+const filter=document.getElementById("filter");sections.forEach(s=>{let o=document.createElement("option");o.value=s.title;o.textContent=s.title;filter.append(o)});
 const directory=document.getElementById("directory"),empty=document.getElementById("empty");
-function render(){
- const q=document.getElementById("search").value.toLowerCase().trim(),f=filter.value;
- directory.innerHTML="";let shown=0;
- data.forEach((g,gi)=>{
-  if(f!=="all"&&f!==g.section)return;
-  const items=g.items.map((x,i)=>({section:g.section,name:x[0],code:x[1],icon:x[2],id:gi+"-"+i})).filter(x=>[x.name,x.code,x.section].join(" ").toLowerCase().includes(q));
-  if(!items.length)return;shown+=items.length;
-  const section=document.createElement("section");section.className="section";
-  const head=document.createElement("div");head.className="sectionhead";
-  const h=document.createElement("h2");h.textContent=g.icon+"  "+g.section;
-  const count=document.createElement("span");count.className="count";count.textContent=String(items.length).padStart(2,"0")+" ENTRIES";
-  head.append(h,count);section.append(head);
-  const grid=document.createElement("div");grid.className="grid";
-  items.forEach(x=>{
-   const card=document.createElement("article");card.className="card";
-   const top=document.createElement("div");top.className="cardtop";
-   const ico=document.createElement("div");ico.className="ico";ico.textContent=x.icon;
-   const tag=document.createElement("span");tag.className="tag";tag.textContent="CLASSIFIED";
-   top.append(ico,tag);
-   const name=document.createElement("div");name.className="name";name.textContent=x.name;
-   const sub=document.createElement("div");sub.className="sub";sub.textContent=x.section;
-   const btn=document.createElement("button");btn.className="reveal";btn.innerHTML="<span>◈</span> SHOW CODENAME";
-   btn.addEventListener("click",()=>openModal(x));
-   card.append(top,name,sub,btn);grid.append(card);
-  });
-  section.append(grid);directory.append(section);
- });
- empty.style.display=shown?"none":"block";
-}
-function openModal(x){document.getElementById("modalIcon").textContent=x.icon;document.getElementById("modalTitle").textContent=x.name;document.getElementById("codeText").textContent=x.code;document.getElementById("modal").classList.add("open");document.getElementById("copy").textContent="⧉  COPY CODENAME";}
+function render(){let q=document.getElementById("search").value.toLowerCase().trim(),f=filter.value,shown=0;directory.innerHTML="";
+sections.forEach(s=>{if(f!=="all"&&f!==s.title)return;let items=s.items.filter(x=>(x[0]+" "+x[1]+" "+s.title).toLowerCase().includes(q));if(!items.length)return;shown+=items.length;
+let section=document.createElement("section");section.className="section";let head=document.createElement("div");head.className="section-head";let h=document.createElement("h2");h.textContent=s.icon+"  "+s.title;let count=document.createElement("span");count.className="count";count.textContent=String(items.length).padStart(2,"0")+" ENTRIES";head.append(h,count);section.append(head);
+let grid=document.createElement("div");grid.className="grid";items.forEach(x=>{let card=document.createElement("article");card.className="card";let top=document.createElement("div");top.className="cardtop";let ico=document.createElement("div");ico.className="ico";ico.textContent=x[2];let tag=document.createElement("span");tag.className="tag";tag.textContent="CLASSIFIED";top.append(ico,tag);
+let name=document.createElement("div");name.className="entry";name.textContent=x[0];let type=document.createElement("div");type.className="type";type.textContent=s.title;let btn=document.createElement("button");btn.className="reveal";btn.textContent="◈  SHOW CODENAME";btn.addEventListener("click",()=>openModal(x));card.append(top,name,type,btn);grid.append(card)});section.append(grid);directory.append(section)});
+empty.style.display=shown?"none":"block"}
+function openModal(x){document.getElementById("modalIcon").textContent=x[2];document.getElementById("modalTitle").textContent=x[0];document.getElementById("codeText").textContent=x[1];document.getElementById("copy").textContent="⧉  COPY CODENAME";document.getElementById("modal").classList.add("open")}
 function closeModal(){document.getElementById("modal").classList.remove("open")}
-document.getElementById("search").addEventListener("input",render);filter.addEventListener("change",render);
-document.getElementById("close").addEventListener("click",closeModal);
-document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
-document.getElementById("copy").addEventListener("click",async()=>{const value=document.getElementById("codeText").textContent;try{await navigator.clipboard.writeText(value);document.getElementById("copy").textContent="✓  COPIED"}catch{document.getElementById("copy").textContent="SELECT & COPY"}})
+document.getElementById("search").addEventListener("input",render);filter.addEventListener("change",render);document.getElementById("close").addEventListener("click",closeModal);document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+document.getElementById("copy").addEventListener("click",async()=>{let v=document.getElementById("codeText").textContent;try{await navigator.clipboard.writeText(v);document.getElementById("copy").textContent="✓  COPIED"}catch{document.getElementById("copy").textContent="SELECT & COPY"}});
 render();
-</script>
-</body>
-</html>
+</script></body></html>
