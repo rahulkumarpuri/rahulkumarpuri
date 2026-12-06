@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CODENAME ATLAS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#070b16;--panel:rgba(20,28,52,.65);--line:rgba(120,150,255,.18);--tx:#e8ecfb;--mu:#8e9bc4;--ac:#6ee7ff;--ac2:#8b7bff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#070b16}}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(900px 500px at 85% -10%,rgba(139,123,255,.22),transparent),radial-gradient(700px 400px at 0% 10%,rgba(110,231,255,.12),transparent),var(--bg);color:var(--tx);font-family:Manrope,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.18;pointer-events:none;mask-image:linear-gradient(#000,transparent 70%)}
+.wrap{position:relative;max-width:1180px;margin:0 auto;padding:0 18px 60px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 0;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.18em;font-size:14px}
+.status{font:600 11px 'JetBrains Mono',monospace;color:var(--ac);display:flex;align-items:center;gap:8px}
+.status i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80}
+h1{font-size:clamp(32px,7vw,64px);line-height:1.05;margin:36px 0 12px;font-weight:800;letter-spacing:-.02em;max-width:12em}
+.sub{color:var(--mu);max-width:36em;margin:0 0 26px;line-height:1.55}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px;backdrop-filter:blur(12px);min-width:110px}
+.stat b{display:block;font-size:26px;font-weight:800}.stat span{color:var(--mu);font-size:12px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;padding:10px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+.search{flex:1 1 260px;position:relative}
+.search input,select{width:100%;height:48px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--tx);font:inherit;padding:0 16px;outline:none;transition:.2s}
+.search input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(110,231,255,.15)}
+select{width:auto;flex:0 1 200px;min-width:150px}
+select option{background:#101830}
+.col{margin-top:34px}
+.col h2{display:flex;align-items:baseline;gap:12px;font-size:20px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.col h2 small{font:600 12px 'JetBrains Mono',monospace;color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;backdrop-filter:blur(12px);transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);border-color:rgba(110,231,255,.5);box-shadow:0 12px 40px -12px rgba(110,231,255,.25)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(139,123,255,.35),rgba(110,231,255,.2));border:1px solid var(--line)}
+.ico svg{width:24px;height:24px;stroke:var(--ac);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tag{font:600 10px 'JetBrains Mono',monospace;color:var(--mu);border:1px solid var(--line);border-radius:99px;padding:3px 8px}
+.name{font-size:19px;font-weight:700;word-break:break-word;min-height:1.3em}
+.badge{font:600 11px 'JetBrains Mono',monospace;color:var(--ac2)}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.show{margin-top:auto;height:46px;border:0;border-radius:11px;font-weight:800;letter-spacing:.06em;font-size:13px;color:#06101f;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:transform .1s,box-shadow .2s}
+.show:hover{box-shadow:0 0 22px rgba(110,231,255,.35)}.show:active{transform:scale(.97)}
+button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.empty{text-align:center;color:var(--mu);padding:60px 10px;border:1px dashed var(--line);border-radius:16px;margin-top:30px}
+.ov{position:fixed;inset:0;background:rgba(3,6,14,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.ov.on{display:flex;animation:f .2s}
+.modal{width:100%;max-width:520px;max-height:90vh;overflow:auto;background:#0d1530;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:u .25s ease}
+@keyframes f{from{opacity:0}}@keyframes u{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.mh .st{font:600 11px 'JetBrains Mono',monospace;color:var(--ac)}
+.x,.back{background:none;border:1px solid var(--line);color:var(--tx);border-radius:10px;height:40px;min-width:40px;padding:0 12px}
+.mt{font-size:26px;font-weight:800;margin:6px 0 16px;word-break:break-word}
+.lbl{font:600 11px 'JetBrains Mono',monospace;color:var(--mu);margin:16px 0 6px}
+.val{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(110,231,255,.06);border:1px solid var(--line);border-radius:12px;padding:12px 14px;animation:f .35s}
+.val.cn{font-size:22px;font-weight:800;background:linear-gradient(90deg,rgba(110,231,255,.14),rgba(139,123,255,.14))}
+.val.p{font:400 14px 'JetBrains Mono',monospace;color:var(--ac)}
+.val span{word-break:break-word;min-width:0}
+.cp{flex:none;height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);font-size:12px;font-weight:700}
+.opt{display:block;width:100%;text-align:left;margin-bottom:10px;height:56px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--tx);font-weight:700;font-size:16px;transition:.2s}
+.opt:hover{border-color:var(--ac);transform:translateX(3px)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#142048;border:1px solid var(--ac);padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo">CODENAME ATLAS</div><div class="status"><i></i>CLASSIFIED INDEX / ONLINE</div></nav>
+<h1>One identity. Every codename.</h1>
+<p class="sub">A private index of identities, codenames and classified directory paths.</p>
+<div class="stats" id="stats"></div>
+<div class="tools">
+<div class="search"><input id="q" type="search" placeholder="Search names, codenames or paths" autocomplete="off" aria-label="Search"></div>
+<select id="f" aria-label="Collection filter"></select>
+</div>
+<main id="dir"></main>
+</div>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
+<div id="toast"></div>
+<script>
+const collections=[
+{name:"Girls",identities:[
+{name:"Shanti giri",codenames:[{value:"Communication Funda",directories:["/Communication Funda"]}]},
+{name:"Radha",codenames:[{value:"Radha affairs",directories:["/Strategy/Finance Fundamentals"]},{value:"HR management",directories:["/Administration/HR management"]}]},
+{name:"Smita",codenames:[{value:"smita affairs",directories:["/Strategy/Strategic Marketing"]},{value:"smita puri",directories:["/Administration/Decision Making"]}]},
+{name:"rina",codenames:[{value:"rina",directories:["/Investment/Planning and Strategy"]}]},
+{name:"sapna",codenames:[{value:"sapna",directories:["/Investment/Corporate Leadership","/Investment/Organizational Development"]}]},
+{name:"ujala",codenames:[{value:"ujala",directories:["/Investment/Process Management"]}]},
+{name:"Jyoti",codenames:[{value:"Jyoti",directories:["/Investment/Financial Analysis"]}]},
+{name:"Lalsa",codenames:[{value:"Lalsa",directories:["/Administration/Communication Skills"]}]},
+{name:"mamta",codenames:[{value:"mamta",directories:["/Administration/Business Ethics"]}]},
+{name:"Manisha bhabhi",codenames:[{value:"Manisha bhabhi",directories:["/Administration/Project Management"]}]},
+{name:"nepali chachi",codenames:[{value:"nepali chachi",directories:["/Administration/Manage Workplace"]}]}]},
+{name:"Boys",identities:[
+{name:"ajay",codenames:[{value:"ajay",directories:["/Innovation Hacks/Production hack"]}]},
+{name:"akash",codenames:[{value:"akash",directories:["/Innovation Hacks/Documentation hack"]}]},
+{name:"Raja",codenames:[{value:"Raja",directories:["/Innovation Hacks/Growth Hack"]}]},
+{name:"Nehal",codenames:[{value:"Entrepreneurship",directories:["/Entrepreneurship"]}]}]},
+{name:"Me",identities:[
+{name:"it's me",codenames:[{value:"Brand Strategy",directories:["/Brand Strategy"]}]}]},
+{name:"Others",identities:[
+{name:"secret Camera",codenames:[{value:"Negotiation Funda",directories:["/Negotiation Funda"]}]},
+{name:"4 Girls short proof",codenames:[{value:"Team Management",directories:["/Team Management"]}]},
+{name:"18+",codenames:[{value:"Management",directories:["/Management"]}]},
+{name:"4 Girls full Proof",codenames:[{value:"Investment",directories:["/Investment"]}]}]}
+];
+const P=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
+const ICON={
+Girls:P('<path d="M3 8l4 3 5-6 5 6 4-3-2 10H5z"/>'),
+Boys:P('<path d="M12 3l8 3v6c0 4.5-3.4 7.7-8 9-4.6-1.3-8-4.5-8-9V6z"/>'),
+Me:P('<path d="M12 4c-3 0-5 2-5 5v3M12 4c3 0 5 2 5 5v6M9 20c0-3 0-5 0-8a3 3 0 016 0c0 3 0 5-1 8M5 14v2"/>'),
+Others:P('<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>'),
+cam:P('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),
+age:P('<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>'),
+group:P('<circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c0-3.5 3-5 6-5s6 1.5 6 5M15 15c3 0 6 1 6 4"/>')};
+const iconFor=(c,i)=>i.name==="secret Camera"?ICON.cam:i.name==="18+"?ICON.age:/^4 Girls/.test(i.name)?ICON.group:ICON[c];
+const $=s=>document.querySelector(s);
+const norm=s=>s.toLowerCase().replace(/\s+/g,' ').trim();
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ids=collections.flatMap(c=>c.identities);
+$('#stats').innerHTML=[[ids.length,'Identities'],[ids.reduce((n,i)=>n+i.codenames.length,0),'Codenames'],[collections.length,'Collections']].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+$('#f').innerHTML=['All Collections',...collections.map(c=>c.name)].map(n=>`<option>${n}</option>`).join('');
+function matches(i,q){if(!q)return true;const hay=[i.name,...i.codenames.flatMap(c=>[c.value,...c.directories])];return hay.some(h=>norm(h).includes(q))}
+function render(){
+ const q=norm($('#q').value),f=$('#f').value;let out='',any=false;
+ collections.forEach(c=>{
+  if(f!=='All Collections'&&f!==c.name)return;
+  const list=c.identities.filter(i=>matches(i,q));if(!list.length)return;any=true;
+  out+=`<section class="col"><h2>${c.name}<small>${list.length} ${list.length===1?'identity':'identities'}</small></h2><div class="grid">`+
+  list.map(i=>`<article class="card"><div class="top"><div class="ico">${iconFor(c.name,i)}</div><span class="tag">CLASSIFIED</span></div><div class="name">${esc(i.name)}</div>${i.codenames.length>1?`<div class="badge">${i.codenames.length} CODENAMES</div>`:''}<button class="show" data-id="${esc(i.name)}">SHOW CODENAME</button></article>`).join('')+`</div></section>`;
+ });
+ $('#dir').innerHTML=any?out:`<div class="empty"><b>No matching identities</b><p>Try a different name, codename or path, or switch to All Collections.</p></div>`;
+}
+const cpBtn=t=>`<button class="cp" data-copy="${esc(t)}">Copy</button>`;
+function open(name,pick){
+ const i=ids.find(x=>x.name===name),m=$('#modal');
+ const head=(back)=>`<div class="mh">${back?'<button class="back" data-act="back">&larr; Back</button>':'<span class="st">DECLASSIFIED FILE</span>'}<button class="x" data-act="close" aria-label="Close">&times;</button></div><div class="mt">${esc(i.name)}</div>`;
+ if(i.codenames.length>1&&pick==null){
+  m.innerHTML=head(false)+`<div class="lbl">SELECT A CODENAME</div>`+i.codenames.map((c,k)=>`<button class="opt" data-pick="${k}">${esc(c.value)}</button>`).join('');
+ }else{
+  const c=i.codenames[pick||0];
+  m.innerHTML=head(i.codenames.length>1)+`<div class="lbl">CODENAME</div><div class="val cn"><span>${esc(c.value)}</span>${cpBtn(c.value)}</div><div class="lbl">DIRECTORY PATH${c.directories.length>1?'S':''}</div>`+c.directories.map(d=>`<div class="val p" style="margin-bottom:8px"><span>${esc(d)}</span>${cpBtn(d)}</div>`).join('');
+ }
+ m.dataset.id=name;$('#ov').classList.add('on');
+}
+const close=()=>$('#ov').classList.remove('on');
+$('#dir').addEventListener('click',e=>{const b=e.target.closest('.show');if(b)open(b.dataset.id)});
+$('#modal').addEventListener('click',async e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.act==='close')close();
+ if(t.dataset.act==='back')open($('#modal').dataset.id);
+ if(t.dataset.pick!=null)open($('#modal').dataset.id,+t.dataset.pick);
+ if(t.dataset.copy!=null){
+  let ok=true;try{await navigator.clipboard.writeText(t.dataset.copy)}catch(_){
+   try{const a=document.createElement('textarea');a.value=t.dataset.copy;document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(_){ok=false}}
+  const T=$('#toast');T.textContent=ok?'Copied to clipboard':'Copy failed. Select the text manually.';T.classList.add('on');setTimeout(()=>T.classList.remove('on'),1600);
+ }
+});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#q').addEventListener('input',render);$('#f').addEventListener('change',render);
+render();
+</script>
+</body>
+</html>
