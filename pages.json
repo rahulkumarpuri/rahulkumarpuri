@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-08T09:22:10.704880+00:00",
-  "count": 64,
+  "generated": "2026-12-08T09:23:25.361521+00:00",
+  "count": 65,
   "pages": [
     {
       "title": "Apps Analytics Viewer",
@@ -193,6 +193,12 @@
       "url": "FavouriteSongs/",
       "file": "FavouriteSongs/index.html",
       "description": ""
+    },
+    {
+      "title": "Page Directory",
+      "url": "sites/",
+      "file": "sites/index.html",
+      "description": "Automatically generated directory of website pages."
     },
     {
       "title": "Petrol Pump",
