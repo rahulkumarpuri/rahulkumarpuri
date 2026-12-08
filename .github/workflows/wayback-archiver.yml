@@ -1,0 +1,56 @@
+name: Wayback Machine archiver
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.html"
+  workflow_dispatch:
+
+env:
+  # Apna domain likho, taaki apni hi site ke links archive na ho
+  SITE_DOMAIN: example.com
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Naye/changed HTML pages ke external links nikalo
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            BEFORE="HEAD~1"
+          fi
+
+          FILES=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- '*.html' || true)
+          touch urls.txt
+          if [ -z "$FILES" ]; then
+            echo "Koi changed HTML nahi."
+            exit 0
+          fi
+
+          # Sirf <a href="http(s)://..."> links
+          echo "$FILES" | xargs -d '\n' cat \
+            | perl -ne 'while (/<a\s[^>]*href=["\x27](https?:\/\/[^"\x27\s>]+)/gi) { print "$1\n" }' \
+            | sed 's/&amp;/\&/g' \
+            | grep -v "$SITE_DOMAIN" \
+            | sort -u > urls.txt
+
+          echo "Archive karne ke liye links:"
+          cat urls.txt
+
+      - name: Wayback Machine me save karo
+        run: |
+          [ -s urls.txt ] || { echo "Kuch archive karne ko nahi."; exit 0; }
+
+          while read -r url; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -m 90 -L \
+              -A "Mozilla/5.0 (personal-site-archiver)" \
+              "https://web.archive.org/save/$url" || echo "000")
+            echo "[$code] $url"
+            sleep 15   # rate limit se bachne ke liye
+          done < urls.txt
