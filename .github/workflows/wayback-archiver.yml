@@ -9,7 +9,7 @@ on:
 
 env:
   # Apna domain likho, taaki apni hi site ke links archive na ho
-  SITE_DOMAIN: example.com
+  SITE_DOMAIN: rahulkumarpuri.fun
 
 jobs:
   archive:
