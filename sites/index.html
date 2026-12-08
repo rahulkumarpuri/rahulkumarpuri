@@ -1,72 +1,112 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Automatically generated directory of website pages.">
-  <title>Page Directory</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #f6f7fb; --surface: #fff; --text: #182033;
-      --muted: #697386; --line: #e7eaf0; --accent: #315efb;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      font: 15px/1.5 system-ui, -apple-system, Segoe UI, sans-serif;
-    }
-    main { width: min(960px, calc(100% - 32px)); margin: 42px auto; }
-    .top { display:flex; justify-content:space-between; align-items:center; gap:16px; }
-    h1 { margin:0; font-size: clamp(27px, 5vw, 38px); letter-spacing:-1px; }
-    .sub { color:var(--muted); margin:7px 0 24px; }
-    .stats { display:flex; gap:12px; margin:20px 0; flex-wrap:wrap; }
-    .stat, .panel { background:var(--surface); border:1px solid var(--line); border-radius:17px; }
-    .stat { padding:14px 18px; min-width:145px; }
-    .number { font-size:25px; font-weight:750; }
-    .label { color:var(--muted); font-size:12px; }
-    .panel { padding:16px; }
-    input {
-      width:100%; padding:14px 15px; border:1px solid var(--line);
-      border-radius:12px; font:inherit; outline:none; background:#fff;
-    }
-    input:focus { border-color:var(--accent); box-shadow:0 0 0 3px #315efb18; }
-    .list { display:grid; gap:9px; margin-top:15px; }
-    .item {
-      display:block; padding:13px 14px; border:1px solid var(--line);
-      border-radius:12px; color:inherit; text-decoration:none; background:#fff;
-    }
-    .item:hover { border-color:#b9c7ff; background:#fbfcff; }
-    .item-title { font-weight:650; }
-    .item-path, .description, .foot { color:var(--muted); font-size:12px; overflow-wrap:anywhere; }
-    .description { margin-top:4px; }
-    .status { color:var(--muted); font-size:13px; margin:14px 2px 0; }
-    .empty { padding:25px 10px; color:var(--muted); text-align:center; }
-    @media (max-width:560px) {
-      main { margin:25px auto; }
-      .top { align-items:flex-start; flex-direction:column; }
-      .stat { flex:1; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Automatically generated directory of website pages, shown as a folder tree.">
+<title>Page Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#ecf1ea; --surface:#fbfdf9; --ink:#14221b; --muted:#5d6e64; --line:#d3dccf;
+  --accent:#0f7a63; --accent-soft:#d8efe6; --folder:#b7791f; --folder-soft:#f6e8c8; --hit:#ffe48a;
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1612; --surface:#141f19; --ink:#e4efe7; --muted:#8fa498; --line:#25362d;
+    --accent:#4fd1a8; --accent-soft:#17352b; --folder:#e3a94a; --folder-soft:#3a2f17; --hit:#6b5a12}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);
+  background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+main{width:min(980px,calc(100% - 28px));margin:0 auto;padding:44px 0 56px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{font:800 clamp(34px,7vw,58px)/1 var(--head);letter-spacing:-.04em;margin:0}
+.sub{color:var(--muted);margin:10px 0 0;max-width:46ch}
+button{font:600 14px var(--body);cursor:pointer;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);padding:10px 15px;transition:background .15s,border-color .15s}
+button:hover{border-color:var(--accent);background:var(--accent-soft)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{filter:brightness(1.1);background:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+.stat b{display:block;font:800 30px/1.1 var(--head);letter-spacing:-.03em}
+.stat span{color:var(--muted);font-size:13px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:18px;
+  box-shadow:0 20px 50px -30px rgba(10,40,25,.45)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.search{flex:1 1 260px;position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+input{width:100%;padding:13px 14px 13px 42px;border:1px solid var(--line);border-radius:14px;
+  font:inherit;background:var(--bg);color:var(--ink);outline:none}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tree{margin-top:18px}
+.tree ul{list-style:none;margin:0;padding:0}
+.tree ul ul{margin-left:15px;padding-left:22px;border-left:2px solid var(--line)}
+.tree li{position:relative;margin:6px 0}
+.tree ul ul>li::before{content:"";position:absolute;left:-22px;top:20px;width:20px;border-top:2px solid var(--line)}
+.tree ul ul>li:last-child{background:linear-gradient(var(--surface),var(--surface)) -24px 21px/4px 100% no-repeat}
+.folder-btn{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;
+  padding:9px 12px;border-radius:14px;cursor:pointer;font:700 15px var(--head);background:var(--folder-soft);
+  color:var(--ink);border:1px solid transparent}
+.folder-btn:hover{border-color:var(--folder)}
+.folder-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.folder-btn .ico{color:var(--folder);display:flex}
+.chev{transition:transform .2s;color:var(--muted);display:flex}
+.open>.folder-btn .chev{transform:rotate(90deg)}
+.count{margin-left:auto;font:600 12px var(--body);background:var(--surface);color:var(--muted);
+  border-radius:99px;padding:2px 10px;border:1px solid var(--line)}
+.kids{display:none}
+.open>.kids{display:block}
+.item{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;color:inherit;
+  text-decoration:none;border:1px solid var(--line);background:var(--bg);transition:transform .15s,border-color .15s,background .15s}
+.item:hover{border-color:var(--accent);background:var(--accent-soft);transform:translateX(3px)}
+.item .ico{color:var(--accent);margin-top:2px;display:flex}
+.t{font-weight:600}
+.p{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.d{color:var(--muted);font-size:13px;margin-top:3px}
+mark{background:var(--hit);color:inherit;border-radius:4px;padding:0 2px}
+.empty{padding:34px 10px;text-align:center;color:var(--muted)}
+.status{color:var(--muted);font-size:13px;margin:16px 2px 0}
+.foot{color:var(--muted);font-size:12px;margin-top:18px;text-align:center}
+@media (max-width:560px){.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:12px}.stat b{font-size:24px}
+  .tree ul ul{margin-left:8px;padding-left:14px}.tree ul ul>li::before{left:-14px;width:12px}
+  .tree ul ul>li:last-child{background-position:-16px 21px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
 <main>
-  <div class="top">
+  <header>
     <div>
       <h1>Page Directory</h1>
-      <p class="sub">A searchable index of published HTML pages.</p>
+      <p class="sub">Every published page, organised by folder. Open a folder, search, or jump straight to a page.</p>
     </div>
-    <button id="refresh" type="button">Refresh index</button>
-  </div>
+    <button id="refresh" type="button" class="primary">Refresh index</button>
+  </header>
 
   <div class="stats">
-    <div class="stat"><div class="number" id="total">—</div><div class="label">Total pages</div></div>
-    <div class="stat"><div class="number" id="shown">—</div><div class="label">Showing</div></div>
+    <div class="stat"><b id="total">—</b><span>Total pages</span></div>
+    <div class="stat"><b id="folders">—</b><span>Folders</span></div>
+    <div class="stat"><b id="shown">—</b><span>Showing</span></div>
   </div>
 
   <section class="panel">
-    <input id="search" type="search" placeholder="Search by page title, path or description…" autocomplete="off">
-    <div id="list" class="list"><div class="empty">Loading page index…</div></div>
+    <div class="tools">
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search by title, path or description…" autocomplete="off" aria-label="Search pages">
+      </div>
+      <button id="expand" type="button">Expand all</button>
+      <button id="collapse" type="button">Collapse all</button>
+    </div>
+    <div id="tree" class="tree"><div class="empty">Loading page index…</div></div>
     <p id="status" class="status" aria-live="polite"></p>
   </section>
   <p class="foot">The index is generated automatically by GitHub Actions after repository updates.</p>
@@ -75,54 +115,124 @@
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
+  const ICON_FOLDER = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H9l2 2.5h7.5A2.5 2.5 0 0 1 21 9v8.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>';
+  const ICON_FILE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
+  const ICON_CHEV = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
+
   let pages = [];
-  let siteRoot = new URL("../", window.location.href);
+  let open = new Set();
+  let query = "";
+  const siteRoot = new URL("../", window.location.href);
+
+  const prettify = (s) => s.replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+
+  function buildTree(list) {
+    const root = { name: "", path: "", dirs: new Map(), files: [] };
+    for (const page of list) {
+      const parts = String(page.file || "").split("/").filter(Boolean);
+      let node = root;
+      for (const dir of parts.slice(0, -1)) {
+        const path = node.path ? node.path + "/" + dir : dir;
+        if (!node.dirs.has(dir)) node.dirs.set(dir, { name: dir, path, dirs: new Map(), files: [] });
+        node = node.dirs.get(dir);
+      }
+      node.files.push(page);
+    }
+    return root;
+  }
+
+  const countOf = (n) => n.files.length + [...n.dirs.values()].reduce((a, d) => a + countOf(d), 0);
+  const folderCount = (n) => [...n.dirs.values()].reduce((a, d) => a + 1 + folderCount(d), 0);
+  const allPaths = (n, out = []) => { for (const d of n.dirs.values()) { out.push(d.path); allPaths(d, out); } return out; };
+
+  function highlight(el, text) {
+    if (!query) { el.textContent = text; return; }
+    const i = text.toLowerCase().indexOf(query);
+    if (i < 0) { el.textContent = text; return; }
+    const m = document.createElement("mark");
+    m.textContent = text.slice(i, i + query.length);
+    el.append(text.slice(0, i), m, text.slice(i + query.length));
+  }
+
+  function fileNode(page) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.className = "item";
+    a.href = new URL(page.url, siteRoot).href;
+    const ico = document.createElement("span"); ico.className = "ico"; ico.innerHTML = ICON_FILE;
+    const box = document.createElement("div");
+    const t = document.createElement("div"); t.className = "t"; highlight(t, page.title || page.file);
+    const p = document.createElement("div"); p.className = "p"; highlight(p, page.file);
+    box.append(t, p);
+    if (page.description) {
+      const d = document.createElement("div"); d.className = "d"; highlight(d, page.description);
+      box.append(d);
+    }
+    a.append(ico, box);
+    li.append(a);
+    return li;
+  }
+
+  function folderNode(node) {
+    const li = document.createElement("li");
+    const isOpen = query ? true : open.has(node.path);
+    if (isOpen) li.classList.add("open");
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "folder-btn";
+    btn.setAttribute("aria-expanded", isOpen);
+    const chev = document.createElement("span"); chev.className = "chev"; chev.innerHTML = ICON_CHEV;
+    const ico = document.createElement("span"); ico.className = "ico"; ico.innerHTML = ICON_FOLDER;
+    const name = document.createElement("span"); name.textContent = prettify(node.name);
+    name.title = node.path + "/";
+    const count = document.createElement("span"); count.className = "count"; count.textContent = countOf(node);
+    btn.append(chev, ico, name, count);
+    btn.addEventListener("click", () => {
+      const nowOpen = li.classList.toggle("open");
+      btn.setAttribute("aria-expanded", nowOpen);
+      nowOpen ? open.add(node.path) : open.delete(node.path);
+    });
+    li.append(btn, listFor(node, true));
+    return li;
+  }
+
+  function listFor(node, isKids) {
+    const ul = document.createElement("ul");
+    if (isKids) ul.className = "kids";
+    const dirs = [...node.dirs.values()].sort((a, b) => a.name.localeCompare(b.name));
+    const files = [...node.files].sort((a, b) =>
+      (a.file === "index.html" ? -1 : b.file === "index.html" ? 1 : 0) ||
+      String(a.title || a.file).localeCompare(String(b.title || b.file)));
+    for (const d of dirs) ul.append(folderNode(d));
+    for (const f of files) ul.append(fileNode(f));
+    return ul;
+  }
 
   function render() {
-    const query = $("search").value.trim().toLowerCase();
-    const filtered = pages.filter(page =>
-      [page.title, page.file, page.description].join(" ").toLowerCase().includes(query)
-    );
+    query = $("search").value.trim().toLowerCase();
+    const filtered = pages.filter(p =>
+      [p.title, p.file, p.description].join(" ").toLowerCase().includes(query));
+    const full = buildTree(pages);
     $("total").textContent = pages.length;
+    $("folders").textContent = folderCount(full);
     $("shown").textContent = filtered.length;
-    const list = $("list");
-    list.replaceChildren();
-
+    const host = $("tree");
+    host.replaceChildren();
     if (!filtered.length) {
-      const empty = document.createElement("div");
-      empty.className = "empty";
-      empty.textContent = pages.length ? "No matching pages found." : "No pages were found in the generated index.";
-      list.append(empty);
+      const e = document.createElement("div");
+      e.className = "empty";
+      e.textContent = pages.length ? "No matching pages. Try a shorter search." : "No pages were found in the generated index.";
+      host.append(e);
       return;
     }
-
-    for (const page of filtered) {
-      const link = document.createElement("a");
-      link.className = "item";
-      link.href = new URL(page.url, siteRoot).href;
-
-      const title = document.createElement("div");
-      title.className = "item-title";
-      title.textContent = page.title || page.file;
-
-      const path = document.createElement("div");
-      path.className = "item-path";
-      path.textContent = page.file;
-
-      link.append(title, path);
-      if (page.description) {
-        const description = document.createElement("div");
-        description.className = "description";
-        description.textContent = page.description;
-        link.append(description);
-      }
-      list.append(link);
-    }
+    const tree = document.createElement("ul");
+    const root = buildTree(filtered);
+    const inner = listFor(root, false);
+    host.append(inner);
   }
 
   async function loadIndex() {
     $("status").textContent = "Loading latest generated index…";
-    $("list").innerHTML = '<div class="empty">Loading…</div>';
+    $("tree").innerHTML = '<div class="empty">Loading…</div>';
     try {
       const indexUrl = new URL("../pages.json", siteRoot);
       indexUrl.searchParams.set("_", Date.now());
@@ -130,6 +240,7 @@
       if (!response.ok) throw new Error(`Could not load pages.json (${response.status})`);
       const data = await response.json();
       pages = Array.isArray(data.pages) ? data.pages : [];
+      if (!open.size) for (const d of buildTree(pages).dirs.keys()) open.add(d);
       render();
       const date = data.generated ? new Date(data.generated).toLocaleString() : "unknown";
       $("status").textContent = `Index generated: ${date}`;
@@ -142,6 +253,8 @@
 
   $("search").addEventListener("input", render);
   $("refresh").addEventListener("click", loadIndex);
+  $("expand").addEventListener("click", () => { $("search").value = ""; allPaths(buildTree(pages)).forEach(p => open.add(p)); render(); });
+  $("collapse").addEventListener("click", () => { $("search").value = ""; open.clear(); render(); });
   loadIndex();
 })();
 </script>
