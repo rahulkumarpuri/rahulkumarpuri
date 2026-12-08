@@ -76,7 +76,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   let pages = [];
-  let siteRoot = new URL("./", window.location.href);
+  let siteRoot = new URL("../", window.location.href);
 
   function render() {
     const query = $("search").value.trim().toLowerCase();
@@ -124,7 +124,7 @@
     $("status").textContent = "Loading latest generated index…";
     $("list").innerHTML = '<div class="empty">Loading…</div>';
     try {
-      const indexUrl = new URL("pages.json", siteRoot);
+      const indexUrl = new URL("../pages.json", siteRoot);
       indexUrl.searchParams.set("_", Date.now());
       const response = await fetch(indexUrl);
       if (!response.ok) throw new Error(`Could not load pages.json (${response.status})`);
