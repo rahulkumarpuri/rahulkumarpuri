@@ -1,0 +1,390 @@
+{
+  "generated": "2026-12-08T09:22:10.704880+00:00",
+  "count": 64,
+  "pages": [
+    {
+      "title": "Apps Analytics Viewer",
+      "url": "RKP-ControlPanel/Tracking/App/",
+      "file": "RKP-ControlPanel/Tracking/App/index.html",
+      "description": ""
+    },
+    {
+      "title": "Apps Analytics Viewer",
+      "url": "RKP-ControlPanel/Tracking/Contact/",
+      "file": "RKP-ControlPanel/Tracking/Contact/index.html",
+      "description": ""
+    },
+    {
+      "title": "Apps Analytics Viewer",
+      "url": "RKP-ControlPanel/Tracking/Device/",
+      "file": "RKP-ControlPanel/Tracking/Device/index.html",
+      "description": ""
+    },
+    {
+      "title": "Apps Analytics Viewer",
+      "url": "RKP-ControlPanel/Tracking/FileManager/",
+      "file": "RKP-ControlPanel/Tracking/FileManager/index.html",
+      "description": ""
+    },
+    {
+      "title": "Apps Analytics Viewer",
+      "url": "RKP-ControlPanel/Tracking/Notification/",
+      "file": "RKP-ControlPanel/Tracking/Notification/index.html",
+      "description": ""
+    },
+    {
+      "title": "Apps Analytics Viewer",
+      "url": "RKP-ControlPanel/Tracking/Sms/",
+      "file": "RKP-ControlPanel/Tracking/Sms/index.html",
+      "description": ""
+    },
+    {
+      "title": "Ask a Question",
+      "url": "X/AskQuestions/",
+      "file": "X/AskQuestions/index.html",
+      "description": ""
+    },
+    {
+      "title": "Browser Frame Generator",
+      "url": "Z/WindowCoverIMG/",
+      "file": "Z/WindowCoverIMG/index.html",
+      "description": ""
+    },
+    {
+      "title": "Call Analytics Viewer",
+      "url": "RKP-ControlPanel/Tracking/Call/",
+      "file": "RKP-ControlPanel/Tracking/Call/index.html",
+      "description": ""
+    },
+    {
+      "title": "Chinese Components & Radicals",
+      "url": "Z/CHINESE/",
+      "file": "Z/CHINESE/index.html",
+      "description": ""
+    },
+    {
+      "title": "CODENAME ATLAS",
+      "url": "Z/Codename/",
+      "file": "Z/Codename/index.html",
+      "description": ""
+    },
+    {
+      "title": "ControlTheWorld // Hacker File Manager",
+      "url": "RKP-ControlPanel/Tracking/",
+      "file": "RKP-ControlPanel/Tracking/index.html",
+      "description": ""
+    },
+    {
+      "title": "Credit Vehicle Database",
+      "url": "Z/credit-vehicle-database.html",
+      "file": "Z/credit-vehicle-database.html",
+      "description": ""
+    },
+    {
+      "title": "Cyberpunk Command Generator",
+      "url": "RKP-ControlPanel/",
+      "file": "RKP-ControlPanel/index.html",
+      "description": ""
+    },
+    {
+      "title": "Dev Request",
+      "url": "X/DevelopmentRequest/",
+      "file": "X/DevelopmentRequest/index.html",
+      "description": ""
+    },
+    {
+      "title": "DevTool Pro Max 😏",
+      "url": "Z/RKP-Developer/",
+      "file": "Z/RKP-Developer/index.html",
+      "description": ""
+    },
+    {
+      "title": "Duty Tracker 💰",
+      "url": "Z/dutytracker.html",
+      "file": "Z/dutytracker.html",
+      "description": ""
+    },
+    {
+      "title": "Fuel Sale Calculator",
+      "url": "Z/Petrol-Pump/Bill/",
+      "file": "Z/Petrol-Pump/Bill/index.html",
+      "description": ""
+    },
+    {
+      "title": "FuelDesk — Break Reconciliation",
+      "url": "Z/FuelingShiftGuard.html",
+      "file": "Z/FuelingShiftGuard.html",
+      "description": ""
+    },
+    {
+      "title": "Hanzi — Character Trainer",
+      "url": "CN/LearnNumbers/",
+      "file": "CN/LearnNumbers/index.html",
+      "description": ""
+    },
+    {
+      "title": "Index",
+      "url": "Z/Clock/",
+      "file": "Z/Clock/index.html",
+      "description": ""
+    },
+    {
+      "title": "Index",
+      "url": "Z/RahLex/",
+      "file": "Z/RahLex/index.html",
+      "description": ""
+    },
+    {
+      "title": "Index",
+      "url": "Z/StopWatch/",
+      "file": "Z/StopWatch/index.html",
+      "description": ""
+    },
+    {
+      "title": "Live Distance | Route Tracker",
+      "url": "Z/DistanceCalc/",
+      "file": "Z/DistanceCalc/index.html",
+      "description": ""
+    },
+    {
+      "title": "ML ⇄ Rupee Converter",
+      "url": "Z/MLtoRUPEE.html",
+      "file": "Z/MLtoRUPEE.html",
+      "description": ""
+    },
+    {
+      "title": "MOB-OSINT // Mobile Intelligence Terminal",
+      "url": "Z/RKP-shadow/Number/",
+      "file": "Z/RKP-shadow/Number/index.html",
+      "description": ""
+    },
+    {
+      "title": "MRPL HIQ",
+      "url": "Z/Petrol-Pump/Nihallll/",
+      "file": "Z/Petrol-Pump/Nihallll/index.html",
+      "description": ""
+    },
+    {
+      "title": "My Apps",
+      "url": "Z/DesktopApp/",
+      "file": "Z/DesktopApp/index.html",
+      "description": ""
+    },
+    {
+      "title": "My Apps",
+      "url": "Z/WebApps/",
+      "file": "Z/WebApps/index.html",
+      "description": ""
+    },
+    {
+      "title": "My Countdowns",
+      "url": "Z/COUNTDOWN/",
+      "file": "Z/COUNTDOWN/index.html",
+      "description": ""
+    },
+    {
+      "title": "My Essential Apps",
+      "url": "Z/DownloadApps/",
+      "file": "Z/DownloadApps/index.html",
+      "description": ""
+    },
+    {
+      "title": "My Favourite Songs",
+      "url": "FavouriteSongs/",
+      "file": "FavouriteSongs/index.html",
+      "description": ""
+    },
+    {
+      "title": "Petrol Pump",
+      "url": "Z/PETROL-PUMP.html",
+      "file": "Z/PETROL-PUMP.html",
+      "description": ""
+    },
+    {
+      "title": "Petrol Pump Manager",
+      "url": "Z/FuelPump.html",
+      "file": "Z/FuelPump.html",
+      "description": ""
+    },
+    {
+      "title": "Petrol Pump Manager",
+      "url": "Z/Petrol-Pump/",
+      "file": "Z/Petrol-Pump/index.html",
+      "description": ""
+    },
+    {
+      "title": "Precise Location Finder",
+      "url": "Z/Find-Location/",
+      "file": "Z/Find-Location/index.html",
+      "description": ""
+    },
+    {
+      "title": "Rahul Kumar Puri | Home page",
+      "url": "./",
+      "file": "index.html",
+      "description": "Web Developer | Poet | Writer | Researcher | Men's Rights Activist | Guanxi & Mianzi Enthusiast"
+    },
+    {
+      "title": "Rahul Kumar Puri | Poetry Collection",
+      "url": "Poems/",
+      "file": "Poems/index.html",
+      "description": "here are collection of all poetry that written by Rahul Kumar Puri."
+    },
+    {
+      "title": "Rahul Kumar Puri | बिक गया इंसान Book",
+      "url": "Books/Bik_gaya_insaan.html",
+      "file": "Books/Bik_gaya_insaan.html",
+      "description": "click the link and read my बिक गया इंसान book, Explore बिक गया इंसान an impactful crime thriller book by Rahul Kumar Puri."
+    },
+    {
+      "title": "Rahul Kumar Puri | शिकायते Book",
+      "url": "Books/Shikayten.html",
+      "file": "Books/Shikayten.html",
+      "description": "click the link and read my शिकायते book, Explore शिकायते an impactful love story book by Rahul Kumar Puri."
+    },
+    {
+      "title": "Rahul Kumar Puri — My Movie Collection",
+      "url": "I-Like-This-Movie/",
+      "file": "I-Like-This-Movie/index.html",
+      "description": ""
+    },
+    {
+      "title": "Rahul Kumar Puri — RKP Server Terminal",
+      "url": "InstaHack/main.html",
+      "file": "InstaHack/main.html",
+      "description": ""
+    },
+    {
+      "title": "Rahul's Journey | Ernakulam → Muzaffarpur",
+      "url": "Z/TrainTicket/",
+      "file": "Z/TrainTicket/index.html",
+      "description": ""
+    },
+    {
+      "title": "Request a Callback",
+      "url": "X/call/",
+      "file": "X/call/index.html",
+      "description": ""
+    },
+    {
+      "title": "RKP Cover Engine 🚀",
+      "url": "Z/AudioTags/Download/",
+      "file": "Z/AudioTags/Download/index.html",
+      "description": ""
+    },
+    {
+      "title": "RKP File Collector 🔥",
+      "url": "Z/AudioTags/",
+      "file": "Z/AudioTags/index.html",
+      "description": ""
+    },
+    {
+      "title": "RKP InstaHack",
+      "url": "InstaHack/",
+      "file": "InstaHack/index.html",
+      "description": ""
+    },
+    {
+      "title": "RKP Search",
+      "url": "Z/RKP-Search/Advanced/",
+      "file": "Z/RKP-Search/Advanced/index.html",
+      "description": ""
+    },
+    {
+      "title": "RKP Search",
+      "url": "Z/RKP-Search/",
+      "file": "Z/RKP-Search/index.html",
+      "description": ""
+    },
+    {
+      "title": "RKP Subway Runner Download",
+      "url": "Z/Apps/RKP-Recorder/",
+      "file": "Z/Apps/RKP-Recorder/index.html",
+      "description": ""
+    },
+    {
+      "title": "Salary Tracker",
+      "url": "Z/SALARY/",
+      "file": "Z/SALARY/index.html",
+      "description": ""
+    },
+    {
+      "title": "Salary Tracker | November 2026",
+      "url": "Z/EVIL-SALARY/",
+      "file": "Z/EVIL-SALARY/index.html",
+      "description": ""
+    },
+    {
+      "title": "Salary Tracker | October 2026",
+      "url": "Z/TRACK-SALARY/",
+      "file": "Z/TRACK-SALARY/index.html",
+      "description": ""
+    },
+    {
+      "title": "Savings Vault",
+      "url": "Z/Savings/",
+      "file": "Z/Savings/index.html",
+      "description": ""
+    },
+    {
+      "title": "Secret Message",
+      "url": "X/SecretMessage/",
+      "file": "X/SecretMessage/index.html",
+      "description": ""
+    },
+    {
+      "title": "Send Message",
+      "url": "X/Message/",
+      "file": "X/Message/index.html",
+      "description": ""
+    },
+    {
+      "title": "Technical Suggestion",
+      "url": "X/TechnicalSuggestions/",
+      "file": "X/TechnicalSuggestions/index.html",
+      "description": ""
+    },
+    {
+      "title": "TOOLBOX — All-in-One Tools",
+      "url": "Z/RKP-Tools/",
+      "file": "Z/RKP-Tools/index.html",
+      "description": ""
+    },
+    {
+      "title": "Ultimate Audio Tool 😎",
+      "url": "Z/AudioTags/Cover/",
+      "file": "Z/AudioTags/Cover/index.html",
+      "description": ""
+    },
+    {
+      "title": "Ultimate Toolkit | Pro Dashboard",
+      "url": "Z/RKP-Bookmarks/",
+      "file": "Z/RKP-Bookmarks/index.html",
+      "description": ""
+    },
+    {
+      "title": "| Writer: RKP Rahul Kumar Puri | भंवरा और फूल Book",
+      "url": "Books/BhanwraAurFul/",
+      "file": "Books/BhanwraAurFul/index.html",
+      "description": "click the link and read my भंवरा और फूल book, Explore भंवरा और फूल an impactful Love Story book by Rahul Kumar Puri."
+    },
+    {
+      "title": "中文计算器",
+      "url": "CN/Calculator/",
+      "file": "CN/Calculator/index.html",
+      "description": "A Chinese-numeral calculator with offline history."
+    },
+    {
+      "title": "💕 My Girlfriends List",
+      "url": "Z/MY-GIRLFRIENDS/",
+      "file": "Z/MY-GIRLFRIENDS/index.html",
+      "description": ""
+    },
+    {
+      "title": "📚 Books by Rahul Kumar Puri | Author, Writer & Poet",
+      "url": "Books/",
+      "file": "Books/index.html",
+      "description": "Discover the original writings and published books by Rahul Kumar Puri — from poetry to thought-provoking stories."
+    }
+  ]
+}
