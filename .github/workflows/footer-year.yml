@@ -1,0 +1,39 @@
+name: Footer year auto-update
+
+on:
+  schedule:
+    - cron: "0 0 1 1 *"   # har 1 January ko 00:00 UTC
+  workflow_dispatch:       # manually bhi chala sakte ho (test ke liye)
+
+permissions:
+  contents: write
+
+jobs:
+  update-year:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copyright year update karo
+        env:
+          YEAR: ${{ format('{0}', github.event.repository.updated_at) }}
+        run: |
+          YEAR=$(date -u +%Y)
+          export YEAR
+          # Sirf tracked files (node_modules/.git automatically skip)
+          git ls-files '*.html' '*.md' '*.njk' '*.liquid' '*.jsx' '*.tsx' '*.vue' '*.astro' '*.toml' '*.yml' '*.yaml' '*.json' \
+            | grep -v '^\.github/' \
+            | xargs -d '\n' perl -CSD -Mutf8 -pi -e \
+              's/((?:©|&copy;|Copyright)\s*(?:\(c\)\s*)?(?:20\d\d\s*[-–]\s*)?)20\d\d/$1.$ENV{YEAR}/ge'
+
+      - name: Change ho to commit + push
+        run: |
+          if git diff --quiet; then
+            echo "Koi change nahi, skip."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: update footer year to $(date -u +%Y)"
+          git push
+          
