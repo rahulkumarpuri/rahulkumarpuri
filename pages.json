@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08T09:32:08.134754+00:00",
+  "generated": "2026-12-08T09:37:06.677741+00:00",
   "count": 65,
   "pages": [
     {
@@ -198,7 +198,7 @@
       "title": "Page Directory",
       "url": "sites/",
       "file": "sites/index.html",
-      "description": "Automatically generated directory of website pages."
+      "description": "Automatically generated directory of website pages, shown as a folder tree."
     },
     {
       "title": "Petrol Pump",
