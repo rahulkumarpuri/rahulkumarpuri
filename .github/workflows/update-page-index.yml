@@ -1,5 +1,4 @@
-
-name: Update automatic page directory
+name: Update sitemap
 
 on:
   push:
@@ -11,28 +10,34 @@ permissions:
   contents: write
 
 jobs:
-  generate-page-index:
+  generate-sitemap:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # lastmod ke liye git history chahiye
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
 
-      - name: Generate pages.json
-        run: python scripts/generate_pages.py
+      - name: Generate sitemap.xml
+        env:
+          # Custom domain ho to uncomment karke apna URL daalo:
+          # SITE_URL: "https://example.com"
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/generate_sitemap.py
 
-      - name: Commit updated page index
+      - name: Commit updated sitemap
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pages.json
+          git add sitemap.xml
           if git diff --cached --quiet; then
-            echo "Page index is already up to date."
+            echo "Sitemap is already up to date."
           else
-            git commit -m "chore: update automatic page directory"
+            git commit -m "chore: update sitemap.xml"
             git push
           fi
