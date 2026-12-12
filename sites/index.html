@@ -101,7 +101,7 @@ mark{background:var(--hit);color:inherit;border-radius:4px;padding:0 2px}
     <div class="tools">
       <div class="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search" type="search" placeholder="Search by title, path or description…" autocomplete="off" aria-label="Search pages">
+        <input id="search" type="search" placeholder="Search by title or path…" autocomplete="off" aria-label="Search pages">
       </div>
       <button id="expand" type="button">Expand all</button>
       <button id="collapse" type="button">Collapse all</button>
@@ -109,7 +109,7 @@ mark{background:var(--hit);color:inherit;border-radius:4px;padding:0 2px}
     <div id="tree" class="tree"><div class="empty">Loading page index…</div></div>
     <p id="status" class="status" aria-live="polite"></p>
   </section>
-  <p class="foot">The index is generated automatically by GitHub Actions after repository updates.</p>
+  <p class="foot">The index is generated automatically from sitemap.xml by GitHub Actions after repository updates.</p>
 </main>
 
 <script>
@@ -120,11 +120,52 @@ mark{background:var(--hit);color:inherit;border-radius:4px;padding:0 2px}
   const ICON_CHEV = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
 
   let pages = [];
-  let open = new Set();
+  let open = new Set();   // default: empty = all folders collapsed
   let query = "";
+  // Is page ka folder jahan hai, uska parent site root maana gaya hai (../)
   const siteRoot = new URL("../", window.location.href);
 
   const prettify = (s) => s.replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+  const safeDecode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
+  const baseName = (f) => f.split("/").pop().toLowerCase();
+
+  // sitemap.xml -> [{title, url, file, description}]
+  function parseSitemap(xmlText) {
+    const doc = new DOMParser().parseFromString(xmlText, "application/xml");
+    if (doc.getElementsByTagName("parsererror").length) {
+      throw new Error("sitemap.xml valid XML nahi hai");
+    }
+    const basePath = safeDecode(siteRoot.pathname);
+    const list = [];
+    for (const u of doc.getElementsByTagName("url")) {
+      const loc = (u.getElementsByTagName("loc")[0]?.textContent || "").trim();
+      if (!loc) continue;
+      const lastmod = (u.getElementsByTagName("lastmod")[0]?.textContent || "").trim();
+
+      let path;
+      try { path = safeDecode(new URL(loc).pathname); } catch { continue; }
+      path = path.startsWith(basePath) ? path.slice(basePath.length) : path.replace(/^\/+/, "");
+
+      let file = path;
+      if (!file || file.endsWith("/")) file += "index.html";
+
+      const parts = file.split("/");
+      const last = parts.pop();
+      const stem = last.replace(/\.html?$/i, "");
+      const title = /^index$/i.test(stem)
+        ? (parts.length ? prettify(parts[parts.length - 1]) : "Home")
+        : prettify(stem);
+
+      list.push({
+        title,
+        url: loc,
+        file,
+        description: lastmod ? "Last updated: " + lastmod : "",
+        lastmod,
+      });
+    }
+    return list;
+  }
 
   function buildTree(list) {
     const root = { name: "", path: "", dirs: new Map(), files: [] };
@@ -158,14 +199,14 @@ mark{background:var(--hit);color:inherit;border-radius:4px;padding:0 2px}
     const li = document.createElement("li");
     const a = document.createElement("a");
     a.className = "item";
-    a.href = new URL(page.url, siteRoot).href;
+    a.href = page.url;
     const ico = document.createElement("span"); ico.className = "ico"; ico.innerHTML = ICON_FILE;
     const box = document.createElement("div");
     const t = document.createElement("div"); t.className = "t"; highlight(t, page.title || page.file);
     const p = document.createElement("div"); p.className = "p"; highlight(p, page.file);
     box.append(t, p);
     if (page.description) {
-      const d = document.createElement("div"); d.className = "d"; highlight(d, page.description);
+      const d = document.createElement("div"); d.className = "d"; d.textContent = page.description;
       box.append(d);
     }
     a.append(ico, box);
@@ -200,7 +241,7 @@ mark{background:var(--hit);color:inherit;border-radius:4px;padding:0 2px}
     if (isKids) ul.className = "kids";
     const dirs = [...node.dirs.values()].sort((a, b) => a.name.localeCompare(b.name));
     const files = [...node.files].sort((a, b) =>
-      (a.file === "index.html" ? -1 : b.file === "index.html" ? 1 : 0) ||
+      ((baseName(a.file) === "index.html" ? -1 : 0) - (baseName(b.file) === "index.html" ? -1 : 0)) ||
       String(a.title || a.file).localeCompare(String(b.title || b.file)));
     for (const d of dirs) ul.append(folderNode(d));
     for (const f of files) ul.append(fileNode(f));
@@ -210,7 +251,7 @@ mark{background:var(--hit);color:inherit;border-radius:4px;padding:0 2px}
   function render() {
     query = $("search").value.trim().toLowerCase();
     const filtered = pages.filter(p =>
-      [p.title, p.file, p.description].join(" ").toLowerCase().includes(query));
+      [p.title, p.file].join(" ").toLowerCase().includes(query));
     const full = buildTree(pages);
     $("total").textContent = pages.length;
     $("folders").textContent = folderCount(full);
@@ -220,34 +261,31 @@ mark{background:var(--hit);color:inherit;border-radius:4px;padding:0 2px}
     if (!filtered.length) {
       const e = document.createElement("div");
       e.className = "empty";
-      e.textContent = pages.length ? "No matching pages. Try a shorter search." : "No pages were found in the generated index.";
+      e.textContent = pages.length ? "No matching pages. Try a shorter search." : "No pages were found in sitemap.xml.";
       host.append(e);
       return;
     }
-    const tree = document.createElement("ul");
-    const root = buildTree(filtered);
-    const inner = listFor(root, false);
-    host.append(inner);
+    host.append(listFor(buildTree(filtered), false));
   }
 
   async function loadIndex() {
-    $("status").textContent = "Loading latest generated index…";
+    $("status").textContent = "Loading latest sitemap…";
     $("tree").innerHTML = '<div class="empty">Loading…</div>';
     try {
-      const indexUrl = new URL("../pages.json", siteRoot);
-      indexUrl.searchParams.set("_", Date.now());
-      const response = await fetch(indexUrl);
-      if (!response.ok) throw new Error(`Could not load pages.json (${response.status})`);
-      const data = await response.json();
-      pages = Array.isArray(data.pages) ? data.pages : [];
-      if (!open.size) for (const d of buildTree(pages).dirs.keys()) open.add(d);
+      const sitemapUrl = new URL("sitemap.xml", siteRoot);
+      sitemapUrl.searchParams.set("_", Date.now());
+      const response = await fetch(sitemapUrl);
+      if (!response.ok) throw new Error(`Could not load sitemap.xml (${response.status})`);
+      pages = parseSitemap(await response.text());
       render();
-      const date = data.generated ? new Date(data.generated).toLocaleString() : "unknown";
-      $("status").textContent = `Index generated: ${date}`;
+      const latest = pages.map(p => p.lastmod).filter(Boolean).sort().pop();
+      $("status").textContent = latest
+        ? `Sitemap loaded. Latest page update: ${latest}`
+        : "Sitemap loaded.";
     } catch (error) {
       pages = [];
       render();
-      $("status").textContent = `${error.message}. Check that pages.json exists at the website root.`;
+      $("status").textContent = `${error.message}. Check that sitemap.xml exists at the website root.`;
     }
   }
 
