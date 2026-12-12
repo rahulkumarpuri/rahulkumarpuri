@@ -15,11 +15,6 @@ IGNORED_DIRS = {
     "assets", "images", "img", "css", "js", "fonts",
 }
 
-IGNORED_FILES = {
-    "404.html",
-}
-
-
 def get_base_url():
     """SITE_URL env se lo, warna GitHub Pages URL repo se banao."""
     site_url = os.environ.get("SITE_URL")
