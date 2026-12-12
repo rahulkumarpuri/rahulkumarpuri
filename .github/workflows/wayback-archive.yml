@@ -1,0 +1,99 @@
+name: Wayback archive (daily)
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # 03:17 UTC daily. Odd minute avoids the busy top-of-hour. Not guaranteed on time.
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (parse sitemap + report only, send nothing to the Internet Archive)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write            # only needed to push the tracking branch
+
+concurrency:
+  group: wayback-archive     # never two archiving runs at once
+  cancel-in-progress: false
+
+env:
+  TRACKING_BRANCH: wayback-data
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350     # script stops itself at MAX_RUNTIME_MINUTES (300) so it can save cleanly
+    steps:
+      - name: Check out repository (scripts only)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Self-tests (manual runs only)
+        if: github.event_name == 'workflow_dispatch'
+        run: python -m unittest discover -s tests -v
+
+      - name: Prepare tracking branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "$TRACKING_BRANCH" >/dev/null 2>&1; then
+            git fetch --depth 1 origin "$TRACKING_BRANCH:refs/remotes/origin/$TRACKING_BRANCH"
+            git worktree add -B "$TRACKING_BRANCH" archive-data "origin/$TRACKING_BRANCH"
+          else
+            echo "Tracking branch does not exist yet; creating it."
+            git worktree add --orphan -b "$TRACKING_BRANCH" archive-data
+          fi
+
+      - name: Run archiver
+        env:
+          # ---- REQUIRED: Settings > Secrets and variables > Actions ----
+          IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
+          IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
+          SITE_URL: ${{ vars.SITE_URL }}               # e.g. https://example.com/  (or https://user.github.io/repo/)
+          # ---- OPTIONAL variables (defaults shown) ----
+          SITEMAP_URL: ${{ vars.SITEMAP_URL }}          # default: SITE_URL + sitemap.xml
+          ALLOWED_HOSTS: ${{ vars.ALLOWED_HOSTS }}      # extra hosts, comma separated (e.g. www.example.com)
+          EXCLUDE_PATTERNS: ${{ vars.EXCLUDE_PATTERNS }} # regex, one per line
+          REQUEST_DELAY: ${{ vars.REQUEST_DELAY || '45' }}                       # seconds between URLs
+          MAX_RETRIES: ${{ vars.MAX_RETRIES || '3' }}
+          BATCH_SIZE: ${{ vars.BATCH_SIZE || '100' }}                            # URLs per run
+          REQUEST_TIMEOUT: ${{ vars.REQUEST_TIMEOUT || '30' }}
+          MAX_CONSECUTIVE_FAILURES: ${{ vars.MAX_CONSECUTIVE_FAILURES || '5' }}
+          IF_NOT_ARCHIVED_WITHIN: ${{ vars.IF_NOT_ARCHIVED_WITHIN || '20h' }}   # empty = always force a new capture
+          MAX_RUNTIME_MINUTES: "300"
+          DATA_DIR: archive-data
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+          CHECKPOINT_EVERY: "10"
+          CHECKPOINT_CMD: >-
+            git -C archive-data add -A &&
+            (git -C archive-data diff --cached --quiet ||
+            git -C archive-data commit -q -m "chore: checkpoint") &&
+            git -C archive-data push -q origin HEAD:${TRACKING_BRANCH}
+        run: python scripts/wayback_archiver.py
+
+      - name: Save tracking data
+        if: always() && inputs.dry_run != true
+        run: |
+          set -uo pipefail
+          cd archive-data
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+          else
+            git commit -q -m "chore: archive run $(date -u +%F)"
+          fi
+          if git rev-parse --verify HEAD >/dev/null 2>&1; then
+            for i in 1 2 3; do
+              git push origin "HEAD:${TRACKING_BRANCH}" && exit 0
+              sleep $((i * 10))
+            done
+            echo "::error::Could not push tracking data"; exit 1
+          fi
