@@ -8,14 +8,17 @@
   const style = document.createElement("style");
 
   style.textContent = `
-    /* FOUR COLUMN PHOTO GALLERY */
+
+    /* =================================
+       THREE COLUMN PHOTO GALLERY
+    ================================= */
 
     .cards-grid {
       display: grid !important;
-      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-      gap: 12px !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 15px !important;
       max-width: 1300px !important;
-      padding: 0 16px 25px !important;
+      padding: 0 18px 25px !important;
     }
 
     .cards-grid .card {
@@ -26,8 +29,6 @@
       cursor: pointer !important;
       opacity: 1 !important;
       transform: none !important;
-      transition: transform .2s ease,
-                  box-shadow .2s ease !important;
     }
 
     .cards-grid .card:hover {
@@ -37,8 +38,8 @@
 
     .cards-grid .card-img-wrap {
       width: 100% !important;
-      height: auto !important;
       aspect-ratio: 1 / 1 !important;
+      height: auto !important;
       overflow: hidden !important;
       position: relative !important;
     }
@@ -50,16 +51,10 @@
       display: block !important;
     }
 
-    /* Hide all information in gallery */
+    /* Hide details from gallery */
 
-    .cards-grid .card-body {
-      display: none !important;
-    }
-
-    .cards-grid .img-badge {
-      display: none !important;
-    }
-
+    .cards-grid .card-body,
+    .cards-grid .img-badge,
     .cards-grid .img-name-overlay {
       display: none !important;
     }
@@ -72,7 +67,25 @@
       font-size: 10px !important;
     }
 
-    /* Terminal overlay */
+    /* =================================
+       BOMB ICONS
+    ================================= */
+
+    .gf-bomb {
+      position: absolute;
+      right: 6px;
+      bottom: 5px;
+      z-index: 5;
+      font-size: 17px;
+      line-height: 1;
+      filter: drop-shadow(0 0 5px #ff3d7f)
+              drop-shadow(0 0 8px #ff3d7f);
+      pointer-events: none;
+    }
+
+    /* =================================
+       TERMINAL WINDOW
+    ================================= */
 
     #gfTerminal {
       position: fixed;
@@ -93,7 +106,7 @@
     #gfTerminal .terminal-window {
       width: 100%;
       max-width: 760px;
-      max-height: 85vh;
+      max-height: 88vh;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -117,7 +130,7 @@
 
     #gfTerminal .terminal-header {
       height: 48px;
-      flex-shrink: 0;
+      min-height: 48px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -140,66 +153,74 @@
     }
 
     #gfTerminal .terminal-content {
-      padding: 20px;
+      padding: 18px;
       overflow-y: auto;
-      color: #00e5a0;
-      font: 13px/1.7 monospace;
-      overflow-wrap: anywhere;
+      background: #080d0b;
     }
 
-    #gfTerminal .terminal-content .terminal-title {
-      color: #f5c842;
-      font-size: 17px;
-      font-weight: bold;
-      margin: 12px 0;
+    /* =================================
+       RESTORE ORIGINAL DETAIL DESIGN
+       DO NOT REPLACE ORIGINAL STYLES
+    ================================= */
+
+    #gfTerminal .gf-detail-card {
+      display: block !important;
+      width: 100% !important;
+      opacity: 1 !important;
+      transform: none !important;
+      position: relative !important;
+      border-radius: 16px !important;
+      overflow: hidden !important;
+      background: var(--panel) !important;
+      cursor: default !important;
     }
 
-    #gfTerminal .terminal-content .terminal-field {
-      padding: 9px 0;
-      border-bottom: 1px solid #00e5a018;
+    #gfTerminal .gf-detail-card .card-body {
+      display: block !important;
+      padding: 20px 24px 28px !important;
+      position: relative !important;
+      z-index: 2 !important;
     }
 
-    #gfTerminal .terminal-content .terminal-label {
-      color: #8a9c91;
+    #gfTerminal .gf-detail-card .card-name-heading {
+      display: block !important;
+    }
+
+    #gfTerminal .gf-detail-card .info-row {
+      display: flex !important;
+    }
+
+    #gfTerminal .gf-detail-card .phone-block {
+      display: block !important;
+    }
+
+    #gfTerminal .gf-detail-card .phone-actions {
+      display: flex !important;
+    }
+
+    #gfTerminal .gf-detail-card .btn-call,
+    #gfTerminal .gf-detail-card .btn-copy {
+      display: inline-flex !important;
+    }
+
+    #gfTerminal .gf-detail-card .info-icon {
+      display: flex !important;
+    }
+
+    #gfTerminal .gf-detail-card .info-lbl,
+    #gfTerminal .gf-detail-card .info-val {
       display: block;
-      font-size: 10px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
     }
 
-    #gfTerminal .terminal-content .terminal-value {
-      color: #00e5a0;
-      white-space: pre-wrap;
+    #gfTerminal .terminal-content .gf-detail-card .card-img-wrap {
+      display: none !important;
     }
 
-    #gfTerminal .terminal-content .terminal-phone {
-      display: inline-block;
-      margin: 5px 5px 5px 0;
-      padding: 5px 9px;
-      border: 1px solid #00e5a044;
-      border-radius: 5px;
-      color: #f5c842;
-      text-decoration: none;
-    }
+    @media(max-width:620px) {
 
-    #gfTerminal .terminal-content .terminal-photo {
-      width: 100%;
-      max-height: 230px;
-      object-fit: contain;
-      border-radius: 8px;
-      margin-bottom: 12px;
-      background: #101a15;
-    }
-
-    #gfTerminal .terminal-content .terminal-prompt {
-      color: #f5c842;
-      margin-top: 15px;
-    }
-
-    @media(max-width: 620px) {
       .cards-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-        gap: 7px !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px !important;
         padding: 0 9px 20px !important;
       }
 
@@ -215,26 +236,48 @@
         left: 3px !important;
       }
 
+      .gf-bomb {
+        font-size: 14px;
+        right: 4px;
+        bottom: 4px;
+      }
+
       #gfTerminal {
         padding: 8px;
       }
 
-      #gfTerminal .terminal-content {
-        padding: 13px;
-        font-size: 12px;
+      #gfTerminal .terminal-window {
+        max-height: 92vh;
       }
 
-      #gfTerminal .terminal-window {
-        max-height: 90vh;
+      #gfTerminal .terminal-content {
+        padding: 10px;
+      }
+
+      #gfTerminal .gf-detail-card .card-body {
+        padding: 16px 13px 22px !important;
+      }
+
+      #gfTerminal .gf-detail-card .phone-actions {
+        flex-direction: column !important;
+      }
+
+      #gfTerminal .gf-detail-card .btn-call,
+      #gfTerminal .gf-detail-card .btn-copy {
+        justify-content: center !important;
       }
     }
+
   `;
 
   document.head.appendChild(style);
 
-  /* CREATE TERMINAL */
+  /* =================================
+     CREATE TERMINAL
+  ================================= */
 
   const terminal = document.createElement("div");
+
   terminal.id = "gfTerminal";
 
   terminal.innerHTML = `
@@ -242,7 +285,9 @@
 
       <div class="terminal-header">
         <span>● GF_DATABASE / TERMINAL</span>
-        <button class="terminal-close" aria-label="Close">×</button>
+
+        <button class="terminal-close"
+          aria-label="Close">×</button>
       </div>
 
       <div class="terminal-content"></div>
@@ -252,7 +297,8 @@
 
   document.body.appendChild(terminal);
 
-  const content = terminal.querySelector(".terminal-content");
+  const content =
+    terminal.querySelector(".terminal-content");
 
   function closeTerminal() {
     terminal.classList.remove("active");
@@ -270,137 +316,48 @@
     if (e.key === "Escape") closeTerminal();
   });
 
-  /* EXTRACT ORIGINAL DETAILS */
+  /* =================================
+     OPEN ORIGINAL DETAILS
+  ================================= */
 
   function openDetails(card) {
 
-    const nameElement =
-      card.querySelector(".card-name-heading");
+    content.innerHTML = "";
 
-    const name = nameElement
-      ? nameElement.innerText.trim()
-      : "Unknown";
+    /* Create wrapper with original card classes */
 
-    const image = card.querySelector(".card-img-wrap img");
+    const detailCard = document.createElement("div");
 
-    let imageHTML = "";
+    detailCard.className =
+      "gf-detail-card " +
+      (card.classList.contains("ex-card") ? "ex-card " : "") +
+      (card.classList.contains("cur-card") ? "cur-card " : "") +
+      (card.classList.contains("secret-card") ? "secret-card " : "");
 
-    if (image && image.getAttribute("src")) {
-      imageHTML =
-        '<img class="terminal-photo" src="' +
-        escapeHTML(image.getAttribute("src")) +
-        '" alt="Profile">';
-    }
+    /* Copy original details without changing them */
 
-    const details = card.querySelectorAll(
-      ".card-body .info-row"
-    );
+    const originalBody = card.querySelector(".card-body");
 
-    let output = `
-      <div class="terminal-prompt">
-        root@gf-database:~$ open_profile
-      </div>
+    if (!originalBody) return;
 
-      ${imageHTML}
+    const clonedBody = originalBody.cloneNode(true);
 
-      <div class="terminal-title">
-        ${escapeHTML(name)}
-      </div>
+    detailCard.appendChild(clonedBody);
 
-      <div class="terminal-field">
-        <span class="terminal-label">Record ID</span>
-        <span class="terminal-value">
-          ${escapeHTML(
-            card.querySelector(".num-badge")
-              ?.innerText.trim() || "N/A"
-          )}
-        </span>
-      </div>
-    `;
+    content.appendChild(detailCard);
 
-    details.forEach(function(row) {
-
-      const label = row.querySelector(".info-lbl");
-
-      if (!label) return;
-
-      const labelText = label.innerText.trim();
-
-      const phoneBlocks = row.querySelectorAll(".phone-block");
-
-      let valueHTML = "";
-
-      if (phoneBlocks.length) {
-
-        phoneBlocks.forEach(function(phone) {
-
-          const number = phone.querySelector(".phone-num");
-          const tag = phone.querySelector(".phone-tag");
-
-          if (!number) return;
-
-          const numberText = number.innerText.trim();
-
-          const phoneLink = numberText.replace(
-            /[^0-9+]/g, ""
-          );
-
-          valueHTML += `
-            <a class="terminal-phone"
-               href="tel:${escapeHTML(phoneLink)}">
-              ${tag ? escapeHTML(tag.innerText.trim()) + ": " : ""}
-              ${escapeHTML(numberText)}
-            </a>
-          `;
-        });
-
-      } else {
-
-        const value = row.querySelector(".info-val");
-
-        if (value) {
-          valueHTML = escapeHTML(value.innerText.trim());
-        }
-      }
-
-      output += `
-        <div class="terminal-field">
-          <span class="terminal-label">
-            ${escapeHTML(labelText)}
-          </span>
-
-          <span class="terminal-value">
-            ${valueHTML || "N/A"}
-          </span>
-        </div>
-      `;
-    });
-
-    output += `
-      <div class="terminal-prompt">
-        root@gf-database:~$ _
-      </div>
-    `;
-
-    content.innerHTML = output;
+    /* Show terminal */
 
     terminal.classList.add("active");
+
     document.body.style.overflow = "hidden";
+
+    content.scrollTop = 0;
   }
 
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, function(c) {
-      return {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      }[c];
-    });
-  }
-
-  /* CONNECT ALL EXISTING AND FUTURE CARDS */
+  /* =================================
+     INITIALIZE GALLERY
+  ================================= */
 
   function initializeCards() {
 
@@ -410,6 +367,35 @@
         if (card.dataset.gfConnected) return;
 
         card.dataset.gfConnected = "true";
+
+        /* Identify selected bomb profiles */
+
+        const heading = card.querySelector(
+          ".card-name-heading"
+        );
+
+        const name = heading
+          ? heading.innerText.trim().toLowerCase()
+          : "";
+
+        const bombNames = [
+          "sapna",
+          "jyoti singh",
+          "ujala giri"
+        ];
+
+        if (bombNames.includes(name)) {
+
+          const bomb = document.createElement("span");
+
+          bomb.className = "gf-bomb";
+          bomb.textContent = "💣";
+
+          card.querySelector(".card-img-wrap")
+            .appendChild(bomb);
+        }
+
+        /* Photo click */
 
         card.addEventListener("click", function(e) {
 
@@ -424,7 +410,9 @@
 
   initializeCards();
 
-  /* OBSERVE FUTURE ADDITIONS */
+  /* =================================
+     FUTURE AUTOMATIC ENTRIES
+  ================================= */
 
   const observer = new MutationObserver(function() {
     initializeCards();
