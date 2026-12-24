@@ -1,116 +1,563 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>💕 My Girlfriends List</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Josefin+Sans:wght@100;300;400;600;700&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<div class="ambience"><span></span><span></span><span></span></div>
-  
-  <div class="sec-div"><div class="sec-div-inner ex"><div class="pulse-dot"></div>My Girlfriends<div class="pulse-dot"></div></div></div>
 
+<body>
+
+<div class="ambience">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<!-- MAIN SITE -->
+<div id="mainSite">
+
+  <div class="sec-div">
+    <div class="sec-div-inner ex">
+      <div class="pulse-dot"></div>
+      My Girlfriends
+      <div class="pulse-dot"></div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
   <div class="cards-grid">
-    <!-- 1 Muskan -->
+
+    <!-- 01. MUSKAN JAISWAL -->
     <div class="card ex-card">
+
       <div class="card-img-wrap">
-        <img src="Photo/First-love.jpg" alt="Muskan Jaiswal" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="img-placeholder" style="display:none"><div class="ico">👩</div><span>No Photo</span></div>
-        <div class="num-badge">01</div><div class="img-badge ex">💔 Ex</div>
-        <div class="img-name-overlay"><h2>Muskan Jaiswal</h2></div>
+
+        <img
+          src="Photo/First-love.jpg"
+          alt="Muskan Jaiswal"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+        >
+
+        <div class="img-placeholder" style="display:none">
+          <div class="ico">👩</div>
+          <span>No Photo</span>
+        </div>
+
+        <div class="num-badge">01</div>
+        <div class="img-badge ex">💔 Ex</div>
+
+        <div class="img-name-overlay">
+          <h2>Muskan Jaiswal</h2>
+        </div>
+
       </div>
+
+      <!-- DETAILS: Hidden in gallery, displayed in terminal -->
       <div class="card-body">
+
         <div class="card-name-heading">Muskan Jaiswal</div>
-        <div class="info-row"><div class="info-icon">📞</div><div style="width:100%"><div class="info-lbl">Phone Number</div>
-          <div class="phone-block"><div class="phone-top"><span class="phone-num">+91 82357 18119</span></div>
-          <div class="phone-actions"><a class="btn-call" href="tel:+918235718119">📞 Call</a><button class="btn-copy" onclick="copyNum(this,'+918235718119')">📋 Copy</button></div></div>
-        </div></div>
-        <div class="info-row"><div class="info-icon">🏠</div><div><div class="info-lbl">Address</div><div class="info-val">Madhubani Ghat, Motihari, Bihar</div></div></div>
-        <div class="info-row"><div class="info-icon">💔</div><div><div class="info-lbl">Breakup Reason</div><div class="info-val">Her father found out about my love</div></div></div>
-        <div class="info-row"><div class="info-icon">⏳</div><div><div class="info-lbl">Relationship Span</div><div class="info-val">8 Months</div></div></div>
-        <div class="info-row"><div class="info-icon">🎂</div><div><div class="info-lbl">Birthday</div><div class="info-val">27 June 🎉</div></div></div>
+
+        <div class="info-row">
+          <div class="info-icon">📞</div>
+
+          <div style="width:100%">
+            <div class="info-lbl">Phone Number</div>
+
+            <div class="phone-block">
+
+              <div class="phone-top">
+                <span class="phone-num">+91 82357 18119</span>
+              </div>
+
+              <div class="phone-actions">
+
+                <a class="btn-call" href="tel:+918235718119">
+                  📞 Call
+                </a>
+
+                <button
+                  class="btn-copy"
+                  onclick="copyNum(this,'+918235718119')"
+                >
+                  📋 Copy
+                </button>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-icon">🏠</div>
+          <div>
+            <div class="info-lbl">Address</div>
+            <div class="info-val">Madhubani Ghat, Motihari, Bihar</div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-icon">💔</div>
+          <div>
+            <div class="info-lbl">Breakup Reason</div>
+            <div class="info-val">Her father found out about my love</div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-icon">⏳</div>
+          <div>
+            <div class="info-lbl">Relationship Span</div>
+            <div class="info-val">8 Months</div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-icon">🎂</div>
+          <div>
+            <div class="info-lbl">Birthday</div>
+            <div class="info-val">27 June 🎉</div>
+          </div>
+        </div>
+
       </div>
     </div>
 
-  
+    <!-- ADD MORE GIRLFRIEND CARDS HERE -->
+
   </div>
 
+  <!-- RELATIONSHIP MAP -->
   <div class="map-section">
-  <h2 class="map-title">📍 Relationship Map</h2>
 
-  <div class="map-wrapper">
-    <img src="Photo/IndianMap.png" class="floating-map">
-  </div>
+    <h2 class="map-title">📍 Relationship Map</h2>
+
+    <div class="map-wrapper">
+      <img
+        src="Photo/IndianMap.png"
+        class="floating-map"
+        alt="India Relationship Map"
+      >
+    </div>
+
   </div>
 
 </div>
 
+
+<!-- TOAST -->
 <div id="toast">✓ Number Copied!</div>
 
+
+<!-- TERMINAL MODAL -->
+<div id="gfTerminal" class="gf-terminal">
+
+  <div class="gf-terminal-header">
+
+    <div class="gf-terminal-dots">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="gf-terminal-title">
+      GIRLFRIEND_DATABASE.exe
+    </div>
+
+    <button
+      type="button"
+      class="gf-terminal-close"
+      id="gfTerminalClose"
+      aria-label="Close details"
+    >
+      ×
+    </button>
+
+  </div>
+
+  <div class="gf-terminal-content" id="gfTerminalContent"></div>
+
+</div>
+
+
 <script>
-async function doLogin(){
-  const btn=document.getElementById('loginBtn');
-  const err=document.getElementById('loginErr');
-  const u=document.getElementById('uInput').value.trim();
-  const p=document.getElementById('pInput').value.trim();
-  if(!u||!p){showErr('Please enter both username and password.');return;}
-  btn.disabled=true;btn.textContent='Verifying...';err.classList.remove('show');
-  try{
-    const [uRes,pRes]=await Promise.all([
-      fetch('https://raw.githubusercontent.com/biz-rahul/RKP/main/UR/GF-Pass/user.txt',{cache:'no-store'}),
-      fetch('https://raw.githubusercontent.com/biz-rahul/RKP/main/UR/GF-Pass/pass.txt',{cache:'no-store'})
-    ]);
-    if(!uRes.ok||!pRes.ok)throw new Error('Network error');
-    const validUser=(await uRes.text()).trim();
-    const validPass=(await pRes.text()).trim();
-    if(u===validUser&&p===validPass){
-      const ls=document.getElementById('loginScreen');
-      ls.style.transition='opacity .5s ease';ls.style.opacity='0';
-      setTimeout(()=>{
-        ls.style.display='none';
-        const ms=document.getElementById('mainSite');ms.style.display='block';
-        // staggered card animation
-        document.querySelectorAll('.card').forEach((c,i)=>{
-          setTimeout(()=>c.classList.add('visible'),i*80);
-        });
-      },500);
-    }else{
-      showErr('❌ Wrong username or password. Try again.');
-      btn.disabled=false;btn.textContent='Unlock  →';
-    }
-  }catch(e){
-    showErr('⚠️ Network error. Please check your connection.');
-    btn.disabled=false;btn.textContent='Unlock  →';
+
+/* =========================================
+   LOGIN
+========================================= */
+
+async function doLogin() {
+
+  const btn = document.getElementById('loginBtn');
+  const err = document.getElementById('loginErr');
+
+  if (!btn || !err) return;
+
+  const u = document.getElementById('uInput').value.trim();
+  const p = document.getElementById('pInput').value.trim();
+
+  if (!u || !p) {
+    showErr('Please enter both username and password.');
+    return;
   }
-}
-function showErr(msg){
-  const err=document.getElementById('loginErr');
-  err.textContent=msg;err.classList.add('show');
-  const box=document.querySelector('.login-box');
-  box.style.animation='none';
-  setTimeout(()=>{box.style.animation='shake .4s ease';},10);
-}
-document.addEventListener('keydown',e=>{
-  if(e.key==='Enter'&&document.getElementById('loginScreen').style.display!=='none')doLogin();
-});
-function copyNum(btn,num){
-  navigator.clipboard.writeText(num).then(()=>ok(btn)).catch(()=>{
-    const t=document.createElement('textarea');t.value=num;document.body.appendChild(t);t.select();
-    document.execCommand('copy');document.body.removeChild(t);ok(btn);
-  });
-}
-function ok(btn){
-  btn.textContent='✓ Copied!';btn.classList.add('copied');showToast();
-  setTimeout(()=>{btn.textContent='📋 Copy';btn.classList.remove('copied');},2200);
-}
-function showToast(){
-  const t=document.getElementById('toast');t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2400);
+
+  btn.disabled = true;
+  btn.textContent = 'Verifying...';
+  err.classList.remove('show');
+
+  try {
+
+    const [uRes, pRes] = await Promise.all([
+
+      fetch(
+        'https://raw.githubusercontent.com/biz-rahul/RKP/main/UR/GF-Pass/user.txt',
+        { cache: 'no-store' }
+      ),
+
+      fetch(
+        'https://raw.githubusercontent.com/biz-rahul/RKP/main/UR/GF-Pass/pass.txt',
+        { cache: 'no-store' }
+      )
+
+    ]);
+
+    if (!uRes.ok || !pRes.ok) {
+      throw new Error('Network error');
+    }
+
+    const validUser = (await uRes.text()).trim();
+    const validPass = (await pRes.text()).trim();
+
+    if (u === validUser && p === validPass) {
+
+      const ms = document.getElementById('mainSite');
+
+      ms.style.display = 'block';
+
+      const cards = document.querySelectorAll('.cards-grid .card');
+
+      cards.forEach((card, i) => {
+        setTimeout(() => {
+          card.classList.add('visible');
+        }, i * 80);
+      });
+
+    } else {
+
+      showErr('❌ Wrong username or password. Try again.');
+
+      btn.disabled = false;
+      btn.textContent = 'Unlock  →';
+
+    }
+
+  } catch (e) {
+
+    showErr('⚠️ Network error. Please check your connection.');
+
+    btn.disabled = false;
+    btn.textContent = 'Unlock  →';
+
+  }
+
 }
 
+
+function showErr(msg) {
+
+  const err = document.getElementById('loginErr');
+  const box = document.querySelector('.login-box');
+
+  if (!err) return;
+
+  err.textContent = msg;
+  err.classList.add('show');
+
+  if (box) {
+    box.style.animation = 'none';
+
+    setTimeout(() => {
+      box.style.animation = 'shake .4s ease';
+    }, 10);
+  }
+
+}
+
+
+/* =========================================
+   ENTER KEY LOGIN
+========================================= */
+
+document.addEventListener('keydown', function(e) {
+
+  const loginScreen = document.getElementById('loginScreen');
+
+  if (
+    e.key === 'Enter' &&
+    loginScreen &&
+    getComputedStyle(loginScreen).display !== 'none'
+  ) {
+    doLogin();
+  }
+
+});
+
+
+/* =========================================
+   COPY PHONE NUMBER
+========================================= */
+
+function copyNum(btn, num) {
+
+  if (navigator.clipboard && window.isSecureContext) {
+
+    navigator.clipboard.writeText(num)
+      .then(() => ok(btn))
+      .catch(() => fallbackCopy(btn, num));
+
+  } else {
+
+    fallbackCopy(btn, num);
+
+  }
+
+}
+
+
+function fallbackCopy(btn, num) {
+
+  const t = document.createElement('textarea');
+
+  t.value = num;
+  t.style.position = 'fixed';
+  t.style.opacity = '0';
+
+  document.body.appendChild(t);
+
+  t.select();
+
+  try {
+    document.execCommand('copy');
+    ok(btn);
+  } catch (e) {
+    showToast('Copy failed!');
+  }
+
+  document.body.removeChild(t);
+
+}
+
+
+function ok(btn) {
+
+  btn.textContent = '✓ Copied!';
+  btn.classList.add('copied');
+
+  showToast('✓ Number Copied!');
+
+  setTimeout(() => {
+
+    btn.textContent = '📋 Copy';
+    btn.classList.remove('copied');
+
+  }, 2200);
+
+}
+
+
+function showToast(message) {
+
+  const t = document.getElementById('toast');
+
+  t.textContent = message || '✓ Number Copied!';
+  t.classList.add('show');
+
+  setTimeout(() => {
+    t.classList.remove('show');
+  }, 2400);
+
+}
+
+
+/* =========================================
+   GALLERY UPGRADE
+========================================= */
+
+(function() {
+
+  'use strict';
+
+  const cardsGrid = document.querySelector('.cards-grid');
+
+  if (!cardsGrid) return;
+
+  const terminal = document.getElementById('gfTerminal');
+  const terminalContent = document.getElementById('gfTerminalContent');
+  const closeButton = document.getElementById('gfTerminalClose');
+
+  if (!terminal || !terminalContent || !closeButton) return;
+
+
+  /* ---------------------------------------
+     SPECIAL SHIELD ICON NAMES
+     Add names here when needed.
+  --------------------------------------- */
+
+  const shieldNames = [
+    'muskan jaiswal'
+  ];
+
+
+  /* ---------------------------------------
+     ADD SHIELD ICON
+  --------------------------------------- */
+
+  function addShield(card) {
+
+    const heading = card.querySelector('.card-name-heading');
+    const imageWrap = card.querySelector('.card-img-wrap');
+
+    if (!heading || !imageWrap) return;
+
+    const name = heading.textContent.trim().toLowerCase();
+
+    if (!shieldNames.includes(name)) return;
+
+    if (imageWrap.querySelector('.gf-shield')) return;
+
+    const shield = document.createElement('span');
+
+    shield.className = 'gf-shield';
+    shield.textContent = '🛡️';
+    shield.setAttribute('aria-label', 'Special');
+
+    imageWrap.appendChild(shield);
+
+  }
+
+
+  /* ---------------------------------------
+     OPEN TERMINAL
+  --------------------------------------- */
+
+  function openDetails(card) {
+
+    const body = card.querySelector('.card-body');
+
+    if (!body) return;
+
+    terminalContent.innerHTML = '';
+
+    const clonedDetails = body.cloneNode(true);
+
+    clonedDetails.style.display = 'block';
+
+    terminalContent.appendChild(clonedDetails);
+
+    terminal.classList.add('active');
+
+    document.body.classList.add('gf-terminal-open');
+
+  }
+
+
+  /* ---------------------------------------
+     CLOSE TERMINAL
+  --------------------------------------- */
+
+  function closeDetails() {
+
+    terminal.classList.remove('active');
+
+    document.body.classList.remove('gf-terminal-open');
+
+    setTimeout(() => {
+      terminalContent.innerHTML = '';
+    }, 300);
+
+  }
+
+
+  closeButton.addEventListener('click', closeDetails);
+
+
+  terminal.addEventListener('click', function(e) {
+
+    if (e.target === terminal) {
+      closeDetails();
+    }
+
+  });
+
+
+  document.addEventListener('keydown', function(e) {
+
+    if (e.key === 'Escape' && terminal.classList.contains('active')) {
+      closeDetails();
+    }
+
+  });
+
+
+  /* ---------------------------------------
+     INITIALIZE CARDS
+  --------------------------------------- */
+
+  function initializeCards() {
+
+    cardsGrid.querySelectorAll('.card').forEach(card => {
+
+      addShield(card);
+
+      if (card.dataset.gfConnected === 'true') return;
+
+      card.dataset.gfConnected = 'true';
+
+      card.addEventListener('click', function(e) {
+
+        if (
+          e.target.closest('button') ||
+          e.target.closest('a')
+        ) {
+          return;
+        }
+
+        openDetails(card);
+
+      });
+
+    });
+
+  }
+
+
+  /* ---------------------------------------
+     AUTOMATIC NEW CARD DETECTION
+
+     New cards added later are initialized
+     without manually editing this script.
+  --------------------------------------- */
+
+  initializeCards();
+
+  const observer = new MutationObserver(function() {
+    initializeCards();
+  });
+
+  observer.observe(cardsGrid, {
+    childList: true,
+    subtree: true
+  });
+
+})();
+
 </script>
-<script src="gallery-upgrade.js"></script>
+
 </body>
 </html>
