@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,15 +15,18 @@
 
 <body>
 
+<!-- BACKGROUND AMBIENCE -->
 <div class="ambience">
   <span></span>
   <span></span>
   <span></span>
 </div>
 
-<!-- MAIN SITE -->
+
+<!-- MAIN WEBSITE -->
 <div id="mainSite">
 
+  <!-- SECTION TITLE -->
   <div class="sec-div">
     <div class="sec-div-inner ex">
       <div class="pulse-dot"></div>
@@ -31,12 +35,17 @@
     </div>
   </div>
 
-  <!-- GALLERY -->
+
+  <!-- GIRLFRIENDS GALLERY -->
   <div class="cards-grid">
 
-    <!-- 01. MUSKAN JAISWAL -->
+    <!-- =================================
+         01. MUSKAN JAISWAL
+    ================================== -->
+
     <div class="card ex-card">
 
+      <!-- PHOTO -->
       <div class="card-img-wrap">
 
         <img
@@ -51,6 +60,7 @@
         </div>
 
         <div class="num-badge">01</div>
+
         <div class="img-badge ex">💔 Ex</div>
 
         <div class="img-name-overlay">
@@ -59,15 +69,22 @@
 
       </div>
 
-      <!-- DETAILS: Hidden in gallery, displayed in terminal -->
+
+      <!-- PERSONAL DETAILS -->
       <div class="card-body">
 
-        <div class="card-name-heading">Muskan Jaiswal</div>
+        <div class="card-name-heading">
+          Muskan Jaiswal
+        </div>
 
+
+        <!-- PHONE -->
         <div class="info-row">
+
           <div class="info-icon">📞</div>
 
           <div style="width:100%">
+
             <div class="info-lbl">Phone Number</div>
 
             <div class="phone-block">
@@ -78,11 +95,15 @@
 
               <div class="phone-actions">
 
-                <a class="btn-call" href="tel:+918235718119">
+                <a
+                  class="btn-call"
+                  href="tel:+918235718119"
+                >
                   📞 Call
                 </a>
 
                 <button
+                  type="button"
                   class="btn-copy"
                   onclick="copyNum(this,'+918235718119')"
                 >
@@ -90,60 +111,94 @@
                 </button>
 
               </div>
+
             </div>
+
           </div>
+
         </div>
 
+
+        <!-- ADDRESS -->
         <div class="info-row">
+
           <div class="info-icon">🏠</div>
+
           <div>
             <div class="info-lbl">Address</div>
-            <div class="info-val">Madhubani Ghat, Motihari, Bihar</div>
+            <div class="info-val">
+              Madhubani Ghat, Motihari, Bihar
+            </div>
           </div>
+
         </div>
 
+
+        <!-- BREAKUP REASON -->
         <div class="info-row">
+
           <div class="info-icon">💔</div>
+
           <div>
             <div class="info-lbl">Breakup Reason</div>
-            <div class="info-val">Her father found out about my love</div>
+            <div class="info-val">
+              Her father found out about my love
+            </div>
           </div>
+
         </div>
 
+
+        <!-- RELATIONSHIP SPAN -->
         <div class="info-row">
+
           <div class="info-icon">⏳</div>
+
           <div>
             <div class="info-lbl">Relationship Span</div>
             <div class="info-val">8 Months</div>
           </div>
+
         </div>
 
+
+        <!-- BIRTHDAY -->
         <div class="info-row">
+
           <div class="info-icon">🎂</div>
+
           <div>
             <div class="info-lbl">Birthday</div>
             <div class="info-val">27 June 🎉</div>
           </div>
+
         </div>
 
       </div>
+
     </div>
 
-    <!-- ADD MORE GIRLFRIEND CARDS HERE -->
+    <!-- ADD MORE CARDS HERE -->
+
 
   </div>
+
 
   <!-- RELATIONSHIP MAP -->
   <div class="map-section">
 
-    <h2 class="map-title">📍 Relationship Map</h2>
+    <h2 class="map-title">
+      📍 Relationship Map
+    </h2>
 
     <div class="map-wrapper">
+
       <img
         src="Photo/IndianMap.png"
         class="floating-map"
         alt="India Relationship Map"
       >
+
     </div>
 
   </div>
@@ -151,163 +206,64 @@
 </div>
 
 
-<!-- TOAST -->
+<!-- TOAST NOTIFICATION -->
 <div id="toast">✓ Number Copied!</div>
 
 
-<!-- TERMINAL MODAL -->
-<div id="gfTerminal" class="gf-terminal">
+<!-- =====================================
+     TERMINAL MODAL
+====================================== -->
 
-  <div class="gf-terminal-header">
+<div
+  id="gfTerminal"
+  class="gf-terminal"
+  aria-hidden="true"
+>
 
-    <div class="gf-terminal-dots">
-      <span></span>
-      <span></span>
-      <span></span>
+  <div
+    class="gf-terminal-window"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Girlfriend details"
+  >
+
+    <!-- TERMINAL HEADER -->
+    <div class="gf-terminal-header">
+
+      <div class="gf-terminal-dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="gf-terminal-title">
+        GIRLFRIEND_DATABASE.exe
+      </div>
+
+      <button
+        type="button"
+        class="gf-terminal-close"
+        id="gfTerminalClose"
+        aria-label="Close terminal"
+      >
+        ×
+      </button>
+
     </div>
 
-    <div class="gf-terminal-title">
-      GIRLFRIEND_DATABASE.exe
-    </div>
 
-    <button
-      type="button"
-      class="gf-terminal-close"
-      id="gfTerminalClose"
-      aria-label="Close details"
-    >
-      ×
-    </button>
+    <!-- TERMINAL DETAILS -->
+    <div
+      class="gf-terminal-content"
+      id="gfTerminalContent"
+    ></div>
 
   </div>
-
-  <div class="gf-terminal-content" id="gfTerminalContent"></div>
 
 </div>
 
 
 <script>
-
-/* =========================================
-   LOGIN
-========================================= */
-
-async function doLogin() {
-
-  const btn = document.getElementById('loginBtn');
-  const err = document.getElementById('loginErr');
-
-  if (!btn || !err) return;
-
-  const u = document.getElementById('uInput').value.trim();
-  const p = document.getElementById('pInput').value.trim();
-
-  if (!u || !p) {
-    showErr('Please enter both username and password.');
-    return;
-  }
-
-  btn.disabled = true;
-  btn.textContent = 'Verifying...';
-  err.classList.remove('show');
-
-  try {
-
-    const [uRes, pRes] = await Promise.all([
-
-      fetch(
-        'https://raw.githubusercontent.com/biz-rahul/RKP/main/UR/GF-Pass/user.txt',
-        { cache: 'no-store' }
-      ),
-
-      fetch(
-        'https://raw.githubusercontent.com/biz-rahul/RKP/main/UR/GF-Pass/pass.txt',
-        { cache: 'no-store' }
-      )
-
-    ]);
-
-    if (!uRes.ok || !pRes.ok) {
-      throw new Error('Network error');
-    }
-
-    const validUser = (await uRes.text()).trim();
-    const validPass = (await pRes.text()).trim();
-
-    if (u === validUser && p === validPass) {
-
-      const ms = document.getElementById('mainSite');
-
-      ms.style.display = 'block';
-
-      const cards = document.querySelectorAll('.cards-grid .card');
-
-      cards.forEach((card, i) => {
-        setTimeout(() => {
-          card.classList.add('visible');
-        }, i * 80);
-      });
-
-    } else {
-
-      showErr('❌ Wrong username or password. Try again.');
-
-      btn.disabled = false;
-      btn.textContent = 'Unlock  →';
-
-    }
-
-  } catch (e) {
-
-    showErr('⚠️ Network error. Please check your connection.');
-
-    btn.disabled = false;
-    btn.textContent = 'Unlock  →';
-
-  }
-
-}
-
-
-function showErr(msg) {
-
-  const err = document.getElementById('loginErr');
-  const box = document.querySelector('.login-box');
-
-  if (!err) return;
-
-  err.textContent = msg;
-  err.classList.add('show');
-
-  if (box) {
-    box.style.animation = 'none';
-
-    setTimeout(() => {
-      box.style.animation = 'shake .4s ease';
-    }, 10);
-  }
-
-}
-
-
-/* =========================================
-   ENTER KEY LOGIN
-========================================= */
-
-document.addEventListener('keydown', function(e) {
-
-  const loginScreen = document.getElementById('loginScreen');
-
-  if (
-    e.key === 'Enter' &&
-    loginScreen &&
-    getComputedStyle(loginScreen).display !== 'none'
-  ) {
-    doLogin();
-  }
-
-});
-
 
 /* =========================================
    COPY PHONE NUMBER
@@ -318,8 +274,12 @@ function copyNum(btn, num) {
   if (navigator.clipboard && window.isSecureContext) {
 
     navigator.clipboard.writeText(num)
-      .then(() => ok(btn))
-      .catch(() => fallbackCopy(btn, num));
+      .then(function() {
+        copySuccess(btn);
+      })
+      .catch(function() {
+        fallbackCopy(btn, num);
+      });
 
   } else {
 
@@ -332,36 +292,45 @@ function copyNum(btn, num) {
 
 function fallbackCopy(btn, num) {
 
-  const t = document.createElement('textarea');
+  var textarea = document.createElement('textarea');
 
-  t.value = num;
-  t.style.position = 'fixed';
-  t.style.opacity = '0';
+  textarea.value = num;
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
 
-  document.body.appendChild(t);
+  document.body.appendChild(textarea);
 
-  t.select();
+  textarea.select();
 
   try {
-    document.execCommand('copy');
-    ok(btn);
+
+    var success = document.execCommand('copy');
+
+    if (success) {
+      copySuccess(btn);
+    } else {
+      showToast('Copy failed!');
+    }
+
   } catch (e) {
+
     showToast('Copy failed!');
+
   }
 
-  document.body.removeChild(t);
+  document.body.removeChild(textarea);
 
 }
 
 
-function ok(btn) {
+function copySuccess(btn) {
 
   btn.textContent = '✓ Copied!';
   btn.classList.add('copied');
 
   showToast('✓ Number Copied!');
 
-  setTimeout(() => {
+  setTimeout(function() {
 
     btn.textContent = '📋 Copy';
     btn.classList.remove('copied');
@@ -371,90 +340,108 @@ function ok(btn) {
 }
 
 
+/* =========================================
+   TOAST NOTIFICATION
+========================================= */
+
 function showToast(message) {
 
-  const t = document.getElementById('toast');
+  var toast = document.getElementById('toast');
 
-  t.textContent = message || '✓ Number Copied!';
-  t.classList.add('show');
+  toast.textContent = message || '✓ Number Copied!';
+  toast.classList.add('show');
 
-  setTimeout(() => {
-    t.classList.remove('show');
+  setTimeout(function() {
+    toast.classList.remove('show');
   }, 2400);
 
 }
 
 
 /* =========================================
-   GALLERY UPGRADE
+   GALLERY SYSTEM
 ========================================= */
 
 (function() {
 
   'use strict';
 
-  const cardsGrid = document.querySelector('.cards-grid');
+  var gallery = document.querySelector('.cards-grid');
 
-  if (!cardsGrid) return;
+  var terminal = document.getElementById('gfTerminal');
 
-  const terminal = document.getElementById('gfTerminal');
-  const terminalContent = document.getElementById('gfTerminalContent');
-  const closeButton = document.getElementById('gfTerminalClose');
+  var terminalContent = document.getElementById('gfTerminalContent');
 
-  if (!terminal || !terminalContent || !closeButton) return;
+  var closeButton = document.getElementById('gfTerminalClose');
 
 
-  /* ---------------------------------------
-     SPECIAL SHIELD ICON NAMES
-     Add names here when needed.
-  --------------------------------------- */
+  if (!gallery || !terminal || !terminalContent || !closeButton) {
+    return;
+  }
 
-  const shieldNames = [
+
+  /* -----------------------------------------
+     SHIELD ICON LIST
+
+     Add lowercase names here to show 🛡️
+     on their photos.
+  ----------------------------------------- */
+
+  var shieldNames = [
     'muskan jaiswal'
   ];
 
 
-  /* ---------------------------------------
+  /* -----------------------------------------
      ADD SHIELD ICON
-  --------------------------------------- */
+  ----------------------------------------- */
 
   function addShield(card) {
 
-    const heading = card.querySelector('.card-name-heading');
-    const imageWrap = card.querySelector('.card-img-wrap');
+    var heading = card.querySelector('.card-name-heading');
 
-    if (!heading || !imageWrap) return;
+    var imageWrap = card.querySelector('.card-img-wrap');
 
-    const name = heading.textContent.trim().toLowerCase();
+    if (!heading || !imageWrap) {
+      return;
+    }
 
-    if (!shieldNames.includes(name)) return;
+    var name = heading.textContent.trim().toLowerCase();
 
-    if (imageWrap.querySelector('.gf-shield')) return;
+    if (shieldNames.indexOf(name) === -1) {
+      return;
+    }
 
-    const shield = document.createElement('span');
+    if (imageWrap.querySelector('.gf-shield')) {
+      return;
+    }
+
+    var shield = document.createElement('span');
 
     shield.className = 'gf-shield';
     shield.textContent = '🛡️';
-    shield.setAttribute('aria-label', 'Special');
+    shield.setAttribute('title', 'Special');
 
     imageWrap.appendChild(shield);
 
   }
 
 
-  /* ---------------------------------------
+  /* -----------------------------------------
      OPEN TERMINAL
-  --------------------------------------- */
+  ----------------------------------------- */
 
-  function openDetails(card) {
+  function openTerminal(card) {
 
-    const body = card.querySelector('.card-body');
+    var details = card.querySelector('.card-body');
 
-    if (!body) return;
+    if (!details) {
+      return;
+    }
 
     terminalContent.innerHTML = '';
 
-    const clonedDetails = body.cloneNode(true);
+    var clonedDetails = details.cloneNode(true);
 
     clonedDetails.style.display = 'block';
 
@@ -462,98 +449,142 @@ function showToast(message) {
 
     terminal.classList.add('active');
 
+    terminal.setAttribute('aria-hidden', 'false');
+
     document.body.classList.add('gf-terminal-open');
 
   }
 
 
-  /* ---------------------------------------
+  /* -----------------------------------------
      CLOSE TERMINAL
-  --------------------------------------- */
+  ----------------------------------------- */
 
-  function closeDetails() {
+  function closeTerminal() {
 
     terminal.classList.remove('active');
 
+    terminal.setAttribute('aria-hidden', 'true');
+
     document.body.classList.remove('gf-terminal-open');
 
-    setTimeout(() => {
-      terminalContent.innerHTML = '';
-    }, 300);
+    terminalContent.innerHTML = '';
 
   }
 
 
-  closeButton.addEventListener('click', closeDetails);
+  /* -----------------------------------------
+     CLOSE BUTTON
+  ----------------------------------------- */
 
+  closeButton.addEventListener('click', function() {
+
+    closeTerminal();
+
+  });
+
+
+  /* -----------------------------------------
+     OUTSIDE CLICK
+  ----------------------------------------- */
 
   terminal.addEventListener('click', function(e) {
 
     if (e.target === terminal) {
-      closeDetails();
+      closeTerminal();
     }
 
   });
 
+
+  /* -----------------------------------------
+     ESCAPE KEY
+  ----------------------------------------- */
 
   document.addEventListener('keydown', function(e) {
 
-    if (e.key === 'Escape' && terminal.classList.contains('active')) {
-      closeDetails();
+    if (
+      e.key === 'Escape' &&
+      terminal.classList.contains('active')
+    ) {
+
+      closeTerminal();
+
     }
 
   });
 
 
-  /* ---------------------------------------
-     INITIALIZE CARDS
-  --------------------------------------- */
+  /* -----------------------------------------
+     CARD CLICK HANDLER
+
+     Event delegation automatically supports
+     cards added later.
+  ----------------------------------------- */
+
+  gallery.addEventListener('click', function(e) {
+
+    if (
+      e.target.closest('button') ||
+      e.target.closest('a')
+    ) {
+      return;
+    }
+
+    var card = e.target.closest('.card');
+
+    if (!card || !gallery.contains(card)) {
+      return;
+    }
+
+    openTerminal(card);
+
+  });
+
+
+  /* -----------------------------------------
+     INITIALIZE EXISTING CARDS
+  ----------------------------------------- */
 
   function initializeCards() {
 
-    cardsGrid.querySelectorAll('.card').forEach(card => {
+    var cards = gallery.querySelectorAll('.card');
+
+    cards.forEach(function(card, index) {
 
       addShield(card);
 
-      if (card.dataset.gfConnected === 'true') return;
+      if (!card.classList.contains('visible')) {
 
-      card.dataset.gfConnected = 'true';
+        setTimeout(function() {
+          card.classList.add('visible');
+        }, index * 80);
 
-      card.addEventListener('click', function(e) {
-
-        if (
-          e.target.closest('button') ||
-          e.target.closest('a')
-        ) {
-          return;
-        }
-
-        openDetails(card);
-
-      });
+      }
 
     });
 
   }
 
 
-  /* ---------------------------------------
-     AUTOMATIC NEW CARD DETECTION
-
-     New cards added later are initialized
-     without manually editing this script.
-  --------------------------------------- */
-
   initializeCards();
 
-  const observer = new MutationObserver(function() {
+
+  /* -----------------------------------------
+     AUTOMATIC NEW CARD DETECTION
+  ----------------------------------------- */
+
+  var observer = new MutationObserver(function() {
+
     initializeCards();
+
   });
 
-  observer.observe(cardsGrid, {
+  observer.observe(gallery, {
     childList: true,
     subtree: true
   });
+
 
 })();
 
