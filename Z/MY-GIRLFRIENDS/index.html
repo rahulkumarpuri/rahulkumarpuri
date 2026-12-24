@@ -33,6 +33,51 @@ h2{font:400 1.8rem/1.6 Pacifico,cursive;text-align:center;color:var(--gold)}
 .ico{display:grid;place-items:center;text-decoration:none;flex:none;width:42px;height:42px;border:0;border-radius:50%;background:#ffffff22;font-size:1.2rem;cursor:pointer}
 footer{text-align:center;margin-top:34px;font-size:.8rem}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* VIP card */
+.card.vip {
+  border: 3px solid #ffb700;
+  animation: vipGlow 1.8s ease-in-out infinite alternate;
+}
+.vip .card-img-wrap {
+  position: relative;
+  background: radial-gradient(circle, #fff 0%, #ffe680 40%, #ffb700 100%);
+}
+/* chamakti lakeer */
+.vip .card-img-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(115deg, transparent 35%, #ffffffaa 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: shine 2.6s infinite;
+  pointer-events: none;
+}
+.vip .card-name-heading {
+  color: #ffd66b;
+  text-shadow: 0 0 10px #ffb700;
+}
+.vip-badge {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  z-index: 3;
+  padding: 3px 7px;
+  border: 2px solid #fff3b0;
+  border-radius: 99px;
+  background: #2a0f40;
+  color: #ffd66b;
+  font-size: 0.75rem;
+  box-shadow: 0 0 12px #ffb700;
+}
+@keyframes vipGlow {
+  from { box-shadow: 0 0 10px #ffb700; }
+  to   { box-shadow: 0 0 32px #ffd66b; }
+}
+@keyframes shine {
+  60%, 100% { transform: translateX(100%); }
+}
 </style>
 </head>
 <body>
