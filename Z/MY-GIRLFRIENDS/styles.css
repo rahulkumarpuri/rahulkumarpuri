@@ -81,6 +81,344 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 .secret-card::before{background:conic-gradient(from 0deg,transparent,rgba(168,85,247,.9),rgba(196,160,240,.8),rgba(168,85,247,.9),transparent);animation:spinBorder 4s linear infinite;}
 @keyframes spinBorder{to{--rot:360deg;}}
 
+
+/* ============================================
+   GIRLFRIEND GALLERY + TERMINAL UPGRADE
+============================================ */
+
+
+/* --------------------------------------------
+   GALLERY
+-------------------------------------------- */
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.cards-grid .card {
+  min-width: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Hide details from gallery */
+
+.cards-grid .card-body {
+  display: none !important;
+}
+
+
+/* --------------------------------------------
+   PHOTO
+-------------------------------------------- */
+
+.card-img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-img-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* --------------------------------------------
+   SHIELD ICON
+-------------------------------------------- */
+
+.gf-shield {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  font-size: 21px;
+
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 50%;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+
+  pointer-events: none;
+}
+
+
+/* --------------------------------------------
+   TERMINAL BACKDROP
+-------------------------------------------- */
+
+.gf-terminal {
+  display: none !important;
+
+  position: fixed;
+  inset: 0;
+
+  z-index: 99999;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 18px;
+
+  background: rgba(15, 15, 20, 0.72);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  align-items: center;
+  justify-content: center;
+}
+
+.gf-terminal.active {
+  display: flex !important;
+}
+
+
+/* --------------------------------------------
+   TERMINAL WINDOW
+-------------------------------------------- */
+
+.gf-terminal-window {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 650px;
+
+  max-height: 85vh;
+
+  overflow: hidden;
+
+  background: #171717;
+  color: #ffffff;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  border-radius: 15px;
+
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
+
+  animation: gfTerminalOpen 0.25s ease;
+}
+
+@keyframes gfTerminalOpen {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* --------------------------------------------
+   TERMINAL HEADER
+-------------------------------------------- */
+
+.gf-terminal-header {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  min-height: 55px;
+
+  padding: 10px 16px;
+
+  background: #222222;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+/* TERMINAL DOTS */
+
+.gf-terminal-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gf-terminal-dots span {
+  display: block;
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+}
+
+.gf-terminal-dots span:nth-child(1) {
+  background: #ff5f57;
+}
+
+.gf-terminal-dots span:nth-child(2) {
+  background: #febc2e;
+}
+
+.gf-terminal-dots span:nth-child(3) {
+  background: #28c840;
+}
+
+
+/* TERMINAL TITLE */
+
+.gf-terminal-title {
+  flex: 1;
+
+  text-align: center;
+
+  font-family: monospace;
+  font-size: 12px;
+
+  letter-spacing: 1px;
+
+  color: #d4d4d4;
+}
+
+
+/* CLOSE BUTTON */
+
+.gf-terminal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  color: white;
+
+  font-size: 25px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.gf-terminal-close:hover {
+  background: #e74c3c;
+}
+
+
+/* --------------------------------------------
+   TERMINAL CONTENT
+-------------------------------------------- */
+
+.gf-terminal-content {
+  flex: 1;
+
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 18px;
+
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Override gallery's hidden details */
+
+.gf-terminal-content .card-body {
+  display: block !important;
+
+  width: 100%;
+  height: auto;
+
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Keep original card styling inside terminal */
+
+.gf-terminal-content .card {
+  display: block !important;
+
+  width: 100%;
+
+  margin: 0;
+
+  cursor: default;
+
+  box-shadow: none;
+}
+
+
+/* --------------------------------------------
+   BODY LOCK WHEN TERMINAL IS OPEN
+-------------------------------------------- */
+
+body.gf-terminal-open {
+  overflow: hidden;
+}
+
+
+/* --------------------------------------------
+   MOBILE RESPONSIVENESS
+-------------------------------------------- */
+
+@media (max-width: 700px) {
+
+  .cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .gf-terminal {
+    padding: 10px;
+  }
+
+  .gf-terminal-window {
+    max-height: 90vh;
+    border-radius: 12px;
+  }
+
+  .gf-terminal-content {
+    padding: 12px;
+  }
+
+  .gf-terminal-title {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .cards-grid {
+    gap: 7px;
+  }
+
+}
+
 /* ── IMAGE ── */
 .card-img-wrap{position:relative;width:100%;background:#0d0b1a;display:flex;align-items:center;justify-content:center;}
 .card-img-wrap img{width:100%;height:auto;display:block;object-fit:contain;}
