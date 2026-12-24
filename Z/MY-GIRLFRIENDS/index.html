@@ -99,7 +99,113 @@ footer{text-align:center;margin-top:34px;font-size:.8rem}
   color: #2a0f40;
   font-weight: 700;
 }
-  
+
+.map-btn-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.map-trigger-btn {
+  margin: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.map-trigger-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 26px rgba(255, 183, 0, 0.65);
+}
+
+.map-trigger-btn:active {
+  transform: scale(0.98);
+}
+
+.map-modal[hidden] {
+  display: none;
+}
+
+.map-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.map-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 4, 22, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.map-modal-card {
+  position: relative;
+  z-index: 1;
+  width: min(920px, 100%);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #2a0f40;
+  border: 2px solid #ffb700;
+  box-shadow: 0 0 36px rgba(255, 183, 0, 0.45);
+  animation: mapPop 0.22s ease-out;
+}
+
+.map-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid rgba(255, 243, 176, 0.25);
+  color: #fff3b0;
+}
+
+.map-modal-head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.map-close-btn {
+  width: 34px;
+  height: 34px;
+  border: 2px solid #ffb700;
+  border-radius: 999px;
+  background: #ffb700;
+  color: #2a0f40;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.map-modal-body {
+  padding: 14px;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  background: #160724;
+}
+
+.map-modal-body img {
+  max-width: 100%;
+  max-height: 74vh;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.map-error {
+  color: #fff3b0;
+  margin: 24px;
+}
+
+@keyframes mapPop {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
 </style>
 </head>
 <body>
@@ -374,6 +480,25 @@ footer{text-align:center;margin-top:34px;font-size:.8rem}
   <span class="vip-percent" id="vipPercent">0%</span>
 </footer>
 
+  <div class="map-btn-wrap">
+  <button type="button" class="vip-stats-bar map-trigger-btn" id="openMapBtn" aria-haspopup="dialog" aria-controls="mapModal">
+    <span>🗺️ Show relationship map</span>
+  </button>
+</div>
+
+<div class="map-modal" id="mapModal" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle" hidden>
+  <div class="map-modal-backdrop" id="mapBackdrop"></div>
+  <div class="map-modal-card">
+    <div class="map-modal-head">
+      <h3 id="mapModalTitle">🗺️ Relationship Map</h3>
+      <button type="button" class="map-close-btn" id="closeMapBtn" aria-label="Close map">✕</button>
+    </div>
+    <div class="map-modal-body">
+      <img src="Photo/IndianMap.png" alt="Relationship Map of India" onerror="this.replaceWith(Object.assign(document.createElement('p'), {className:'map-error', textContent:'Photo/IndianMap.png load nahi ho paayi.'}))">
+    </div>
+  </div>
+</div>
+
   
 <dialog id="box" aria-labelledby="dName">
   <h2 id="dName"></h2>
@@ -446,6 +571,37 @@ box.addEventListener("click", e => { if (e.target === box) box.close(); });
   }
 
   document.addEventListener("DOMContentLoaded", updateVipStats);
+</script>
+
+  <script>
+  (function () {
+    const openBtn = document.getElementById("openMapBtn");
+    const closeBtn = document.getElementById("closeMapBtn");
+    const backdrop = document.getElementById("mapBackdrop");
+    const modal = document.getElementById("mapModal");
+
+    if (!openBtn || !modal) return;
+
+    function openMap() {
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeMap() {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    openBtn.addEventListener("click", openMap);
+    closeBtn?.addEventListener("click", closeMap);
+    backdrop?.addEventListener("click", closeMap);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.hidden) {
+        closeMap();
+      }
+    });
+  })();
 </script>
 
 </body>
