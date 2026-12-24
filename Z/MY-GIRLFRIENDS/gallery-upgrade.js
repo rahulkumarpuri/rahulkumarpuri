@@ -355,6 +355,64 @@
     content.scrollTop = 0;
   }
 
+  
+/* ==========================================
+   HTML STRUCTURE AUTO-REPAIR
+   Keeps orphaned details inside their cards.
+   ========================================== */
+
+(function repairGirlfriendCards() {
+
+    const grid = document.querySelector('.cards-grid');
+
+    if (!grid) return;
+
+    let currentCard = null;
+
+    // Read cards and detail rows in their original document order.
+    const elements = document.querySelectorAll('.card, .info-row');
+
+    elements.forEach(function(element) {
+
+        // Found a new card.
+        if (element.classList.contains('card')) {
+
+            currentCard = element;
+
+            // Bring cards accidentally placed outside the grid back.
+            if (!grid.contains(element)) {
+                grid.appendChild(element);
+            }
+
+            return;
+        }
+
+        // Ignore details that already belong to a card.
+        if (element.classList.contains('info-row')) {
+
+            if (element.closest('.card')) return;
+
+            // Attach orphaned details to the preceding card.
+            if (currentCard) {
+
+                let body = currentCard.querySelector('.card-body');
+
+                if (!body) {
+                    body = document.createElement('div');
+                    body.className = 'card-body';
+                    currentCard.appendChild(body);
+                }
+
+                body.appendChild(element);
+            }
+        }
+
+    });
+
+})();
+
+
+  
   /* =================================
      INITIALIZE GALLERY
   ================================= */
