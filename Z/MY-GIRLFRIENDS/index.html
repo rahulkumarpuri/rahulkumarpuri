@@ -34,17 +34,25 @@ h2{font:400 1.8rem/1.6 Pacifico,cursive;text-align:center;color:var(--gold)}
 footer{text-align:center;margin-top:34px;font-size:.8rem}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-  /* VIP card */
-.card.vip {
+
+/* VIP wrapper card */
+.VIP {
+  position: relative;
+}
+
+.VIP .card {
   border: 3px solid #ffb700;
   animation: vipGlow 1.8s ease-in-out infinite alternate;
 }
-.vip .card-img-wrap {
+
+.VIP .card-img-wrap {
   position: relative;
+  overflow: hidden;
   background: radial-gradient(circle, #fff 0%, #ffe680 40%, #ffb700 100%);
 }
+
 /* chamakti lakeer */
-.vip .card-img-wrap::after {
+.VIP .card-img-wrap::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -54,11 +62,15 @@ footer{text-align:center;margin-top:34px;font-size:.8rem}
   animation: shine 2.6s infinite;
   pointer-events: none;
 }
-.vip .card-name-heading {
+
+.VIP .card-name-heading {
   color: #ffd66b;
   text-shadow: 0 0 10px #ffb700;
 }
-.vip-badge {
+
+/* automatic VIP badge (no extra HTML needed) */
+.VIP .card-img-wrap::before {
+  content: "👑 VIP";
   position: absolute;
   right: 4px;
   bottom: 4px;
@@ -70,14 +82,18 @@ footer{text-align:center;margin-top:34px;font-size:.8rem}
   color: #ffd66b;
   font-size: 0.75rem;
   box-shadow: 0 0 12px #ffb700;
+  pointer-events: none;
 }
+
 @keyframes vipGlow {
   from { box-shadow: 0 0 10px #ffb700; }
   to   { box-shadow: 0 0 32px #ffd66b; }
 }
+
 @keyframes shine {
   60%, 100% { transform: translateX(100%); }
 }
+
 </style>
 </head>
 <body>
@@ -163,6 +179,7 @@ footer{text-align:center;margin-top:34px;font-size:.8rem}
     </div>
 
     <!-- 5 Sapna -->
+  <div class="VIP">
     <div class="card" tabindex="0" role="button" style="--c:#ffe3a3">
       <div class="card-img-wrap">
         <img src="Photo/5.png" alt="Sapna" onerror="this.style.display='none'">
@@ -190,6 +207,8 @@ footer{text-align:center;margin-top:34px;font-size:.8rem}
         <div class="info-row"><div class="info-icon">🎂</div><div class="info"><div class="info-lbl">Birthday</div><div class="info-val">20 February 🌹</div></div></div>
       </div>
     </div>
+  </div>
+    
 
     <!-- 6 Raushani Goswami -->
     <div class="card" tabindex="0" role="button" style="--c:#ffd0b5">
@@ -228,6 +247,7 @@ footer{text-align:center;margin-top:34px;font-size:.8rem}
     </div>
 
     <!-- 8 Jyoti Singh -->
+  <div class="VIP">
     <div class="card" tabindex="0" role="button" style="--c:#bde0fe">
       <div class="card-img-wrap">
         <img src="Photo/8.png" alt="Jyoti Singh" onerror="this.style.display='none'">
@@ -255,6 +275,7 @@ footer{text-align:center;margin-top:34px;font-size:.8rem}
         <div class="info-row"><div class="info-icon">🎨</div><div class="info"><div class="info-lbl">Fav Colour / Song</div><div class="info-val">Black 🖤 · Tum Hi Aana 🎵</div></div></div>
       </div>
     </div>
+  </div>
 
     <!-- 9 Anuradha Kannaujiya -->
     <div class="card" tabindex="0" role="button" style="--c:#d9c2ff">
@@ -277,6 +298,7 @@ footer{text-align:center;margin-top:34px;font-size:.8rem}
     </div>
 
     <!-- 10 Rina Giri -->
+  <div class="VIP">
     <div class="card" tabindex="0" role="button" style="--c:#c7f0bd">
       <div class="card-img-wrap">
         <img src="Photo/10.jpg" alt="Rina Giri" onerror="this.style.display='none'">
@@ -287,8 +309,10 @@ footer{text-align:center;margin-top:34px;font-size:.8rem}
         <div class="info-row"><div class="info-icon">🏠</div><div class="info"><div class="info-lbl">Address</div><div class="info-val">Pipra, Bihar</div></div></div>
       </div>
     </div>
+  </div>
 
     <!-- 11 Ujala Giri -->
+  <div class="VIP">
     <div class="card" tabindex="0" role="button" style="--c:#ffe3a3">
       <div class="card-img-wrap">
         <img src="Photo/11.jpg" alt="Ujala Giri" onerror="this.style.display='none'">
@@ -303,8 +327,10 @@ footer{text-align:center;margin-top:34px;font-size:.8rem}
         <div class="info-row"><div class="info-icon">💚</div><div class="info"><div class="info-lbl">Relationship Since</div><div class="info-val">Running Now 💚</div></div></div>
       </div>
     </div>
+  </div>
 
     <!-- 12 Sohani Giri -->
+  <div class="VIP">
     <div class="card" tabindex="0" role="button" style="--c:#ffd0b5">
       <div class="card-img-wrap">
         <img src="Photo/12.jpg" alt="Sohani Giri" onerror="this.style.display='none'">
@@ -317,8 +343,10 @@ footer{text-align:center;margin-top:34px;font-size:.8rem}
         <div class="info-row"><div class="info-icon">💚</div><div class="info"><div class="info-lbl">Relationship Since</div><div class="info-val">December 16, 2026</div></div></div>
       </div>
     </div>
+  </div>
 
     <!-- 13 Nisha Giri -->
+  <div class="VIP">
     <div class="card" tabindex="0" role="button" style="--c:#ffc2d4">
       <div class="card-img-wrap">
         <img src="Photo/13.jpg" alt="Nisha Giri" onerror="this.style.display='none'">
@@ -330,6 +358,7 @@ footer{text-align:center;margin-top:34px;font-size:.8rem}
         <div class="info-row"><div class="info-icon">💚</div><div class="info"><div class="info-lbl">Relationship Since</div><div class="info-val">December 18, 2026</div></div></div>
       </div>
     </div>
+  </div>
 
 </main>
 
