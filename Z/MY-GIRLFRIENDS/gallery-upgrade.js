@@ -440,9 +440,6 @@
           "sapna",
           "jyoti singh",
           "ujala giri"
-          "Rina Giri",
-          "Sohani Giri",
-          "Nisha Giri"
         ];
 
         if (bombNames.includes(name)) {
