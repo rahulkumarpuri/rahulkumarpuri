@@ -11,26 +11,26 @@
 body{min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#7b2a86,var(--night) 65%) fixed var(--night);color:#fff;font-family:Poppins,system-ui,sans-serif;padding:28px 8px}
 header{text-align:center;margin-bottom:30px}
 h1{font:400 clamp(2rem,8.5vw,4.2rem)/1.5 Pacifico,cursive;color:var(--pink);text-shadow:0 0 8px var(--pink),0 0 30px var(--pink)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.5vw,26px);max-width:920px;margin:auto}
+.cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.5vw,26px);max-width:920px;margin:auto}
 .card{border:2px solid transparent;border-radius:18px;background:linear-gradient(#2a0f40,#2a0f40) padding-box,linear-gradient(160deg,var(--gold),var(--pink),#8b5cf6) border-box;color:#fff;font:inherit;padding:5px 5px 12px;cursor:pointer;transition:transform .25s,box-shadow .25s}
 .card:hover,.card:focus-visible{transform:translateY(-8px);box-shadow:0 0 28px var(--pink);outline:none}
-.photo{position:relative;display:grid;place-items:center;aspect-ratio:1/1;width:100%;min-height:0;border-radius:12px;overflow:hidden;background:var(--c);font-size:clamp(2.6rem,12vw,6rem)}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.name{display:block;margin-top:8px;font:600 clamp(.72rem,3vw,1.1rem)/1.3 Poppins,sans-serif}
+.card-img-wrap{position:relative;display:grid;place-items:center;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:var(--c);font-size:clamp(2.6rem,12vw,6rem)}
+.card-img-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.card-name-heading{margin-top:8px;text-align:center;font-weight:600;font-size:clamp(.72rem,3vw,1.1rem)}
+.card-body{display:none}
+.info-row{display:flex;gap:12px;align-items:center;margin-top:10px;padding:10px 12px;border-radius:14px;background:#ffffff12}
+.info-icon{font-size:1.5rem}
+.info{flex:1;min-width:0}
+.info-lbl{font-size:.8rem;color:#e7b8ff}
 dialog{margin:auto;width:min(92vw,390px);max-height:90vh;overflow:auto;border:2px solid var(--pink);border-radius:26px;padding:22px;background:#220b36;color:#fff;box-shadow:0 0 50px #ff4d8d88}
 dialog::backdrop{background:#0a0212dd}
 dialog[open]{animation:pop .25s}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
-.big{font-size:4rem;text-align:center}
 h2{font:400 1.8rem/1.6 Pacifico,cursive;text-align:center;color:var(--gold)}
-.row{display:flex;gap:12px;align-items:center;margin-top:10px;padding:10px 12px;border-radius:14px;background:#ffffff12}
-.row i{font-style:normal;font-size:1.5rem}
-.row small{display:block;color:#e7b8ff}
 .actions{display:flex;gap:10px;margin-top:14px}
 .btn{flex:1;padding:12px;border:0;border-radius:99px;font:600 .95rem Poppins,sans-serif;cursor:pointer;background:#ffffff22;color:#fff}
 .call{background:#22a55a}
 .ico{display:grid;place-items:center;text-decoration:none;flex:none;width:42px;height:42px;border:0;border-radius:50%;background:#ffffff22;font-size:1.2rem;cursor:pointer}
-.row .info{flex:1;min-width:0}
 footer{text-align:center;margin-top:34px;font-size:.8rem}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -40,66 +40,147 @@ footer{text-align:center;margin-top:34px;font-size:.8rem}
   <h1>Dil ki Directory</h1>
   <p>Card tap karo, raaz kholo 🤫</p>
 </header>
-<main class="grid" id="grid"></main>
+<main class="cards-grid">
+
+    <!-- 1 Pinky Papad -->
+    <div class="card" tabindex="0" role="button" style="--c:#ffc2d4">
+      <div class="card-img-wrap">
+        <!-- Photo lagane ke liye src badlein -->
+        <img src="Photo/1.jpg" alt="Pinky Papad" onerror="this.style.display='none'">
+        <span aria-hidden="true">👸</span>
+      </div>
+      <div class="card-name-heading">Pinky Papad</div>
+      <div class="card-body">
+        <div class="info-row"><div class="info-icon">📱</div><div class="info"><div class="info-lbl">Phone Number</div><div class="info-val">+91 00000 00001</div></div>
+          <a class="ico call" href="tel:+910000000001" aria-label="Call">📞</a>
+          <button type="button" class="ico btn-copy" data-num="+910000000001" aria-label="Copy">📋</button></div>
+        <div class="info-row"><div class="info-icon">🏠</div><div class="info"><div class="info-lbl">Address</div><div class="info-val">Golgappa Nagar</div></div></div>
+        <div class="info-row"><div class="info-icon">💔</div><div class="info"><div class="info-lbl">Breakup Reason</div><div class="info-val">Aakhri golgappa maine kha liya</div></div></div>
+        <div class="info-row"><div class="info-icon">⏳</div><div class="info"><div class="info-lbl">Relationship Span</div><div class="info-val">3 din</div></div></div>
+        <div class="info-row"><div class="info-icon">🎂</div><div class="info"><div class="info-lbl">Birthday</div><div class="info-val">30 Feb</div></div></div>
+      </div>
+    </div>
+
+    <!-- 2 Chutki Chai -->
+    <div class="card" tabindex="0" role="button" style="--c:#bde0fe">
+      <div class="card-img-wrap">
+        <!-- Photo lagane ke liye src badlein -->
+        <img src="Photo/2.jpg" alt="Chutki Chai" onerror="this.style.display='none'">
+        <span aria-hidden="true">🧚</span>
+      </div>
+      <div class="card-name-heading">Chutki Chai</div>
+      <div class="card-body">
+        <div class="info-row"><div class="info-icon">📱</div><div class="info"><div class="info-lbl">Phone Number</div><div class="info-val">+91 00000 00002</div></div>
+          <a class="ico call" href="tel:+910000000002" aria-label="Call">📞</a>
+          <button type="button" class="ico btn-copy" data-num="+910000000002" aria-label="Copy">📋</button></div>
+        <div class="info-row"><div class="info-icon">🏠</div><div class="info"><div class="info-lbl">Address</div><div class="info-val">Tapri Gali, Chaipur</div></div></div>
+        <div class="info-row"><div class="info-icon">💔</div><div class="info"><div class="info-lbl">Breakup Reason</div><div class="info-val">Chai mein biscuit gir gaya</div></div></div>
+        <div class="info-row"><div class="info-icon">⏳</div><div class="info"><div class="info-lbl">Relationship Span</div><div class="info-val">2 ghante</div></div></div>
+        <div class="info-row"><div class="info-icon">🎂</div><div class="info"><div class="info-lbl">Birthday</div><div class="info-val">31 April</div></div></div>
+      </div>
+    </div>
+
+    <!-- 3 Bubbly Barfi -->
+    <div class="card" tabindex="0" role="button" style="--c:#d9c2ff">
+      <div class="card-img-wrap">
+        <!-- Photo lagane ke liye src badlein -->
+        <img src="Photo/3.jpg" alt="Bubbly Barfi" onerror="this.style.display='none'">
+        <span aria-hidden="true">🦄</span>
+      </div>
+      <div class="card-name-heading">Bubbly Barfi</div>
+      <div class="card-body">
+        <div class="info-row"><div class="info-icon">📱</div><div class="info"><div class="info-lbl">Phone Number</div><div class="info-val">+91 00000 00003</div></div>
+          <a class="ico call" href="tel:+910000000003" aria-label="Call">📞</a>
+          <button type="button" class="ico btn-copy" data-num="+910000000003" aria-label="Copy">📋</button></div>
+        <div class="info-row"><div class="info-icon">🏠</div><div class="info"><div class="info-lbl">Address</div><div class="info-val">Mithai Lok</div></div></div>
+        <div class="info-row"><div class="info-icon">💔</div><div class="info"><div class="info-lbl">Breakup Reason</div><div class="info-val">Barfi share nahi ki</div></div></div>
+        <div class="info-row"><div class="info-icon">⏳</div><div class="info"><div class="info-lbl">Relationship Span</div><div class="info-val">1 hafta</div></div></div>
+        <div class="info-row"><div class="info-icon">🎂</div><div class="info"><div class="info-lbl">Birthday</div><div class="info-val">31 June</div></div></div>
+      </div>
+    </div>
+
+    <!-- 4 Sweety Samosa -->
+    <div class="card" tabindex="0" role="button" style="--c:#c7f0bd">
+      <div class="card-img-wrap">
+        <!-- Photo lagane ke liye src badlein -->
+        <img src="Photo/4.jpg" alt="Sweety Samosa" onerror="this.style.display='none'">
+        <span aria-hidden="true">🧜</span>
+      </div>
+      <div class="card-name-heading">Sweety Samosa</div>
+      <div class="card-body">
+        <div class="info-row"><div class="info-icon">📱</div><div class="info"><div class="info-lbl">Phone Number</div><div class="info-val">+91 00000 00004</div></div>
+          <a class="ico call" href="tel:+910000000004" aria-label="Call">📞</a>
+          <button type="button" class="ico btn-copy" data-num="+910000000004" aria-label="Copy">📋</button></div>
+        <div class="info-row"><div class="info-icon">🏠</div><div class="info"><div class="info-lbl">Address</div><div class="info-val">Chutney Vihar</div></div></div>
+        <div class="info-row"><div class="info-icon">💔</div><div class="info"><div class="info-lbl">Breakup Reason</div><div class="info-val">Hari vs laal chutney</div></div></div>
+        <div class="info-row"><div class="info-icon">⏳</div><div class="info"><div class="info-lbl">Relationship Span</div><div class="info-val">5 minute</div></div></div>
+        <div class="info-row"><div class="info-icon">🎂</div><div class="info"><div class="info-lbl">Birthday</div><div class="info-val">31 Sept</div></div></div>
+      </div>
+    </div>
+
+    <!-- 5 Dolly Dhokla -->
+    <div class="card" tabindex="0" role="button" style="--c:#ffe3a3">
+      <div class="card-img-wrap">
+        <!-- Photo lagane ke liye src badlein -->
+        <img src="Photo/5.jpg" alt="Dolly Dhokla" onerror="this.style.display='none'">
+        <span aria-hidden="true">🥷</span>
+      </div>
+      <div class="card-name-heading">Dolly Dhokla</div>
+      <div class="card-body">
+        <div class="info-row"><div class="info-icon">📱</div><div class="info"><div class="info-lbl">Phone Number</div><div class="info-val">+91 00000 00005</div></div>
+          <a class="ico call" href="tel:+910000000005" aria-label="Call">📞</a>
+          <button type="button" class="ico btn-copy" data-num="+910000000005" aria-label="Copy">📋</button></div>
+        <div class="info-row"><div class="info-icon">🏠</div><div class="info"><div class="info-lbl">Address</div><div class="info-val">Nashta Puram</div></div></div>
+        <div class="info-row"><div class="info-icon">💔</div><div class="info"><div class="info-lbl">Breakup Reason</div><div class="info-val">Maine 'hmm' reply kiya</div></div></div>
+        <div class="info-row"><div class="info-icon">⏳</div><div class="info"><div class="info-lbl">Relationship Span</div><div class="info-val">1 mahina</div></div></div>
+        <div class="info-row"><div class="info-icon">🎂</div><div class="info"><div class="info-lbl">Birthday</div><div class="info-val">31 Nov</div></div></div>
+      </div>
+    </div>
+
+    <!-- 6 Titli Tikki -->
+    <div class="card" tabindex="0" role="button" style="--c:#ffd0b5">
+      <div class="card-img-wrap">
+        <!-- Photo lagane ke liye src badlein -->
+        <img src="Photo/6.jpg" alt="Titli Tikki" onerror="this.style.display='none'">
+        <span aria-hidden="true">👽</span>
+      </div>
+      <div class="card-name-heading">Titli Tikki</div>
+      <div class="card-body">
+        <div class="info-row"><div class="info-icon">📱</div><div class="info"><div class="info-lbl">Phone Number</div><div class="info-val">+91 00000 00006</div></div>
+          <a class="ico call" href="tel:+910000000006" aria-label="Call">📞</a>
+          <button type="button" class="ico btn-copy" data-num="+910000000006" aria-label="Copy">📋</button></div>
+        <div class="info-row"><div class="info-icon">🏠</div><div class="info"><div class="info-lbl">Address</div><div class="info-val">Sector 9, Mars</div></div></div>
+        <div class="info-row"><div class="info-icon">💔</div><div class="info"><div class="info-lbl">Breakup Reason</div><div class="info-val">Apne planet wapas chali gayi</div></div></div>
+        <div class="info-row"><div class="info-icon">⏳</div><div class="info"><div class="info-lbl">Relationship Span</div><div class="info-val">1 sapna</div></div></div>
+        <div class="info-row"><div class="info-icon">🎂</div><div class="info"><div class="info-lbl">Birthday</div><div class="info-val">32 Dec</div></div></div>
+      </div>
+    </div>
+
+  </main>
 <footer>Prank page: naam, number aur details sab nakli hain 😂</footer>
 
 <dialog id="box" aria-labelledby="dName">
-  <div class="big" id="face"></div>
   <h2 id="dName"></h2>
   <div id="info"></div>
   <div class="actions"><button type="button" class="btn" id="close">✖ Band karo</button></div>
 </dialog>
 
 <script>
-// Numbers jaan-bujhkar 00000 se hain, taaki kisi asli insaan ko call na lage
-// [naam, emoji, rang, address, wajah, span, birthday, reply, photo path]
-const people = [
-  ["Pinky Papad","👸","#ffc2d4","Golgappa Nagar","Aakhri golgappa maine kha liya","3 din","30 Feb","Pehle golgappa wapas karo!",""],
-  ["Chutki Chai","🧚","#bde0fe","Tapri Gali, Chaipur","Chai mein biscuit gir gaya","2 ghante","31 April","Biscuit ab tak doob raha hai...",""],
-  ["Bubbly Barfi","🦄","#d9c2ff","Mithai Lok","Barfi share nahi ki","1 hafta","31 June","Barfi laaye ho? Nahi? Bye.",""],
-  ["Sweety Samosa","🧜","#c7f0bd","Chutney Vihar","Hari vs laal chutney","5 minute","31 Sept","Laal chutney wale se baat nahi!",""],
-  ["Dolly Dhokla","🥷","#ffe3a3","Nashta Puram","Maine 'hmm' reply kiya","1 mahina","31 Nov","Hmm.",""],
-  ["Titli Tikki","👽","#ffd0b5","Sector 9, Mars","Apne planet wapas chali gayi","1 sapna","32 Dec","Bzzz... network Mars se bahar hai",""]
-];
+const box = document.getElementById("box");
+const info = document.getElementById("info");
 
-const $ = id => document.getElementById(id);
-const box = $("box");
-let current;
-
-people.forEach((row, i) => {
-  const [name, emoji, color, address, why, span, birthday, reply, photo] = row;
-  const p = {name, emoji, address, why, span, birthday, reply, num: "+91 00000 0000" + (i + 1)};
-  const card = document.createElement("button");
-  card.type = "button";
-  card.className = "card";
-  card.style.setProperty("--c", color);
-  card.innerHTML = `<span class="photo">${emoji}</span><span class="name">${name}</span>`;
-  if (photo) {
-    const img = new Image();
-    img.alt = name;
-    img.onload = () => card.querySelector(".photo").replaceChildren(img);
-    img.src = photo;
-  }
-  card.onclick = () => open(p);
-  $("grid").appendChild(card);
+// Card tap karne par uski HTML details popup me dikhti hain
+document.querySelectorAll(".card").forEach(card => {
+  const open = () => {
+    document.getElementById("dName").textContent = card.querySelector(".card-name-heading").textContent;
+    info.innerHTML = card.querySelector(".card-body").innerHTML;
+    box.showModal();
+  };
+  card.addEventListener("click", open);
+  card.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+  });
 });
-
-function open(p) {
-  current = p;
-  $("face").textContent = p.emoji;
-  $("dName").textContent = p.name;
-  const phoneButtons = `<a class="ico call" href="tel:${p.num.replace(/ /g, "")}" aria-label="Call" title="Call">📞</a><button type="button" class="ico" id="copy" aria-label="Copy number" title="Copy">📋</button>`;
-  $("info").innerHTML = [
-    ["📱","Phone number",p.num],
-    ["🏠","Address",p.address],
-    ["💔","Breakup reason",p.why],
-    ["⏳","Relationship span",p.span],
-    ["🎂","Birthday",p.birthday]
-  ].map(([icon, label, value]) =>
-    `<div class="row"><i aria-hidden="true">${icon}</i><div class="info"><small>${label}</small>${value}</div>${icon === "📱" ? phoneButtons : ""}</div>`).join("");
-  $("copy").onclick = copyNumber;
-  box.showModal();
-}
 
 function legacyCopy(text) {
   const area = document.createElement("textarea");
@@ -107,7 +188,6 @@ function legacyCopy(text) {
   area.readOnly = true;
   area.style.cssText = "position:fixed;opacity:0";
   box.appendChild(area);
-  area.focus();
   area.select();
   area.setSelectionRange(0, text.length);
   let ok = false;
@@ -116,17 +196,19 @@ function legacyCopy(text) {
   return ok;
 }
 
-async function copyNumber() {
-  const text = current.num.replace(/ /g, "");
+info.addEventListener("click", async e => {
+  const btn = e.target.closest(".btn-copy");
+  if (!btn) return;
+  const text = btn.dataset.num;
   let ok = legacyCopy(text);
   if (!ok) {
     try { await navigator.clipboard.writeText(text); ok = true; } catch {}
   }
-  $("copy").textContent = ok ? "✅" : "❌";
+  btn.textContent = ok ? "✅" : "❌";
   if (!ok) prompt("Number ko daba kar copy karein:", text);
-}
+});
 
-$("close").onclick = () => box.close();
+document.getElementById("close").addEventListener("click", () => box.close());
 box.addEventListener("click", e => { if (e.target === box) box.close(); });
 </script>
 </body>
