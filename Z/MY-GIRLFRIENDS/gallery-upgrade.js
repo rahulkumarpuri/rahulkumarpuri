@@ -389,7 +389,7 @@
           const bomb = document.createElement("span");
 
           bomb.className = "gf-bomb";
-          bomb.textContent = "💣";
+          bomb.textContent = "🛡️";
 
           card.querySelector(".card-img-wrap")
             .appendChild(bomb);
