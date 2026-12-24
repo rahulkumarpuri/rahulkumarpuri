@@ -77,6 +77,29 @@ footer{text-align:center;margin-top:34px;font-size:.8rem}
   60%, 100% { transform: translateX(100%); }
 }
 
+  .vip-stats-bar {
+  margin: 24px auto 16px;
+  padding: 12px 18px;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  background: #2a0f40;
+  color: #fff3b0;
+  border: 2px solid #ffb700;
+  box-shadow: 0 0 18px rgba(255, 183, 0, 0.35);
+  font-size: 0.95rem;
+}
+
+.vip-percent {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ffb700;
+  color: #2a0f40;
+  font-weight: 700;
+}
+  
 </style>
 </head>
 <body>
@@ -345,7 +368,13 @@ footer{text-align:center;margin-top:34px;font-size:.8rem}
 
 </main>
 
+<footer class="vip-stats-bar" id="vipStatsBar">
+  <span>👑 VIP Status:</span>
+  <strong id="vipRatio">0/0</strong>
+  <span class="vip-percent" id="vipPercent">0%</span>
+</footer>
 
+  
 <dialog id="box" aria-labelledby="dName">
   <h2 id="dName"></h2>
   <div id="info"></div>
@@ -398,5 +427,26 @@ info.addEventListener("click", async e => {
 document.getElementById("close").addEventListener("click", () => box.close());
 box.addEventListener("click", e => { if (e.target === box) box.close(); });
 </script>
+
+  <script>
+  function updateVipStats() {
+    const grid = document.querySelector(".cards-grid");
+    if (!grid) return;
+
+    const totalCards = grid.querySelectorAll(".card").length;
+    // Dono styles support: <div class="VIP"><div class="card"> ya <div class="card vip">
+    const vipCards = grid.querySelectorAll(".VIP .card, .card.vip").length;
+
+    const percent = totalCards > 0
+      ? ((vipCards / totalCards) * 100).toFixed(1)
+      : "0.0";
+
+    document.getElementById("vipRatio").textContent = `${vipCards}/${totalCards}`;
+    document.getElementById("vipPercent").textContent = `${percent}%`;
+  }
+
+  document.addEventListener("DOMContentLoaded", updateVipStats);
+</script>
+
 </body>
 </html>
