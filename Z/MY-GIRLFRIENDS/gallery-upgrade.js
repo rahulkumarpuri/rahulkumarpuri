@@ -439,7 +439,7 @@
         const bombNames = [
           "sapna",
           "jyoti singh",
-          "ujala giri"
+          "ujala giri",
           "Sohani Giri",
           "Nisha Giri",
           "Rina Giri"
