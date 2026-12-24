@@ -1,594 +1,133 @@
-
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="hi-Latn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>💕 My Girlfriends List</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Josefin+Sans:wght@100;300;400;600;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="styles.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dil ki Directory (100% Kalpanik)</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff4d8d;--gold:#ffd66b;--night:#170726}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#7b2a86,var(--night) 65%) fixed var(--night);color:#fff;font-family:Poppins,system-ui,sans-serif;padding:28px 8px}
+header{text-align:center;margin-bottom:30px}
+h1{font:400 clamp(2rem,8.5vw,4.2rem)/1.5 Pacifico,cursive;color:var(--pink);text-shadow:0 0 8px var(--pink),0 0 30px var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.5vw,26px);max-width:920px;margin:auto}
+.card{border:2px solid transparent;border-radius:18px;background:linear-gradient(#2a0f40,#2a0f40) padding-box,linear-gradient(160deg,var(--gold),var(--pink),#8b5cf6) border-box;color:#fff;font:inherit;padding:5px 5px 12px;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.card:hover,.card:focus-visible{transform:translateY(-8px);box-shadow:0 0 28px var(--pink);outline:none}
+.photo{position:relative;display:grid;place-items:center;aspect-ratio:1/1;width:100%;min-height:0;border-radius:12px;overflow:hidden;background:var(--c);font-size:clamp(2.6rem,12vw,6rem)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.name{display:block;margin-top:8px;font:600 clamp(.72rem,3vw,1.1rem)/1.3 Poppins,sans-serif}
+dialog{margin:auto;width:min(92vw,390px);max-height:90vh;overflow:auto;border:2px solid var(--pink);border-radius:26px;padding:22px;background:#220b36;color:#fff;box-shadow:0 0 50px #ff4d8d88}
+dialog::backdrop{background:#0a0212dd}
+dialog[open]{animation:pop .25s}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.big{font-size:4rem;text-align:center}
+h2{font:400 1.8rem/1.6 Pacifico,cursive;text-align:center;color:var(--gold)}
+.row{display:flex;gap:12px;align-items:center;margin-top:10px;padding:10px 12px;border-radius:14px;background:#ffffff12}
+.row i{font-style:normal;font-size:1.5rem}
+.row small{display:block;color:#e7b8ff}
+.actions{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;padding:12px;border:0;border-radius:99px;font:600 .95rem Poppins,sans-serif;cursor:pointer;background:#ffffff22;color:#fff}
+.call{background:#22a55a}
+.ico{display:grid;place-items:center;text-decoration:none;flex:none;width:42px;height:42px;border:0;border-radius:50%;background:#ffffff22;font-size:1.2rem;cursor:pointer}
+.row .info{flex:1;min-width:0}
+footer{text-align:center;margin-top:34px;font-size:.8rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-
 <body>
-
-<!-- BACKGROUND AMBIENCE -->
-<div class="ambience">
-  <span></span>
-  <span></span>
-  <span></span>
-</div>
-
-
-<!-- MAIN WEBSITE -->
-<div id="mainSite">
-
-  <!-- SECTION TITLE -->
-  <div class="sec-div">
-    <div class="sec-div-inner ex">
-      <div class="pulse-dot"></div>
-      My Girlfriends
-      <div class="pulse-dot"></div>
-    </div>
-  </div>
-
-
-  <!-- GIRLFRIENDS GALLERY -->
-  <div class="cards-grid">
-
-    <!-- =================================
-         01. MUSKAN JAISWAL
-    ================================== -->
-
-    <div class="card ex-card">
-
-      <!-- PHOTO -->
-      <div class="card-img-wrap">
-
-        <img
-          src="Photo/First-love.jpg"
-          alt="Muskan Jaiswal"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
-        >
-
-        <div class="img-placeholder" style="display:none">
-          <div class="ico">👩</div>
-          <span>No Photo</span>
-        </div>
-
-        <div class="num-badge">01</div>
-
-        <div class="img-badge ex">💔 Ex</div>
-
-        <div class="img-name-overlay">
-          <h2>Muskan Jaiswal</h2>
-        </div>
-
-      </div>
-
-
-      <!-- PERSONAL DETAILS -->
-      <div class="card-body">
-
-        <div class="card-name-heading">
-          Muskan Jaiswal
-        </div>
-
-
-        <!-- PHONE -->
-        <div class="info-row">
-
-          <div class="info-icon">📞</div>
-
-          <div style="width:100%">
-
-            <div class="info-lbl">Phone Number</div>
-
-            <div class="phone-block">
-
-              <div class="phone-top">
-                <span class="phone-num">+91 82357 18119</span>
-              </div>
-
-              <div class="phone-actions">
-
-                <a
-                  class="btn-call"
-                  href="tel:+918235718119"
-                >
-                  📞 Call
-                </a>
-
-                <button
-                  type="button"
-                  class="btn-copy"
-                  onclick="copyNum(this,'+918235718119')"
-                >
-                  📋 Copy
-                </button>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <!-- ADDRESS -->
-        <div class="info-row">
-
-          <div class="info-icon">🏠</div>
-
-          <div>
-            <div class="info-lbl">Address</div>
-            <div class="info-val">
-              Madhubani Ghat, Motihari, Bihar
-            </div>
-          </div>
-
-        </div>
-
-
-        <!-- BREAKUP REASON -->
-        <div class="info-row">
-
-          <div class="info-icon">💔</div>
-
-          <div>
-            <div class="info-lbl">Breakup Reason</div>
-            <div class="info-val">
-              Her father found out about my love
-            </div>
-          </div>
-
-        </div>
-
-
-        <!-- RELATIONSHIP SPAN -->
-        <div class="info-row">
-
-          <div class="info-icon">⏳</div>
-
-          <div>
-            <div class="info-lbl">Relationship Span</div>
-            <div class="info-val">8 Months</div>
-          </div>
-
-        </div>
-
-
-        <!-- BIRTHDAY -->
-        <div class="info-row">
-
-          <div class="info-icon">🎂</div>
-
-          <div>
-            <div class="info-lbl">Birthday</div>
-            <div class="info-val">27 June 🎉</div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- ADD MORE CARDS HERE -->
-
-
-  </div>
-
-
-  <!-- RELATIONSHIP MAP -->
-  <div class="map-section">
-
-    <h2 class="map-title">
-      📍 Relationship Map
-    </h2>
-
-    <div class="map-wrapper">
-
-      <img
-        src="Photo/IndianMap.png"
-        class="floating-map"
-        alt="India Relationship Map"
-      >
-
-    </div>
-
-  </div>
-
-</div>
-
-
-<!-- TOAST NOTIFICATION -->
-<div id="toast">✓ Number Copied!</div>
-
-
-<!-- =====================================
-     TERMINAL MODAL
-====================================== -->
-
-<div
-  id="gfTerminal"
-  class="gf-terminal"
-  aria-hidden="true"
->
-
-  <div
-    class="gf-terminal-window"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Girlfriend details"
-  >
-
-    <!-- TERMINAL HEADER -->
-    <div class="gf-terminal-header">
-
-      <div class="gf-terminal-dots">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-
-      <div class="gf-terminal-title">
-        GIRLFRIEND_DATABASE.exe
-      </div>
-
-      <button
-        type="button"
-        class="gf-terminal-close"
-        id="gfTerminalClose"
-        aria-label="Close terminal"
-      >
-        ×
-      </button>
-
-    </div>
-
-
-    <!-- TERMINAL DETAILS -->
-    <div
-      class="gf-terminal-content"
-      id="gfTerminalContent"
-    ></div>
-
-  </div>
-
-</div>
-
+<header>
+  <h1>Dil ki Directory</h1>
+  <p>Card tap karo, raaz kholo 🤫</p>
+</header>
+<main class="grid" id="grid"></main>
+<footer>Prank page: naam, number aur details sab nakli hain 😂</footer>
+
+<dialog id="box" aria-labelledby="dName">
+  <div class="big" id="face"></div>
+  <h2 id="dName"></h2>
+  <div id="info"></div>
+  <div class="actions"><button type="button" class="btn" id="close">✖ Band karo</button></div>
+</dialog>
 
 <script>
+// Numbers jaan-bujhkar 00000 se hain, taaki kisi asli insaan ko call na lage
+// [naam, emoji, rang, address, wajah, span, birthday, reply, photo path]
+const people = [
+  ["Pinky Papad","👸","#ffc2d4","Golgappa Nagar","Aakhri golgappa maine kha liya","3 din","30 Feb","Pehle golgappa wapas karo!",""],
+  ["Chutki Chai","🧚","#bde0fe","Tapri Gali, Chaipur","Chai mein biscuit gir gaya","2 ghante","31 April","Biscuit ab tak doob raha hai...",""],
+  ["Bubbly Barfi","🦄","#d9c2ff","Mithai Lok","Barfi share nahi ki","1 hafta","31 June","Barfi laaye ho? Nahi? Bye.",""],
+  ["Sweety Samosa","🧜","#c7f0bd","Chutney Vihar","Hari vs laal chutney","5 minute","31 Sept","Laal chutney wale se baat nahi!",""],
+  ["Dolly Dhokla","🥷","#ffe3a3","Nashta Puram","Maine 'hmm' reply kiya","1 mahina","31 Nov","Hmm.",""],
+  ["Titli Tikki","👽","#ffd0b5","Sector 9, Mars","Apne planet wapas chali gayi","1 sapna","32 Dec","Bzzz... network Mars se bahar hai",""]
+];
 
-/* =========================================
-   COPY PHONE NUMBER
-========================================= */
+const $ = id => document.getElementById(id);
+const box = $("box");
+let current;
 
-function copyNum(btn, num) {
-
-  if (navigator.clipboard && window.isSecureContext) {
-
-    navigator.clipboard.writeText(num)
-      .then(function() {
-        copySuccess(btn);
-      })
-      .catch(function() {
-        fallbackCopy(btn, num);
-      });
-
-  } else {
-
-    fallbackCopy(btn, num);
-
+people.forEach((row, i) => {
+  const [name, emoji, color, address, why, span, birthday, reply, photo] = row;
+  const p = {name, emoji, address, why, span, birthday, reply, num: "+91 00000 0000" + (i + 1)};
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "card";
+  card.style.setProperty("--c", color);
+  card.innerHTML = `<span class="photo">${emoji}</span><span class="name">${name}</span>`;
+  if (photo) {
+    const img = new Image();
+    img.alt = name;
+    img.onload = () => card.querySelector(".photo").replaceChildren(img);
+    img.src = photo;
   }
+  card.onclick = () => open(p);
+  $("grid").appendChild(card);
+});
 
+function open(p) {
+  current = p;
+  $("face").textContent = p.emoji;
+  $("dName").textContent = p.name;
+  const phoneButtons = `<a class="ico call" href="tel:${p.num.replace(/ /g, "")}" aria-label="Call" title="Call">📞</a><button type="button" class="ico" id="copy" aria-label="Copy number" title="Copy">📋</button>`;
+  $("info").innerHTML = [
+    ["📱","Phone number",p.num],
+    ["🏠","Address",p.address],
+    ["💔","Breakup reason",p.why],
+    ["⏳","Relationship span",p.span],
+    ["🎂","Birthday",p.birthday]
+  ].map(([icon, label, value]) =>
+    `<div class="row"><i aria-hidden="true">${icon}</i><div class="info"><small>${label}</small>${value}</div>${icon === "📱" ? phoneButtons : ""}</div>`).join("");
+  $("copy").onclick = copyNumber;
+  box.showModal();
 }
 
-
-function fallbackCopy(btn, num) {
-
-  var textarea = document.createElement('textarea');
-
-  textarea.value = num;
-  textarea.style.position = 'fixed';
-  textarea.style.opacity = '0';
-
-  document.body.appendChild(textarea);
-
-  textarea.select();
-
-  try {
-
-    var success = document.execCommand('copy');
-
-    if (success) {
-      copySuccess(btn);
-    } else {
-      showToast('Copy failed!');
-    }
-
-  } catch (e) {
-
-    showToast('Copy failed!');
-
-  }
-
-  document.body.removeChild(textarea);
-
+function legacyCopy(text) {
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.readOnly = true;
+  area.style.cssText = "position:fixed;opacity:0";
+  box.appendChild(area);
+  area.focus();
+  area.select();
+  area.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch {}
+  area.remove();
+  return ok;
 }
 
-
-function copySuccess(btn) {
-
-  btn.textContent = '✓ Copied!';
-  btn.classList.add('copied');
-
-  showToast('✓ Number Copied!');
-
-  setTimeout(function() {
-
-    btn.textContent = '📋 Copy';
-    btn.classList.remove('copied');
-
-  }, 2200);
-
+async function copyNumber() {
+  const text = current.num.replace(/ /g, "");
+  let ok = legacyCopy(text);
+  if (!ok) {
+    try { await navigator.clipboard.writeText(text); ok = true; } catch {}
+  }
+  $("copy").textContent = ok ? "✅" : "❌";
+  if (!ok) prompt("Number ko daba kar copy karein:", text);
 }
 
-
-/* =========================================
-   TOAST NOTIFICATION
-========================================= */
-
-function showToast(message) {
-
-  var toast = document.getElementById('toast');
-
-  toast.textContent = message || '✓ Number Copied!';
-  toast.classList.add('show');
-
-  setTimeout(function() {
-    toast.classList.remove('show');
-  }, 2400);
-
-}
-
-
-/* =========================================
-   GALLERY SYSTEM
-========================================= */
-
-(function() {
-
-  'use strict';
-
-  var gallery = document.querySelector('.cards-grid');
-
-  var terminal = document.getElementById('gfTerminal');
-
-  var terminalContent = document.getElementById('gfTerminalContent');
-
-  var closeButton = document.getElementById('gfTerminalClose');
-
-
-  if (!gallery || !terminal || !terminalContent || !closeButton) {
-    return;
-  }
-
-
-  /* -----------------------------------------
-     SHIELD ICON LIST
-
-     Add lowercase names here to show 🛡️
-     on their photos.
-  ----------------------------------------- */
-
-  var shieldNames = [
-    'muskan jaiswal'
-  ];
-
-
-  /* -----------------------------------------
-     ADD SHIELD ICON
-  ----------------------------------------- */
-
-  function addShield(card) {
-
-    var heading = card.querySelector('.card-name-heading');
-
-    var imageWrap = card.querySelector('.card-img-wrap');
-
-    if (!heading || !imageWrap) {
-      return;
-    }
-
-    var name = heading.textContent.trim().toLowerCase();
-
-    if (shieldNames.indexOf(name) === -1) {
-      return;
-    }
-
-    if (imageWrap.querySelector('.gf-shield')) {
-      return;
-    }
-
-    var shield = document.createElement('span');
-
-    shield.className = 'gf-shield';
-    shield.textContent = '🛡️';
-    shield.setAttribute('title', 'Special');
-
-    imageWrap.appendChild(shield);
-
-  }
-
-
-  /* -----------------------------------------
-     OPEN TERMINAL
-  ----------------------------------------- */
-
-  function openTerminal(card) {
-
-    var details = card.querySelector('.card-body');
-
-    if (!details) {
-      return;
-    }
-
-    terminalContent.innerHTML = '';
-
-    var clonedDetails = details.cloneNode(true);
-
-    clonedDetails.style.display = 'block';
-
-    terminalContent.appendChild(clonedDetails);
-
-    terminal.classList.add('active');
-
-    terminal.setAttribute('aria-hidden', 'false');
-
-    document.body.classList.add('gf-terminal-open');
-
-  }
-
-
-  /* -----------------------------------------
-     CLOSE TERMINAL
-  ----------------------------------------- */
-
-  function closeTerminal() {
-
-    terminal.classList.remove('active');
-
-    terminal.setAttribute('aria-hidden', 'true');
-
-    document.body.classList.remove('gf-terminal-open');
-
-    terminalContent.innerHTML = '';
-
-  }
-
-
-  /* -----------------------------------------
-     CLOSE BUTTON
-  ----------------------------------------- */
-
-  closeButton.addEventListener('click', function() {
-
-    closeTerminal();
-
-  });
-
-
-  /* -----------------------------------------
-     OUTSIDE CLICK
-  ----------------------------------------- */
-
-  terminal.addEventListener('click', function(e) {
-
-    if (e.target === terminal) {
-      closeTerminal();
-    }
-
-  });
-
-
-  /* -----------------------------------------
-     ESCAPE KEY
-  ----------------------------------------- */
-
-  document.addEventListener('keydown', function(e) {
-
-    if (
-      e.key === 'Escape' &&
-      terminal.classList.contains('active')
-    ) {
-
-      closeTerminal();
-
-    }
-
-  });
-
-
-  /* -----------------------------------------
-     CARD CLICK HANDLER
-
-     Event delegation automatically supports
-     cards added later.
-  ----------------------------------------- */
-
-  gallery.addEventListener('click', function(e) {
-
-    if (
-      e.target.closest('button') ||
-      e.target.closest('a')
-    ) {
-      return;
-    }
-
-    var card = e.target.closest('.card');
-
-    if (!card || !gallery.contains(card)) {
-      return;
-    }
-
-    openTerminal(card);
-
-  });
-
-
-  /* -----------------------------------------
-     INITIALIZE EXISTING CARDS
-  ----------------------------------------- */
-
-  function initializeCards() {
-
-    var cards = gallery.querySelectorAll('.card');
-
-    cards.forEach(function(card, index) {
-
-      addShield(card);
-
-      if (!card.classList.contains('visible')) {
-
-        setTimeout(function() {
-          card.classList.add('visible');
-        }, index * 80);
-
-      }
-
-    });
-
-  }
-
-
-  initializeCards();
-
-
-  /* -----------------------------------------
-     AUTOMATIC NEW CARD DETECTION
-  ----------------------------------------- */
-
-  var observer = new MutationObserver(function() {
-
-    initializeCards();
-
-  });
-
-  observer.observe(gallery, {
-    childList: true,
-    subtree: true
-  });
-
-
-})();
-
+$("close").onclick = () => box.close();
+box.addEventListener("click", e => { if (e.target === box) box.close(); });
 </script>
-
 </body>
 </html>
