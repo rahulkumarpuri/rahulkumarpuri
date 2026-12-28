@@ -1,38 +1,244 @@
 
 <!DOCTYPE html>
-<html lang="hi-Latn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cinema Khoj</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#1b0f2e;--panel:#2a1845;--ink:#fff4dc;--mute:#bfaed6;--gold:#ffc53d;--red:#e8385a}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(ellipse at top,#4a2270,var(--bg) 60%) no-repeat,var(--bg);color:var(--ink);font:16px/1.5 Hind,sans-serif;min-height:100vh}
-main{max-width:880px;margin:auto;padding:24px 16px 60px}
-header{text-align:center;border:10px dotted var(--gold);border-radius:28px;padding:28px 14px;background:var(--red);box-shadow:0 0 50px #e8385a66;animation:bulb 1.2s steps(2) infinite}
-@keyframes bulb{50%{border-color:#fff4dc}}
-h1{font:clamp(2.2rem,9vw,4.2rem)/1.15 Limelight,serif;text-shadow:0 4px 0 #0006}
-form{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 14px}
-input{flex:1 1 220px;min-width:0;padding:15px 20px;font:inherit;border-radius:50px;border:3px solid var(--gold);background:#fff;color:#1b0f2e}
-button{font:700 1rem Hind,sans-serif;cursor:pointer;border:0;border-radius:50px;padding:14px 28px;background:var(--gold);color:#1b0f2e}
-:focus-visible{outline:3px solid #5ee7ff;outline-offset:3px}
-#history{display:flex;flex-wrap:wrap;gap:8px}
-#history button{background:var(--panel);color:var(--ink);padding:5px 14px;font-weight:400}
-#msg{color:var(--mute);margin:10px 0}
-h2{font:1.5rem Limelight,serif;color:var(--gold);margin:36px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-a{display:block;text-decoration:none;color:var(--ink);background:var(--panel);padding:16px 22px;border-radius:12px;font-weight:700;font-size:1.1rem;
+:root{
+--bg:#1b0f2e;
+--panel:#2a1845;
+--ink:#fff4dc;
+--mute:#bfaed6;
+--gold:#ffc53d;
+--red:#e8385a;
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+body{
+background:radial-gradient(ellipse at top,#4a2270,var(--bg) 60%) no-repeat,var(--bg);
+color:var(--ink);
+font:16px/1.5 Hind,sans-serif;
+min-height:100vh;
+}
+
+main{
+max-width:880px;
+margin:auto;
+padding:24px 16px 60px;
+}
+
+header{
+text-align:center;
+border:10px dotted var(--gold);
+border-radius:28px;
+padding:28px 14px;
+background:var(--red);
+box-shadow:0 0 50px #e8385a66;
+animation:bulb 1.2s steps(2) infinite;
+}
+
+@keyframes bulb{
+50%{border-color:#fff4dc}
+}
+
+h1{
+font:clamp(2.2rem,9vw,4.2rem)/1.15 Limelight,serif;
+text-shadow:0 4px 0 #0006;
+}
+
+.author{
+margin-top:8px;
+font-size:1rem;
+color:var(--ink);
+}
+
+.author span{
+color:var(--gold);
+font-weight:700;
+text-shadow:0 1px 5px #0005;
+}
+
+form{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin:28px 0 14px;
+}
+
+input{
+flex:1 1 220px;
+min-width:0;
+padding:15px 20px;
+font:inherit;
+border-radius:50px;
+border:3px solid var(--gold);
+background:#fff;
+color:#1b0f2e;
+}
+
+button{
+font:700 1rem Hind,sans-serif;
+cursor:pointer;
+border:0;
+border-radius:50px;
+padding:14px 28px;
+background:var(--gold);
+color:#1b0f2e;
+}
+
+:focus-visible{
+outline:3px solid #5ee7ff;
+outline-offset:3px;
+}
+
+#history{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+}
+
+#history button{
+background:var(--panel);
+color:var(--ink);
+padding:5px 14px;
+font-weight:400;
+}
+
+#msg{
+color:var(--mute);
+margin:10px 0;
+}
+
+h2{
+font:1.5rem Limelight,serif;
+color:var(--gold);
+margin:36px 0 14px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+gap:14px;
+}
+
+.grid a{
+display:block;
+text-decoration:none;
+color:var(--ink);
+background:var(--panel);
+padding:16px 22px;
+border-radius:12px;
+font-weight:700;
+font-size:1.1rem;
 -webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;transition:transform .15s,background .15s}
-a:hover,a:focus-visible{background:#45286e;transform:translateY(-3px);outline-offset:-4px}
-@media(prefers-reduced-motion:reduce){header,a{animation:none;transition:none}}
+mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+transition:transform .15s,background .15s;
+}
+
+.grid a:hover,
+.grid a:focus-visible{
+background:#45286e;
+transform:translateY(-3px);
+outline-offset:-4px;
+}
+
+/* APP LAUNCHER STYLE */
+
+.launcher-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:26px 12px;
+padding:12px 4px;
+}
+
+.launcher-card{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:flex-start;
+text-align:center;
+text-decoration:none;
+color:var(--ink);
+min-width:0;
+gap:9px;
+transition:transform .18s;
+}
+
+.launcher-card:hover{
+transform:translateY(-5px);
+}
+
+.app-icon{
+width:clamp(76px,19vw,112px);
+height:clamp(76px,19vw,112px);
+border-radius:25%;
+background:#fff;
+padding:8px;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+box-shadow:0 5px 18px #0003;
+}
+
+.app-icon img{
+width:100%;
+height:100%;
+object-fit:contain;
+border-radius:18%;
+}
+
+.app-name{
+font-size:clamp(.85rem,3.5vw,1.05rem);
+font-weight:600;
+line-height:1.3;
+overflow-wrap:anywhere;
+max-width:100%;
+}
+
+.launcher-card:hover .app-name{
+color:var(--gold);
+}
+
+@media(max-width:380px){
+.launcher-grid{
+gap:22px 8px;
+}
+
+.app-icon{
+width:76px;
+height:76px;
+}
+}
+
+@media(prefers-reduced-motion:reduce){
+header,.grid a,.launcher-card{
+animation:none;
+transition:none;
+}
+}
 </style>
 </head>
+
 <body>
 <main>
-<header><h1>Cinema Khoj</h1><p>Movie ka naam likho, har jagah ek saath dhoondo</p></header>
+
+<header>
+<h1>Cinema Khoj</h1>
+<p class="author">
+Made by <span>Rahul Kumar Puri</span>
+</p>
+</header>
 
 <form id="form">
 <input id="name" placeholder="Enter movie name" aria-label="Movie name" autocomplete="off">
@@ -40,7 +246,10 @@ a:hover,a:focus-visible{background:#45286e;transform:translateY(-3px);outline-of
 </form>
 
 <div id="history"></div>
-<p id="msg" role="status">Naam submit karte hi neeche ke search links ban jayenge.</p>
+
+<p id="msg" role="status">
+Naam submit karte hi neeche ke search links ban jayenge.
+</p>
 
 <h2>Movie search</h2>
 <div class="grid" id="search"></div>
@@ -49,143 +258,223 @@ a:hover,a:focus-visible{background:#45286e;transform:translateY(-3px);outline-of
 <div class="grid" id="sites"></div>
 
 <h2>Movie apps</h2>
-<div class="grid" id="apps"></div>
+<div class="launcher-grid" id="apps"></div>
 
 <h2>Games</h2>
-<div class="grid" id="games"></div>
+<div class="launcher-grid" id="games"></div>
+
 </main>
 
 <script>
+
 const searches = [
-  ["YouTube","https://www.youtube.com/results?search_query="],
-  ["Bilibili","https://search.bilibili.com/zh-Hans/all?keyword="]
+["YouTube","https://www.youtube.com/results?search_query="],
+["Bilibili","https://search.bilibili.com/zh-Hans/all?keyword="]
 ];
 
 const googleDorks = [
-  ["Google Drive","drive.google.com"],
-  ["Archives","archive.org"],
-  ["Telegram","t.me"]
+["Google Drive","drive.google.com"],
+["Archives","archive.org"],
+["Telegram","t.me"]
 ];
 
 const lists = {
-  sites:[
-    ["YouTube Movies","https://www.youtube.com/feed/storefront"],
-    ["Amazon MX Player","https://www.mxplayer.in/"],
-    ["JioHotstar","https://www.hotstar.com/"],
-    ["Tubi","https://tubitv.com/"],
-    ["Public domain films","https://archive.org/details/feature_films"]
-  ],
-  apps:[
-    ["JustWatch","https://www.justwatch.com/"],
-    ["Plex","https://www.plex.tv/"],
-    ["Netflix","https://www.netflix.com/"]
-  ],
-  games:[
-    ["Steam","https://store.steampowered.com/"],
-    ["Epic free games","https://store.epicgames.com/en-US/free-games"],
-    ["GOG","https://www.gog.com/"]
-  ]
+
+sites:[
+["YouTube Movies","https://www.youtube.com/feed/storefront"],
+["Amazon MX Player","https://www.mxplayer.in/"],
+["JioHotstar","https://www.hotstar.com/"],
+["Tubi","https://tubitv.com/"],
+["Public domain films","https://archive.org/details/feature_films"]
+],
+
+apps:[
+["Castle","https://castle.net.in/"],
+["Lucifer","https://new.luciferapp.com/"],
+["MoviesBox","https://www.moviesbox.com.co/"]
+],
+
+games:[
+["DODI Repacks","https://dodi-repacks.site/"],
+["FitGirl Repacks","https://fitgirl-repacks.site/popular-repacks/"],
+["SteamRIP","https://steamrip.com/"]
+]
+
 };
 
 function card(box,title,url){
-  const a=document.createElement("a");
-  a.href=url;
-  a.target="_blank";
-  a.rel="noopener noreferrer";
-  a.textContent=title;
-  document.getElementById(box).append(a);
+
+const a=document.createElement("a");
+
+a.href=url;
+a.target="_blank";
+a.rel="noopener noreferrer";
+a.textContent=title;
+
+document.getElementById(box).append(a);
+
+}
+
+// App launcher cards with automatic favicons
+
+function launcherCard(box,title,url){
+
+const a=document.createElement("a");
+
+a.className="launcher-card";
+a.href=url;
+a.target="_blank";
+a.rel="noopener noreferrer";
+
+const icon=document.createElement("div");
+icon.className="app-icon";
+
+const img=document.createElement("img");
+
+const domain=new URL(url).hostname;
+
+img.src="https://www.google.com/s2/favicons?domain_url="+
+encodeURIComponent(url)+"&sz=128";
+
+img.alt=title+" icon";
+img.loading="lazy";
+
+icon.append(img);
+
+const name=document.createElement("span");
+name.className="app-name";
+name.textContent=title;
+
+a.append(icon,name);
+
+document.getElementById(box).append(a);
+
 }
 
 let history=[];
+
 try{
-  history=JSON.parse(localStorage.getItem("movies"))||[];
+history=JSON.parse(localStorage.getItem("movies"))||[];
 }catch(e){}
 
 const input=document.getElementById("name");
 
 function show(movie){
-  const box=document.getElementById("search");
-  box.innerHTML="";
 
-  searches.forEach(([title,url])=>{
-    const link=movie
-      ?url+encodeURIComponent(movie)
-      :url;
+const box=document.getElementById("search");
 
-    card("search",title,link);
-  });
+box.innerHTML="";
 
-  googleDorks.forEach(([title,domain])=>{
-    const query=movie
-      ?movie+" site:"+domain
-      :"site:"+domain;
+searches.forEach(([title,url])=>{
 
-    const url="https://www.google.com/search?q="+
-      encodeURIComponent(query);
+const link=movie
+?url+encodeURIComponent(movie)
+:url;
 
-    card("search",title,url);
-  });
+card("search",title,link);
 
-  if(movie){
-    document.getElementById("msg").textContent=
-      '"'+movie+'" ke search links ready hain.';
-  }
+});
+
+googleDorks.forEach(([title,domain])=>{
+
+const query=movie
+?movie+" site:"+domain
+:"site:"+domain;
+
+const url="https://www.google.com/search?q="+
+encodeURIComponent(query);
+
+card("search",title,url);
+
+});
+
+if(movie){
+
+document.getElementById("msg").textContent=
+'"'+movie+'" ke search links ready hain.';
+
+}
+
 }
 
 function drawHistory(){
-  const box=document.getElementById("history");
-  box.innerHTML="";
 
-  history.forEach(m=>{
-    const b=document.createElement("button");
-    b.type="button";
-    b.textContent=m;
+const box=document.getElementById("history");
 
-    b.onclick=()=>{
-      input.value=m;
-      show(m);
-    };
+box.innerHTML="";
 
-    box.append(b);
-  });
+history.forEach(m=>{
+
+const b=document.createElement("button");
+
+b.type="button";
+b.textContent=m;
+
+b.onclick=()=>{
+input.value=m;
+show(m);
+};
+
+box.append(b);
+
+});
+
 }
 
 document.getElementById("form").onsubmit=e=>{
-  e.preventDefault();
 
-  const movie=input.value.trim();
+e.preventDefault();
 
-  if(!movie){
-    document.getElementById("msg").textContent=
-      "Pehle movie ka naam likho.";
-    return;
-  }
+const movie=input.value.trim();
 
-  history=[
-    movie,
-    ...history.filter(m=>m!==movie)
-  ].slice(0,8);
+if(!movie){
 
-  try{
-    localStorage.setItem("movies",JSON.stringify(history));
-  }catch(e){}
+document.getElementById("msg").textContent=
+"Pehle movie ka naam likho.";
 
-  drawHistory();
-  show(movie);
-};
+return;
 
-for(const id in lists){
-  lists[id].forEach(([title,url])=>{
-    card(id,title,url);
-  });
 }
 
+history=[
+movie,
+...history.filter(m=>m!==movie)
+].slice(0,8);
+
+try{
+localStorage.setItem("movies",JSON.stringify(history));
+}catch(e){}
+
 drawHistory();
+show(movie);
+
+};
+
+// Regular website links
+
+lists.sites.forEach(([title,url])=>{
+card("sites",title,url);
+});
+
+// App launcher sections
+
+lists.apps.forEach(([title,url])=>{
+launcherCard("apps",title,url);
+});
+
+lists.games.forEach(([title,url])=>{
+launcherCard("games",title,url);
+});
+
+drawHistory();
+
 show(history[0]||"");
 
 if(history[0]){
-  input.value=history[0];
+input.value=history[0];
 }
+
 </script>
+
 </body>
 </html>
