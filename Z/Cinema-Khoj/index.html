@@ -318,7 +318,24 @@ const a=document.createElement("a");
 a.href=url;
 a.target="_blank";
 a.rel="noopener noreferrer";
-a.textContent=title;
+
+// Website favicon
+const icon=document.createElement("img");
+
+icon.className="link-icon";
+
+icon.src="https://www.google.com/s2/favicons?domain_url="+
+encodeURIComponent(url)+"&sz=64";
+
+icon.alt="";
+icon.loading="lazy";
+
+// Website title
+const name=document.createElement("span");
+name.textContent=title;
+
+// Add icon and title together
+a.append(icon,name);
 
 document.getElementById(box).append(a);
 
