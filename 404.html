@@ -140,7 +140,7 @@ function draw(){
   if(state!=='run'){
     const y=H*.34;
     text(state==='over'?'Shittt!':state==='paused'?'Game Paused':`${NAME} ka page dhoondo`,W/2,y,30);
-    text(state==='paused'?'Tap':'or click specs,W/2,y+32);
+    text(state==='paused'?'Tap to resume':'Tap to start',W/2,y+32);
     text(`Total coins: ${bank}  |  Double jump= double jump`,W/2,y+58,14);
   }
 }
