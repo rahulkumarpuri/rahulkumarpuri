@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>404: Bhaago, page kho gaya!</title>
+<title>404 Error</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;box-sizing:border-box}
@@ -19,16 +19,15 @@ a{background:#ff5c8a;color:#0d0f2b}
 </style>
 </head>
 <body>
-<h1>404: page bhaag gaya, pakdo!</h1>
+<h1>404 Error: page not Exist</h1>
 <main><canvas id="c" aria-label="Endless running game"></canvas></main>
 <nav>
-  <button id="jump">Jump</button><button id="duck">Jhuko</button>
   <button id="pause">Pause</button><button id="mute">Sound on</button>
 </nav>
 <nav><a href="/">Go to home page</a><button id="back">Go to previous page</button></nav>
 <script>
-const PHOTO='avatar.png'; // apni square photo isi naam se 404.html ke saath rakhein
-const NAME='Aap';        // yahan apna naam likhein
+const PHOTO='avatar.png'; 
+const NAME='Rahul Kumar Puri';        
 const $=id=>document.getElementById(id), c=$('c'), x=c.getContext('2d');
 const face=new Image(); face.src=PHOTO;
 const load=k=>{try{return +localStorage.getItem(k)||0}catch{return 0}};
@@ -41,7 +40,7 @@ const themes=[
  ['Raat','#050720','#27306b','#151a44','#0c0f2c'],
  ['Barfili vaadi','#a9d4f5','#f1f8ff','#8aa9c9','#dbe9f5'],
  ['Neon shehar','#14002e','#5a0f6e','#0b2a4a','#120022']];
-const STEP=250; // itne metre baad background badlega
+const STEP=200; // itne metre baad background badlega
 let W,H,G,state='ready',p,obs,coins,bits,dist,got,speed,next,coinNext,scroll=0,last=0,best=load('best'),bank=load('bank'),sound=true,ac,duckHeld=false;
 
 function size(){
@@ -140,9 +139,9 @@ function draw(){
   text(themes[z%6][0],W/2,54,14);
   if(state!=='run'){
     const y=H*.34;
-    text(state==='over'?'Takkar ho gayi!':state==='paused'?'Ruka hua hai':`${NAME} ka page dhoondo`,W/2,y,30);
-    text(state==='paused'?'Tap karke jaari rakhein':'Tap ya Space dabakar daudein',W/2,y+32);
-    text(`Kul coins: ${bank}  |  Do baar tap = double jump`,W/2,y+58,14);
+    text(state==='over'?'Shittt!':state==='paused'?'Game Paused':`${NAME} ka page dhoondo`,W/2,y,30);
+    text(state==='paused'?'Tap':'or click specs,W/2,y+32);
+    text(`Total coins: ${bank}  |  Double jump= double jump`,W/2,y+58,14);
   }
 }
 function loop(t){
