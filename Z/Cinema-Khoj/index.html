@@ -26,7 +26,6 @@ h2{font:1.5rem Limelight,serif;color:var(--gold);margin:36px 0 14px}
 a{display:block;text-decoration:none;color:var(--ink);background:var(--panel);padding:16px 22px;border-radius:12px;font-weight:700;font-size:1.1rem;
 -webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
 mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;transition:transform .15s,background .15s}
-a small{display:block;color:var(--mute);font-weight:400;font-size:.85rem;overflow-wrap:anywhere}
 a:hover,a:focus-visible{background:#45286e;transform:translateY(-3px);outline-offset:-4px}
 @media(prefers-reduced-motion:reduce){header,a{animation:none;transition:none}}
 </style>
@@ -88,17 +87,12 @@ const lists = {
   ]
 };
 
-function card(box,title,url,note){
+function card(box,title,url){
   const a=document.createElement("a");
   a.href=url;
   a.target="_blank";
   a.rel="noopener noreferrer";
   a.textContent=title;
-
-  const s=document.createElement("small");
-  s.textContent=note||new URL(url).hostname;
-  a.append(s);
-
   document.getElementById(box).append(a);
 }
 
@@ -113,21 +107,14 @@ function show(movie){
   const box=document.getElementById("search");
   box.innerHTML="";
 
-  // Regular search engines
   searches.forEach(([title,url])=>{
     const link=movie
       ?url+encodeURIComponent(movie)
       :url;
 
-    card(
-      "search",
-      title,
-      link,
-      movie?'"'+movie+'" search karo':"Search movies"
-    );
+    card("search",title,link);
   });
 
-  // Google Dorking searches
   googleDorks.forEach(([title,domain])=>{
     const query=movie
       ?movie+" site:"+domain
@@ -136,12 +123,7 @@ function show(movie){
     const url="https://www.google.com/search?q="+
       encodeURIComponent(query);
 
-    card(
-      "search",
-      title+" (Google Dork)",
-      url,
-      query
-    );
+    card("search",title,url);
   });
 
   if(movie){
