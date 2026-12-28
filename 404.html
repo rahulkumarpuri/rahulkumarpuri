@@ -13,23 +13,41 @@ h1{font-size:clamp(1.2rem,5vw,2rem);font-weight:800}
 main{position:relative;flex:1;min-height:260px;border-radius:20px;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 nav{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
-a,button{font:800 .95rem "Bricolage Grotesque",system-ui,sans-serif;padding:.7rem 1.1rem;border-radius:99px;border:2px solid #ff5c8a;background:none;color:#eef;text-decoration:none;cursor:pointer;touch-action:manipulation;user-select:none}
+a,button{font:800 .95rem "Bricolage Grotesque",system-ui,sans-serif;padding:.7rem 1.1rem;border-radius:99px;border:2px solid #ff5c8a;background:none;color:#eef;text-decoration:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 a{background:#ff5c8a;color:#0d0f2b}
 :focus-visible{outline:3px solid #ffe8a3;outline-offset:2px}
+#over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;padding:.75rem;background:#0d0f2bee}
+#over[hidden]{display:none}
+video{width:100%;max-height:calc(100% - 4rem);min-height:0;border-radius:12px;background:#000}
 </style>
 </head>
 <body>
-<h1>404 Error: page not Exist</h1>
-<main><canvas id="c" aria-label="Endless running game"></canvas></main>
+<h1>404 Error: Page Not Found</h1>
+<main><canvas id="c" aria-label="Endless running game"></canvas>
+<div id="over" hidden><video id="video" src="/crash.mp4" playsinline preload="auto"></video><button id="restart">Restart</button></div></main>
 <nav>
-  <button id="pause">Pause</button><button id="mute">Sound on</button>
+  <button id="jump">Jump</button><button id="duck">Duck</button><button id="pause">Pause</button><button id="mute">Sound on</button>
 </nav>
 <nav><a href="/">Go to home page</a><button id="back">Go to previous page</button></nav>
 <script>
-const PHOTO='404_avatar.png'; 
-const NAME='Rahul Kumar Puri';        
+// apni files ke naam yahan likhein (website ke root folder me rakhein)
+const PHOTO='/404_avatar.png';
+const MUSIC='/music.mp3';
+const JUMP_SOUND='/jump.mp3';
+const NAME='Rahul Kumar Puri';
 const $=id=>document.getElementById(id), c=$('c'), x=c.getContext('2d');
 const face=new Image(); face.src=PHOTO;
+const music=new Audio(MUSIC), jumpSfx=new Audio(JUMP_SOUND), v=$('video'), over=$('over');
+music.loop=true;music.volume=.4;
+let unlocked=false;
+// iPhone ke liye: pehle tap par video ko unlock karna padta hai
+function unlock(){if(unlocked)return;unlocked=true;v.play().catch(()=>{});v.pause()}
+function playMusic(){if(sound)music.play().catch(()=>{})}
+function crashVideo(){
+  music.pause();over.hidden=false;v.controls=false;v.muted=!sound;v.currentTime=0;
+  v.play().catch(e=>{if(e.name!=='AbortError')v.controls=true});
+}
+function restart(){v.pause();over.hidden=true;reset();state='run';music.currentTime=0;playMusic()}
 const load=k=>{try{return +localStorage.getItem(k)||0}catch{return 0}};
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 // naam, aasmaan upar, aasmaan neeche, pahaad, zameen
@@ -41,14 +59,14 @@ const themes=[
  ['Barfili vaadi','#a9d4f5','#f1f8ff','#8aa9c9','#dbe9f5'],
  ['Neon shehar','#14002e','#5a0f6e','#0b2a4a','#120022']];
 const STEP=200; // itne metre baad background badlega
-let W,H,G,state='ready',p,obs,coins,bits,dist,got,speed,next,coinNext,scroll=0,last=0,best=load('best'),bank=load('bank'),sound=true,ac,duckHeld=false;
+let W,H,G,state='ready',p,obs,bits,dist,speed,next,scroll=0,last=0,best=load('best'),sound=true,ac,duckHeld=false;
 
 function size(){
   const r=c.getBoundingClientRect(),d=devicePixelRatio||1,s=Math.min(r.width/560,r.height/360);
   W=r.width/s;H=r.height/s;G=H-60;
   c.width=r.width*d;c.height=r.height*d;x.setTransform(s*d,0,0,s*d,0,0);
 }
-function reset(){p={y:0,v:0,jumps:0};obs=[];coins=[];bits=[];dist=got=0;speed=300;next=500;coinNext=250}
+function reset(){p={y:0,v:0,jumps:0};obs=[];bits=[];dist=0;speed=300;next=500}
 function beep(f,t=.08){
   if(!sound)return;
   try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();
@@ -56,11 +74,14 @@ function beep(f,t=.08){
   o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+t)}catch{}
 }
 function jump(){
-  if(state==='paused'){state='run';return}
-  if(state!=='run'){reset();state='run'}
-  if(p.jumps<2){p.v=p.jumps?560:680;p.jumps++;beep(420)}
+  if(state==='over')return;
+  unlock();
+  if(state==='paused'){state='run';playMusic();return}
+  if(state!=='run'){reset();state='run';playMusic()}
+  if(p.jumps<2){p.v=p.jumps?560:680;p.jumps++;
+    if(sound){jumpSfx.currentTime=0;jumpSfx.play().catch(()=>beep(420))}}
 }
-function pause(){if(state==='run')state='paused';else if(state==='paused')state='run'}
+function pause(){if(state==='run'){state='paused';music.pause()}else if(state==='paused'){state='run';playMusic()}}
 function burst(a,b,col){for(let i=0;i<10;i++)bits.push({x:a,y:b,vx:Math.random()*200-100,vy:Math.random()*200-140,t:.5,col})}
 
 function update(dt){
@@ -72,21 +93,12 @@ function update(dt){
     obs.push(fly?{x:W,w:42,h:24,b:46,fly}:{x:W,w:24+Math.random()*22,h:30+Math.random()*30,b:0});
     next=speed*(.9+Math.random()*.7);
   }
-  if((coinNext-=move)<0){
-    const base=30+Math.random()*90;
-    for(let i=0;i<5;i++)coins.push({x:W+i*32,b:base+Math.sin(i/4*Math.PI)*35});
-    coinNext=700+Math.random()*500;
-  }
   const h=duckHeld&&!p.y?38:70,top=G-p.y-h;
   for(const o of obs){o.x-=move;
-    if(o.x<108&&o.x+o.w>76&&G-o.b-o.h<top+h-6&&G-o.b>top+6){
-      state='over';beep(110,.4);burst(92,top+30,'#ff5c8a');
-      bank+=got;save('bank',bank);
+    if(state==='run'&&o.x<108&&o.x+o.w>76&&G-o.b-o.h<top+h-6&&G-o.b>top+6){
+      state='over';crashVideo();burst(92,top+30,'#ff5c8a');
       if(dist>best){best=Math.floor(dist);save('best',best)}
     }}
-  coins=coins.filter(k=>{k.x-=move;
-    if(Math.abs(k.x-92)<26&&G-k.b>top-12&&G-k.b<top+h+12){got++;beep(880+got%5*60);burst(k.x,G-k.b,'#ffd23f');return false}
-    return k.x>-20});
   obs=obs.filter(o=>o.x>-60);
 }
 function hills(col,rate,amp,base){
@@ -105,7 +117,8 @@ function scene(t,alpha){
   x.fillStyle='#fff5';for(let i=-(scroll%60);i<W;i+=60)x.fillRect(i,G+14,24,3);
   x.globalAlpha=1;
 }
-function box(a,b,w,h,r,col){x.fillStyle=col;x.beginPath();x.roundRect(a,b,w,h,r);x.fill()}
+// plain rectangle fallback: purane browsers me roundRect nahi hota
+function box(a,b,w,h,r,col){x.fillStyle=col;x.beginPath();x.roundRect?x.roundRect(a,b,w,h,r):x.rect(a,b,w,h);x.fill()}
 function hero(){
   const duck=duckHeld&&!p.y,base=G-p.y,s=p.y?.5:Math.sin(scroll/22);
   x.strokeStyle='#232650';x.lineWidth=7;x.lineCap='round';
@@ -130,41 +143,41 @@ function draw(){
     if(o.fly){box(o.x,G-o.b-o.h,o.w,o.h,12,'#ff3d6e');box(o.x-4,G-o.b-o.h-5,o.w+8,4,2,'#fff')}
     else{box(o.x,G-o.h,o.w,o.h,7,'#1d1f3f');box(o.x+4,G-o.h+5,o.w-8,6,3,'#ff5c8a')}
   }
-  for(const k of coins){const w=Math.abs(Math.cos(scroll/60+k.b))*9+2;
-    x.fillStyle='#ffd23f';x.strokeStyle='#b77900';x.lineWidth=2;x.beginPath();x.ellipse(k.x,G-k.b,w,11,0,0,7);x.fill();x.stroke()}
   hero();
   for(const b of bits){x.fillStyle=b.col;x.fillRect(b.x,b.y,4,4)}
-  text(`Coins ${got}`,16,28,18,'left');
   text(`${Math.floor(dist)} m  |  Best ${best} m`,W-16,28,18,'right');
   text(themes[z%6][0],W/2,54,14);
   if(state!=='run'){
     const y=H*.34;
-    text(state==='over'?'Shittt!':state==='paused'?'Game Paused':`${NAME} ka page dhoondo`,W/2,y,30);
-    text(state==='paused'?'Tap to resume':'Tap to start',W/2,y+32);
-    text(`Total coins: ${bank}  |  Double jump= double jump`,W/2,y+58,14);
+    text(state==='over'?'':state==='paused'?'Game Paused':`${NAME} ka page dhoondo`,W/2,y,30);
+    text(state==='paused'?'Tap to resume':state==='over'?'':'Tap or press Space to start',W/2,y+32);
+    if(state!=='over')text('Tap twice = double jump',W/2,y+58,14);
   }
 }
 function loop(t){
-  const dt=Math.min(.033,(t-last)/1000||0);last=t;
+  const dt=Math.max(0,Math.min(.033,(t-last)/1000||0));last=t;
   if(state==='run')update(dt);
   if(state!=='paused'){bits=bits.filter(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=500*dt;return(b.t-=dt)>0})}
   draw();requestAnimationFrame(loop);
 }
 const duck=v=>duckHeld=v;
 c.onpointerdown=$('jump').onpointerdown=e=>{e.preventDefault();jump()};
-$('duck').onpointerdown=()=>duck(true);
+$('duck').onpointerdown=e=>{e.preventDefault();duck(true)};
 addEventListener('pointerup',()=>duck(false));addEventListener('pointercancel',()=>duck(false));
 addEventListener('keydown',e=>{
-  if(e.target.closest('a,button'))return;
+  if(e.target.closest&&e.target.closest('a,button'))return;
   if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(!e.repeat)jump()}
   if(e.code==='ArrowDown'){e.preventDefault();duck(true)}
   if(e.code==='KeyP')pause();
+  if(e.code==='Enter'&&state==='over')restart();
 });
 addEventListener('keyup',e=>{if(e.code==='ArrowDown')duck(false)});
 $('pause').onclick=pause;
-$('mute').onclick=e=>{sound=!sound;e.target.textContent=sound?'Sound on':'Sound off'};
+$('mute').onclick=e=>{sound=!sound;e.target.textContent=sound?'Sound on':'Sound off';v.muted=!sound;
+  if(!sound)music.pause();else if(state==='run')playMusic()};
+$('restart').onclick=restart;
 $('back').onclick=()=>history.length>1?history.back():location.href='/';
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='run')state='paused'});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(state==='run')pause();v.pause();if(state==='over')v.controls=true}});
 addEventListener('resize',size);
 size();reset();requestAnimationFrame(loop);
 </script>
