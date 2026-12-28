@@ -1,158 +1,173 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="hi-Latn">
 <head>
-  <meta charset="UTF-8">
-  <title>Redirecting...</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
-  <script>
-    // 🔥 SINGLE source of truth (sab redirect yahi likh)
-    const redirects = {
-      "/books": "/#books",
-      "/contact": "/#contact",
-      "/faqs": "/#faq"
-    };
-
-    // Normalize path (case + slash fix)
-    let path = window.location.pathname.toLowerCase().replace(/\/$/, "");
-
-    // 🚀 Redirect if match found
-    if (redirects[path]) {
-      window.location.replace(redirects[path]);
-    }
-  </script>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
-    }
-
-    body {
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-      color: #fff;
-      overflow: hidden;
-    }
-
-    .container {
-      text-align: center;
-      position: relative;
-    }
-
-    .glow {
-      font-size: 10rem;
-      font-weight: 600;
-      color: #fff;
-      text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 40px #ff00ff;
-      animation: flicker 2s infinite alternate;
-    }
-
-    @keyframes flicker {
-      0% { opacity: 1; }
-      100% { opacity: 0.7; }
-    }
-
-    h2 {
-      margin-top: -20px;
-      font-weight: 300;
-      letter-spacing: 2px;
-    }
-
-    p {
-      margin: 20px 0;
-      opacity: 0.8;
-    }
-
-    a {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 12px 30px;
-      border-radius: 30px;
-      text-decoration: none;
-      color: #fff;
-      border: 1px solid #fff;
-      transition: 0.3s;
-    }
-
-    a:hover {
-      background: #ff00ff;
-      border-color: #ff00ff;
-      box-shadow: 0 0 15px #ff00ff;
-    }
-
-    .floating {
-      position: absolute;
-      width: 200px;
-      height: 200px;
-      background: rgba(255,255,255,0.05);
-      border-radius: 50%;
-      animation: float 6s infinite ease-in-out;
-    }
-
-    .floating:nth-child(1) {
-      top: -50px;
-      left: -50px;
-    }
-
-    .floating:nth-child(2) {
-      bottom: -60px;
-      right: -60px;
-      animation-delay: 2s;
-    }
-
-    @keyframes float {
-      0%,100% { transform: translateY(0); }
-      50% { transform: translateY(-20px); }
-    }
-
-    footer {
-      position: absolute;
-      bottom: 10px;
-      width: 100%;
-      text-align: center;
-      font-size: 0.8rem;
-      opacity: 0.6;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404: Bhaago, page kho gaya!</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{height:100%}
+body{display:flex;flex-direction:column;gap:.6rem;padding:.75rem;background:#0d0f2b;color:#eef;font:400 .95rem "Bricolage Grotesque",system-ui,sans-serif;text-align:center}
+h1{font-size:clamp(1.2rem,5vw,2rem);font-weight:800}
+main{position:relative;flex:1;min-height:260px;border-radius:20px;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+a,button{font:800 .95rem "Bricolage Grotesque",system-ui,sans-serif;padding:.7rem 1.1rem;border-radius:99px;border:2px solid #ff5c8a;background:none;color:#eef;text-decoration:none;cursor:pointer;touch-action:manipulation;user-select:none}
+a{background:#ff5c8a;color:#0d0f2b}
+:focus-visible{outline:3px solid #ffe8a3;outline-offset:2px}
+</style>
 </head>
-
 <body>
-  <div class="container">
-    <div class="floating"></div>
-    <div class="floating"></div>
+<h1>404: page bhaag gaya, pakdo!</h1>
+<main><canvas id="c" aria-label="Endless running game"></canvas></main>
+<nav>
+  <button id="jump">Jump</button><button id="duck">Jhuko</button>
+  <button id="pause">Pause</button><button id="mute">Sound on</button>
+</nav>
+<nav><a href="/">Go to home page</a><button id="back">Go to previous page</button></nav>
+<script>
+const PHOTO='avatar.png'; // apni square photo isi naam se 404.html ke saath rakhein
+const NAME='Aap';        // yahan apna naam likhein
+const $=id=>document.getElementById(id), c=$('c'), x=c.getContext('2d');
+const face=new Image(); face.src=PHOTO;
+const load=k=>{try{return +localStorage.getItem(k)||0}catch{return 0}};
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+// naam, aasmaan upar, aasmaan neeche, pahaad, zameen
+const themes=[
+ ['Subah','#6ec6ff','#ffe3b3','#5b8f9e','#3f7d4e'],
+ ['Registan','#ffb15c','#ffe0a1','#c9713d','#a9552f'],
+ ['Shaam','#4b2a7b','#ff7a85','#3a2456','#2a1a3f'],
+ ['Raat','#050720','#27306b','#151a44','#0c0f2c'],
+ ['Barfili vaadi','#a9d4f5','#f1f8ff','#8aa9c9','#dbe9f5'],
+ ['Neon shehar','#14002e','#5a0f6e','#0b2a4a','#120022']];
+const STEP=250; // itne metre baad background badlega
+let W,H,G,state='ready',p,obs,coins,bits,dist,got,speed,next,coinNext,scroll=0,last=0,best=load('best'),bank=load('bank'),sound=true,ac,duckHeld=false;
 
-    <div class="glow">404</div>
-    <h2>You are LOST...</h2>
-    <p>The page you are looking for does not exist or has been moved.</p>
+function size(){
+  const r=c.getBoundingClientRect(),d=devicePixelRatio||1,s=Math.min(r.width/560,r.height/360);
+  W=r.width/s;H=r.height/s;G=H-60;
+  c.width=r.width*d;c.height=r.height*d;x.setTransform(s*d,0,0,s*d,0,0);
+}
+function reset(){p={y:0,v:0,jumps:0};obs=[];coins=[];bits=[];dist=got=0;speed=300;next=500;coinNext=250}
+function beep(f,t=.08){
+  if(!sound)return;
+  try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();
+  o.frequency.value=f;g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t);
+  o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+t)}catch{}
+}
+function jump(){
+  if(state==='paused'){state='run';return}
+  if(state!=='run'){reset();state='run'}
+  if(p.jumps<2){p.v=p.jumps?560:680;p.jumps++;beep(420)}
+}
+function pause(){if(state==='run')state='paused';else if(state==='paused')state='run'}
+function burst(a,b,col){for(let i=0;i<10;i++)bits.push({x:a,y:b,vx:Math.random()*200-100,vy:Math.random()*200-140,t:.5,col})}
 
-    <a id="homeLink" href="https://rahulpuri.fun/">Go Back Home</a>
-  </div>
-
-  <footer>
-    © 2026 Rahul Kumar Puri | rahulpuri.fun
-  </footer>
-
-  <script>
-    // 👇 Button bhi smart banega
-    const redirects = {
-      "/books": "/#books",
-      "/contact": "/#contact",
-      "/faqs": "/#faq"
-    };
-
-    let path = window.location.pathname.toLowerCase().replace(/\/$/, "");
-    const btn = document.getElementById("homeLink");
-
-    if (redirects[path]) {
-      btn.href = redirects[path];
-    }
-  </script>
+function update(dt){
+  speed=Math.min(650,speed+7*dt);const move=speed*dt;scroll+=move;dist+=move/20;
+  p.v-=(duckHeld&&p.y>0?3600:1900)*dt;p.y+=p.v*dt;
+  if(p.y<=0){p.y=0;p.v=0;p.jumps=0}
+  if((next-=move)<0){
+    const fly=dist>100&&Math.random()<.3;
+    obs.push(fly?{x:W,w:42,h:24,b:46,fly}:{x:W,w:24+Math.random()*22,h:30+Math.random()*30,b:0});
+    next=speed*(.9+Math.random()*.7);
+  }
+  if((coinNext-=move)<0){
+    const base=30+Math.random()*90;
+    for(let i=0;i<5;i++)coins.push({x:W+i*32,b:base+Math.sin(i/4*Math.PI)*35});
+    coinNext=700+Math.random()*500;
+  }
+  const h=duckHeld&&!p.y?38:70,top=G-p.y-h;
+  for(const o of obs){o.x-=move;
+    if(o.x<108&&o.x+o.w>76&&G-o.b-o.h<top+h-6&&G-o.b>top+6){
+      state='over';beep(110,.4);burst(92,top+30,'#ff5c8a');
+      bank+=got;save('bank',bank);
+      if(dist>best){best=Math.floor(dist);save('best',best)}
+    }}
+  coins=coins.filter(k=>{k.x-=move;
+    if(Math.abs(k.x-92)<26&&G-k.b>top-12&&G-k.b<top+h+12){got++;beep(880+got%5*60);burst(k.x,G-k.b,'#ffd23f');return false}
+    return k.x>-20});
+  obs=obs.filter(o=>o.x>-60);
+}
+function hills(col,rate,amp,base){
+  x.fillStyle=col;x.beginPath();x.moveTo(0,H);
+  for(let i=0;i<=W+20;i+=20){const a=(i+scroll*rate)/90;x.lineTo(i,base-amp*(1+Math.sin(a)*.6+Math.sin(a*2.3)*.4))}
+  x.lineTo(W,H);x.fill();
+}
+function scene(t,alpha){
+  x.globalAlpha=alpha;
+  const g=x.createLinearGradient(0,0,0,G);g.addColorStop(0,t[1]);g.addColorStop(1,t[2]);
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='#fff8';x.beginPath();x.arc(W*.8,70,28,0,7);x.fill();
+  x.globalAlpha=alpha*.55;hills(t[3],.15,60,G);
+  x.globalAlpha=alpha;hills(t[3],.4,30,G);
+  x.fillStyle=t[4];x.fillRect(0,G,W,H-G);
+  x.fillStyle='#fff5';for(let i=-(scroll%60);i<W;i+=60)x.fillRect(i,G+14,24,3);
+  x.globalAlpha=1;
+}
+function box(a,b,w,h,r,col){x.fillStyle=col;x.beginPath();x.roundRect(a,b,w,h,r);x.fill()}
+function hero(){
+  const duck=duckHeld&&!p.y,base=G-p.y,s=p.y?.5:Math.sin(scroll/22);
+  x.strokeStyle='#232650';x.lineWidth=7;x.lineCap='round';
+  for(const d of [s,-s]){x.beginPath();x.moveTo(92,base-22);x.lineTo(92+d*15,base-3);x.stroke()}
+  box(76,base-(duck?32:48),32,duck?16:30,9,'#ff5c8a');
+  const cx=duck?110:92,cy=base-(duck?22:56);
+  x.save();x.beginPath();x.arc(cx,cy,16,0,7);x.clip();
+  if(face.complete&&face.naturalWidth)x.drawImage(face,cx-16,cy-16,32,32);
+  else{box(cx-16,cy-16,32,32,0,'#f2b98a');box(cx-16,cy-16,32,11,0,'#2b1b17');
+    box(cx,cy-2,4,5,2,'#222');box(cx+9,cy-2,4,5,2,'#222');box(cx+2,cy+7,10,3,2,'#a33')}
+  x.restore();x.lineWidth=2;x.strokeStyle='#fff';x.beginPath();x.arc(cx,cy,16,0,7);x.stroke();
+}
+function text(s,a,b,size=16,align='center'){
+  x.font=`800 ${size}px "Bricolage Grotesque",sans-serif`;x.textAlign=align;
+  x.lineWidth=4;x.strokeStyle='#0d0f2b';x.strokeText(s,a,b);x.fillStyle='#fff';x.fillText(s,a,b);
+}
+function draw(){
+  const z=Math.floor(dist/STEP),m=dist%STEP,fade=z?Math.min(1,m/30):1;
+  if(fade<1)scene(themes[(z-1)%6],1);
+  scene(themes[z%6],fade);
+  for(const o of obs){
+    if(o.fly){box(o.x,G-o.b-o.h,o.w,o.h,12,'#ff3d6e');box(o.x-4,G-o.b-o.h-5,o.w+8,4,2,'#fff')}
+    else{box(o.x,G-o.h,o.w,o.h,7,'#1d1f3f');box(o.x+4,G-o.h+5,o.w-8,6,3,'#ff5c8a')}
+  }
+  for(const k of coins){const w=Math.abs(Math.cos(scroll/60+k.b))*9+2;
+    x.fillStyle='#ffd23f';x.strokeStyle='#b77900';x.lineWidth=2;x.beginPath();x.ellipse(k.x,G-k.b,w,11,0,0,7);x.fill();x.stroke()}
+  hero();
+  for(const b of bits){x.fillStyle=b.col;x.fillRect(b.x,b.y,4,4)}
+  text(`Coins ${got}`,16,28,18,'left');
+  text(`${Math.floor(dist)} m  |  Best ${best} m`,W-16,28,18,'right');
+  text(themes[z%6][0],W/2,54,14);
+  if(state!=='run'){
+    const y=H*.34;
+    text(state==='over'?'Takkar ho gayi!':state==='paused'?'Ruka hua hai':`${NAME} ka page dhoondo`,W/2,y,30);
+    text(state==='paused'?'Tap karke jaari rakhein':'Tap ya Space dabakar daudein',W/2,y+32);
+    text(`Kul coins: ${bank}  |  Do baar tap = double jump`,W/2,y+58,14);
+  }
+}
+function loop(t){
+  const dt=Math.min(.033,(t-last)/1000||0);last=t;
+  if(state==='run')update(dt);
+  if(state!=='paused'){bits=bits.filter(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=500*dt;return(b.t-=dt)>0})}
+  draw();requestAnimationFrame(loop);
+}
+const duck=v=>duckHeld=v;
+c.onpointerdown=$('jump').onpointerdown=e=>{e.preventDefault();jump()};
+$('duck').onpointerdown=()=>duck(true);
+addEventListener('pointerup',()=>duck(false));addEventListener('pointercancel',()=>duck(false));
+addEventListener('keydown',e=>{
+  if(e.target.closest('a,button'))return;
+  if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(!e.repeat)jump()}
+  if(e.code==='ArrowDown'){e.preventDefault();duck(true)}
+  if(e.code==='KeyP')pause();
+});
+addEventListener('keyup',e=>{if(e.code==='ArrowDown')duck(false)});
+$('pause').onclick=pause;
+$('mute').onclick=e=>{sound=!sound;e.target.textContent=sound?'Sound on':'Sound off'};
+$('back').onclick=()=>history.length>1?history.back():location.href='/';
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='run')state='paused'});
+addEventListener('resize',size);
+size();reset();requestAnimationFrame(loop);
+</script>
 </body>
 </html>
