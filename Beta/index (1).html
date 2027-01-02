@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+	<!-- ===================== SEO SETUP ===================== -->
+
+<!-- Basic Meta -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahul Kumar Puri | Home page</title>
+<meta name="description" content="Official website of Rahul Kumar Puri – Web Developer, Poet, Writer, Researcher, Men's Rights Activist, and Guanxi-Mianzi Enthusiast.">
+<meta name="keywords" content="Rahul Kumar Puri, rahulkumarpuri.fun, Web Developer, Poet, Writer, Researcher, Men's Rights Activist, Guanxi, Mianzi, Bihar, India">
+<meta name="author" content="Rahul Kumar Puri">
+
+<!-- Canonical URL -->
+<link rel="canonical" href="https://rahulkumarpuri.fun/">
+
+<!-- Robots -->
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph (Facebook, LinkedIn) -->
+<meta property="og:title" content="Rahul Kumar Puri | Official Website">
+<meta property="og:description" content="Web Developer | Poet | Writer | Researcher | Men's Rights Activist | Guanxi & Mianzi Enthusiast">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rahulkumarpuri.fun/">
+<meta property="og:image" content="https://rahulkumarpuri.fun/RKP.webp">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rahul Kumar Puri">
+<meta name="twitter:description" content="Web Developer, Poet, Writer, Researcher & Thinker">
+<meta name="twitter:image" content="https://rahulkumarpuri.fun/RKP.webp">
+
+<!-- Favicon -->
+<link rel="icon" href="PWA/95174.ico" type="image/x-icon">
+  <link rel="manifest" href="/PWA/manifest.json">
+
+<!-- Structured Data (JSON-LD for Google Ranking) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Rahul Kumar Puri",
+  "url": "https://rahulkumarpuri.fun/",
+  "image": "https://rahulkumarpuri.fun/RKP.webp",
+  "sameAs": [
+    "https://www.instagram.com/rahulkumarpurix",
+    "https://www.linkedin.com/in/rahulkumarpuri",
+    "https://www.snapchat.com/@rahulkumarpurix"
+  ],
+  "jobTitle": "Web Developer | Poet | Writer | Researcher",
+  "description": "Rahul Kumar Puri is a Web Developer, Poet, Writer, Researcher, Men's Rights Activist and Guanxi-Mianzi Enthusiast.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Bihar",
+    "addressCountry": "India"
+  }
+}
+</script>
+
+<!-- ===================== END SEO ===================== -->
+
+
+
+
+	  
+
+
+
+
+	  
+	<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #0f0f18;
+    --card: #12121e;
+    --card2: #1a1a2e;
+    --accent: #c9a84c;
+    --accent2: #e8c97a;
+    --accent3: #7b5ea7;
+    --text: #e8e4da;
+    --muted: #7a7870;
+    --border: rgba(201,168,76,0.15);
+    --glow: rgba(201,168,76,0.08);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+ /* Custom Cursor */
+.cursor {
+  width: 12px;
+  height: 12px;
+  background: transparent;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  
+  transform: translate(-50%, -50%) scale(1);
+  transition: 
+    transform 0.15s ease-out,
+    background 0.2s ease,
+    border-color 0.2s ease;
+
+  mix-blend-mode: difference;
+  backdrop-filter: blur(2px);
+}
+	
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 22px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(180deg, rgba(10,10,15,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.78rem; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--accent);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 60px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(123,94,167,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-text { z-index: 2; }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 40px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.2rem, 6vw, 6rem);
+    font-weight: 900;
+    line-height: 1.0;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 .name-line {
+    display: block;
+  }
+  .hero h1 .gold {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--muted);
+    margin: 20px 0 36px;
+    line-height: 1.6;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #9f9b94;
+    max-width: 500px;
+    margin-bottom: 48px;
+  }
+
+  .hero-cta {
+    display: flex; gap: 18px; flex-wrap: wrap;
+  }
+  .btn-primary {
+    padding: 14px 34px;
+    background: var(--accent);
+    color: #0a0a0f;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--accent2);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-outline {
+    padding: 14px 34px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Hero Image side */
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .photo-frame {
+    position: relative;
+    width: 380px;
+    height: 480px;
+  }
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    top: -14px; right: -14px;
+    width: 100%; height: 100%;
+    border: 1.5px solid var(--accent);
+    opacity: 0.4;
+    transition: all 0.4s;
+  }
+  .photo-frame::after {
+    content: '';
+    position: absolute;
+    top: -28px; right: -28px;
+    width: 100%; height: 100%;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+  .photo-frame:hover::before {
+    top: -20px; right: -20px;
+    opacity: 0.7;
+  }
+  .photo-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--card2) 0%, var(--card) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .photo-placeholder img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%) contrast(1.05);
+    transition: filter 0.4s;
+  }
+  .photo-placeholder:hover img { filter: grayscale(0%) contrast(1.1); }
+  .photo-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.15);
+    letter-spacing: -0.04em;
+  }
+  .photo-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+  .photo-badge {
+    position: absolute;
+    bottom: -20px; left: -20px;
+    background: var(--accent);
+    color: #0a0a0f;
+    padding: 10px 20px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    z-index: 3;
+  }
+
+  /* Floating tags */
+  .float-tag {
+    position: absolute;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+    animation: float 6s ease-in-out infinite;
+  }
+  .float-tag:nth-child(1) { top: 20%; right: -30px; animation-delay: 0s; }
+  .float-tag:nth-child(2) { top: 60%; right: -40px; animation-delay: 2s; }
+  .float-tag:nth-child(3) { bottom: 10%; left: -20px; animation-delay: 4s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* SECTION COMMON */
+  section {
+    padding: 100px 60px;
+    position: relative;
+  }
+  .section-header {
+    margin-bottom: 60px;
+  }
+  .section-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .section-tag::before {
+    content: ''; width: 30px; height: 1px;
+    background: var(--accent);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.2;
+    margin: 0 60px;
+    width: calc(100% - 120px);
+  }
+
+  /* BOOKS */
+  .books-section { background: var(--bg2); }
+
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    max-width: 900px;
+  }
+  .book-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: none;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+  }
+  .book-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .book-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,0.4); }
+  .book-card:hover::before { opacity: 1; }
+
+  .book-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.08);
+    line-height: 1;
+    margin-bottom: 12px;
+    position: absolute;
+    top: 16px; right: 24px;
+  }
+  .book-lang {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+    background: rgba(201,168,76,0.1);
+    display: inline-block;
+    padding: 3px 10px;
+  }
+  .book-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .book-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .book-link {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex; align-items: center; gap: 8px;
+    transition: gap 0.3s;
+  }
+  .book-card:hover .book-link { gap: 14px; }
+
+
+.poetry-links {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+/* button style */
+.book-link2 {
+  display: inline-block;
+  padding: 8px 14px;
+  margin: 6px 6px 0 0;
+  font-size: 14px;
+
+  color: #d4af37;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 20px;
+
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+
+  transition: all 0.3s ease;
+}
+
+/* subtle underline animation */
+.book-link2::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #d4af37;
+  transition: width 0.3s ease;
+}
+
+/* hover effect */
+.book-link2:hover {
+  color: #fff;
+  background: rgba(212, 175, 55, 0.2);
+  transform: translateY(-2px);
+}
+
+/* underline grow */
+.book-link2:hover::before {
+  width: 100%;
+}
+  
+
+
+	
+  /* POETRY CARD — special wide */
+  .books-poetry {
+    grid-column: 1 / -1;
+  }
+  .poetry-card {
+    background: linear-gradient(135deg, var(--card2) 0%, var(--card) 100%);
+    border: 1px solid var(--border);
+    padding: 44px 52px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    text-decoration: none;
+    color: inherit;
+    cursor: none;
+  }
+  .poetry-card::before {
+    content: '"';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 18rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.04);
+    top: -60px; left: -20px;
+    line-height: 1;
+  }
+  .poetry-card:hover { border-color: rgba(201,168,76,0.5); transform: translateY(-4px); }
+  .poetry-card-content { position: relative; z-index: 1; }
+  .poetry-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(201,168,76,0.1);
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 14px;
+  }
+  .poetry-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    font-style: italic;
+    margin-bottom: 14px;
+  }
+  .poetry-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 500px;
+  }
+  .poetry-cta {
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .poetry-cta .btn-primary { display: inline-block; white-space: nowrap; }
+
+  /* INTERESTS */
+  .interests-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .interest-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+  .interest-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--accent);
+    transition: width 0.4s;
+  }
+  .interest-card:hover { transform: translateY(-4px); background: var(--card2); }
+  .interest-card:hover::after { width: 100%; }
+
+  .interest-icon {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    display: block;
+    filter: grayscale(20%);
+    transition: transform 0.3s;
+  }
+  .interest-card:hover .interest-icon { transform: scale(1.2) rotate(-5deg); }
+  .interest-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .interest-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* FAQ */
+  .faq-section { background: var(--bg2); }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .faq-item {
+    border: 1px solid var(--border);
+    background: var(--card);
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .faq-item:hover { border-color: rgba(201,168,76,0.35); }
+  .faq-q {
+    padding: 24px 28px;
+    cursor: none;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    user-select: none;
+  }
+  .faq-q:hover { color: var(--accent); }
+  .faq-q-text { flex: 1; }
+  .faq-icon {
+    width: 24px; height: 24px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--accent); color: #0a0a0f; }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    font-size: 0.87rem;
+    color: var(--muted);
+    line-height: 1.8;
+    padding: 0 28px;
+  }
+  .faq-item.open .faq-a {
+    max-height: 200px;
+    padding: 0 28px 24px;
+  }
+
+  /* BIRTHDAY */
+  .birthday-section {
+    text-align: center;
+    background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .birthday-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 50% at 50% 50%, rgba(201,168,76,0.05) 0%, transparent 70%);
+  }
+  .birthday-inner { position: relative; z-index: 2; }
+  .birthday-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 8px 22px;
+    margin-bottom: 32px;
+  }
+  .birthday-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    margin-bottom: 20px;
+    line-height: 1.1;
+  }
+  .birthday-title em { color: var(--accent); font-style: italic; }
+  .birthday-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 44px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+  }
+  .btn-birthday {
+    display: inline-flex;
+    align-items: center; gap: 14px;
+    padding: 18px 44px;
+    background: transparent;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+  .btn-birthday::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .btn-birthday:hover::before { transform: scaleX(1); }
+  .btn-birthday:hover { color: #0a0a0f; }
+  .btn-birthday span { position: relative; z-index: 1; }
+  .btn-birthday .arrow { font-size: 1.2rem; position: relative; z-index: 1; transition: transform 0.3s; }
+  .btn-birthday:hover .arrow { transform: translateX(5px); }
+
+	.hidden-btn {
+  display: none !important;
+	}
+	
+  /* CONTACT */
+  .contact-section {
+    background: var(--bg2);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .contact-left .section-title { margin-bottom: 20px; }
+  .contact-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+  .contact-actions {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .contact-btn {
+    display: flex;
+    align-items: center; gap: 16px;
+    padding: 18px 28px;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    transition: all 0.3s;
+    background: var(--card);
+    cursor: none;
+    font-size: 0.9rem;
+  }
+  .contact-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateX(6px); }
+  .contact-btn-icon { font-size: 1.3rem; flex-shrink: 0; }
+  .contact-btn-text { flex: 1; }
+  .contact-btn-text strong { display: block; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .contact-btn-text span { font-size: 0.78rem; color: var(--muted); }
+  .contact-arrow { font-size: 1rem; color: var(--accent); opacity: 0; transition: all 0.3s; }
+  .contact-btn:hover .contact-arrow { opacity: 1; transform: translateX(3px); }
+
+  .contact-right {
+    padding: 44px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-right::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+  .contact-right h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .contact-right p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 32px;
+    line-height: 1.7;
+  }
+
+  .form-group { margin-bottom: 20px; }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.3s;
+    resize: none;
+    cursor: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { height: 100px; }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: var(--muted); }
+  .form-submit {
+    width: 100%;
+    padding: 15px;
+    background: var(--accent);
+    color: #0a0a0f;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: background 0.3s;
+  }
+  .form-submit:hover { background: var(--accent2); }
+
+  /* FOOTER */
+  footer {
+    background: #070710;
+    border-top: 1px solid var(--border);
+    padding: 70px 60px 36px;
+  }
+  .footer-main {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    font-style: italic;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 14px;
+  }
+  .footer-tagline {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+  .footer-roles {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .role-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: all 0.3s;
+  }
+  .role-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  .footer-col h4 {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .footer-col h4::after {
+    content: ''; flex: 1; height: 1px;
+    background: var(--border);
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a {
+    text-decoration: none;
+    font-size: 0.87rem;
+    color: var(--muted);
+    transition: all 0.3s;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .footer-links a:hover { color: var(--accent); transform: translateX(4px); }
+  .social-icon { font-size: 1rem; }
+
+  .footer-address {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 12px;
+  }
+  .footer-address strong {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+    font-weight: 400;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-copy {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .footer-made {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+
+  /* Scroll fade in */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .fade-in-delay-1 { transition-delay: 0.1s; }
+  .fade-in-delay-2 { transition-delay: 0.2s; }
+  .fade-in-delay-3 { transition-delay: 0.3s; }
+  .fade-in-delay-4 { transition-delay: 0.4s; }
+  .fade-in-delay-5 { transition-delay: 0.5s; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    nav { padding: 20px 28px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 28px 60px; }
+    .hero-visual { order: -1; margin-bottom: 40px; }
+    .photo-frame { width: 260px; height: 320px; }
+    section { padding: 70px 28px; }
+    .books-grid { grid-template-columns: 1fr; }
+    .books-poetry { grid-column: 1; }
+    .poetry-card { grid-template-columns: 1fr; }
+    .interests-grid { grid-template-columns: 1fr 1fr; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-main { grid-template-columns: 1fr; gap: 40px; }
+    .divider { margin: 0 28px; width: calc(100% - 56px); }
+  }
+  @media (max-width: 600px) {
+    .interests-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+  }
+
+	.cta-link {
+  color: #007bff; /* Blue highlight */
+  font-weight: 600;
+  text-decoration: none;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Underline animation */
+.cta-link::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -3px;
+  background-color: #007bff;
+  transition: width 0.3s ease;
+}
+
+/* Hover effects */
+.cta-link:hover {
+  color: #0056b3;
+}
+
+.cta-link:hover::after {
+  width: 100%;
+}
+
+/* Optional: subtle pulse animation */
+.cta-link {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    text-shadow: 0 0 0 rgba(0, 123, 255, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 8px rgba(0, 123, 255, 0.8);
+  }
+  100% {
+    text-shadow: 0 0 0 rgba(0, 123, 255, 0.5);
+  }
+}
+</style>
+  </head>
+  <body>
+
+	<!-- Custom cursor -->
+	<div class="cursor" id="cursor"></div>
+	<div class="cursor-ring" id="cursorRing"></div>
+	  
+	<!-- NAV -->
+	<nav>
+	  <div class="nav-logo">RAHUL KUMAR PURI</div>
+	  <ul class="nav-links">
+		<li><a href="#about">About</a></li>
+		<li><a href="#books">Books</a></li>
+		<li><a href="#interests">Interests</a></li>
+		<li><a href="#faq">FAQ</a></li>
+		<li><a href="#contact">Contact</a></li>
+	  </ul>
+	</nav>
+
+	<!-- HERO -->
+	<section class="hero" id="about">
+	  <div class="hero-text fade-in">
+		<div class="hero-eyebrow">Motihari, Bihar, India</div>
+		<h1>
+		  <span class="name-line">Rahul</span>
+		  <span class="name-line gold">Kumar</span>
+		  <span class="name-line">Puri</span>
+		</h1>
+		<p class="hero-subtitle">Web Developer | Poet | Writer | Researcher |
+Men Activist | Guanxi and Mianzi Enthu |</p>
+		<p class="hero-desc">
+		  A passionate creator blending web development, design, and technology with the art of storytelling. 
+		  Beyond code, a Poet, Men's Rights Activist, and explorer of Guanxi & Mianzi — the Chinese cultural concepts 
+		  shaping leadership, business, and human psychology.
+		</p>
+		<div class="hero-cta"> <a href="#books" class="btn-primary"><span>My Books and Poems</span></a>
+			<a href="#contact" class="btn-outline">Contact me</a> </div>
+	  </div>
+	  <div class="hero-visual fade-in fade-in-delay-2">
+		<div class="photo-frame">
+		  <div class="photo-placeholder">
+			<!-- Replace src below with actual photo URL -->
+			<img src="https://rahulkumarpuri.fun/RKP.webp" 
+			  alt="Rahul Kumar Puri"
+			  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+			<div style="display:none; flex-direction:column; align-items:center; justify-content:center; height:100%; gap:12px;">
+			  <div class="photo-initials">RKP</div>
+			  <div class="photo-label">Rahul Kumar Puri</div>
+			</div>
+		  </div>
+		  <div class="photo-badge">Hey, i am Rahul</div>
+		  <div class="float-tag">How are you?</div>
+		  <div class="float-tag">How are you?</div>
+		  <div class="float-tag">How are you?</div>
+		</div>
+	  </div>
+	</section>
+
+	<div class="divider"></div>
+
+	<!-- BOOKS -->
+	<section class="books-section" id="books">
+	  <div class="section-header fade-in">
+		<div class="section-tag">Literary Works</div>
+		<h2 class="section-title">Books by <em>Rahul Kumar Puri</em></h2>
+	  </div>
+
+	  <div class="books-grid">
+		<!-- Book 1 -->
+		<a href="https://rahulkumarpuri.fun/Books/BhanwraAurFul/" target="_blank" class="book-card fade-in fade-in-delay-1">
+		  <div class="book-number">01</div>
+		  <div class="book-lang">Genre: Love/Romance</div>
+		  <div class="book-title">भंवरा और फूल</div>
+		  <div class="book-desc">
+			A lyrical exploration of love, desire, and nature's timeless dance between the bee and the flower — 
+			written in the rich cadence of Hindi verse.
+		  </div>
+		  <div class="book-link">Read Now →</div>
+		</a>
+
+		<!-- Book 2 -->
+		<a href="https://rahulkumarpuri.fun/Books/Bik_gaya_insaan.html" target="_blank" class="book-card fade-in fade-in-delay-2">
+		  <div class="book-number">02</div>
+		  <div class="book-lang">Genre: Crime/Thriller</div>
+		  <div class="book-title">बिक गया इंसान</div>
+		  <div class="book-desc">
+			A bold, unfiltered commentary on modern society where human values, dignity, and relationships 
+			are sold in the marketplace of convenience and greed.
+		  </div>
+		  <div class="book-link">Read Now →</div>
+		</a>
+
+		<!-- Book 3 -->
+		<a href="https://rahulkumarpuri.fun/Books/Shikayten.html" target="_blank" class="book-card fade-in fade-in-delay-3">
+		  <div class="book-number">03</div>
+		  <div class="book-lang">Genre: Love/Romance</div>
+		  <div class="book-title">शिकायते</div>
+		  <div class="book-desc">
+			Heartfelt complaints whispered to the universe — a collection of raw emotions, unspoken truths, 
+			and the quiet anguish of unfulfilled expectations.
+		  </div>
+		  <div class="book-link">Read Now →</div>
+		</a>
+
+		  	<!-- Poetry -->
+<div class="book-card fade-in fade-in-delay-3">
+  
+  <div class="book-number">08</div>
+  <div class="book-lang">Complete Collection</div>
+  <div class="book-title">Read My Poetry</div>
+
+  <div class="book-desc">
+    Dive into the complete world of Rahul Kumar Puri's poetry — a journey through emotions, society, love, 
+    struggle, and the beauty of the human spirit.
+  </div>
+
+  <!-- LINKS -->
+  <div class="poetry-links">
+  <a href="Poems/#Stranger" class="book-link2">Stranger</a>
+  <a href="Poems/#Badchalan" class="book-link2">बदचलन</a>
+  <a href="Poems/#Aahuti" class="book-link2">आहुति</a>
+  <a href="Poems/#Kurbani" class="book-link2">कुर्बानी</a>
+  <a href="Poems/#EkSubahMaiWahaMilungi" class="book-link2">एक सुबह मैं वहां मिलूंगी</a>
+  <a href="Poems/#Kyon" class="book-link2">क्यों</a>
+  <a href="Poems/#EkKhoonkaChhinta" class="book-link2">एक खून का छींटा</a>
+  <a href="Poems/#MaiBhiKitnaJhuthaHu" class="book-link2">मैं भी कितना झूठा हूँ</a>
+  <a href="Poems/#Samaj" class="book-link2">समाज</a>
+  <a href="Poems/#DhaltiHuyiUmra" class="book-link2">धलती हुई उम्र</a>
+  <a href="Poems/#Saudagar" class="book-link2">सौदागर</a>
+  </div>
+
+</div>
+
+	  </div>
+	</section>
+
+	<div class="divider"></div>
+
+	<!-- INTERESTS -->
+	<section id="interests">
+	  <div class="section-header fade-in">
+		<div class="section-tag">Areas of Passion</div>
+		<h2 class="section-title">My <em>Interests</em></h2>
+	  </div>
+
+	  <div class="interests-grid">  
+  <div class="interest-card fade-in fade-in-delay-1">  
+    <span class="interest-icon">👨🏻‍💻</span>  
+    <div class="interest-name">Coding</div>  
+    <div class="interest-desc">  
+      Mujhe coding bhi aati hai jis karan mai aasani se Websites aur apps bana sakta hu, agar aapko kisi bhi tarah ka website ya app banwana ho to  
+      <a href="https://rahulkumarpuri.fun/X/DevelopmentRequest/" class="cta-link">CLICK HERE</a>  
+    </div>  
+  </div>
+	  </div>
+		<div class="interest-card fade-in fade-in-delay-2">
+		  <span class="interest-icon">✍️</span>
+		  <div class="interest-name">Writing & Poetry</div>
+		  <div class="interest-desc">
+			Mujhe likahne ka shauk hai jis karan maine kuchh books aur kayi sare poetry likhe hai, sath hi mujhe Novels padhana bahut pasand hai aur mera favourite Novel गुनाहो के देवता hai. agar aap is Novel ko meri tarah English me padhana chahe to Chander and sudha padh sakte hai Jo गुनाहो के देवता ka English version Book hai.
+		  </div>
+		</div>
+		  <div class="interest-card fade-in fade-in-delay-1">  
+    <span class="interest-icon">🔭</span>  
+    <div class="interest-name">Technical Field</div>  
+    <div class="interest-desc">  
+      Mai Technical Field me kuchh alag aur creative karna chahta hu, jo ab tak kisi ne nahi socha ho. Lekin filhal mere pas abhi koi idea nahi hai par agar aapke pas aisa koi idea hai to 
+      <a href="https://rahulkumarpuri.fun/X/TechnicalSuggestions/" class="cta-link">CLICK HERE</a>  
+    </div>  
+		  </div>
+		<div class="interest-card fade-in fade-in-delay-1">
+		  <span class="interest-icon">🎬</span>
+		  <div class="interest-name">Cinema</div>
+		  <div class="interest-desc">
+			Mujhe Filme dekhna Kafi pasand hai lekin sirf Bollywood aur Hollywood. Mujhe South Movies (Tollywood) bilkul bhi pasand nahi. My Fav Actor: Shahid Kapoor and my Favourite Movie: Edward Scissorhands.  agar aap aise 30 Movies jo mujhe kafi achhe lage aur shayad aapko bhi dekhane chahiye maine uske liye ek List banayi hai, wo Movie ki List dekhane ke liye yaha 
+			  <a href="https://rahulkumarpuri.fun/I-Like-This-Movie/" class="cta-link">CLICK KARO</a>  
+		  </div>
+		</div>
+		<div class="interest-card fade-in fade-in-delay-2">
+		  <span class="interest-icon">🎧</span>
+		  <div class="interest-name">Songs</div>
+		  <div class="interest-desc">
+			Mai jyadatar sad songs hi sunata hu aisa nahi hai ki mera dil tuta hai, bas mujhe sad songs pasand hai. mera favourite singer Vishal Mishra hai. aur sath hi ye 3 mere favourite songs hai:
+
+• तुम ही हो (Hindi)
+
+• Broken Angel (English)
+
+• (Chinese)
+		  </div>
+		</div>
+		<div class="interest-card fade-in fade-in-delay-3">
+		  <span class="interest-icon">⚖️</span>
+		  <div class="interest-name">Politics</div>
+		  <div class="interest-desc">
+			Mai BJP ko support karta hu, aur hamesha karta rahunga. mera favourite politician Narendra Modi hai. 
+		  </div>
+		</div>
+	  </div>
+	</section>
+
+	<div class="divider"></div>
+
+	<!-- FAQ -->
+	<section class="faq-section" id="faq">
+	  <div class="section-header fade-in">
+		<div class="section-tag">FAQs</div>
+		<h2 class="section-title">mujhase akshar<em>puchhe jane wale swal</em></h2>
+	  </div>
+
+	  <div class="faq-grid">
+		<div class="faq-item fade-in fade-in-delay-1">
+		  <div class="faq-q">
+			<span class="faq-q-text">Tum apne name me puri kyu lagate ho?</span>
+			<span class="faq-icon">+</span>
+		  </div>
+		  <div class="faq-a">
+			Puri Mere caste ka naam hai, Waise ek bat batau kayi sare log mujhe rahul se jyada Puri name se mujhe pehchante hain 💁‍♂️
+		  </div>
+		</div>
+
+		<div class="faq-item fade-in fade-in-delay-2">
+		  <div class="faq-q">
+			<span class="faq-q-text">Kya tum sachame ek writer ho?</span>
+			<span class="faq-icon">+</span>
+		  </div>
+		  <div class="faq-a">
+			Mujhase ye sabse jyada puchhe janewala swal hai. actually ha mai ek chhota sa writer hu, aur maine abtak jitni bhi Books aur Poems publish ki hai. wo puri tarah se meri hai jise maine khud se likha hai. kayi log kahte hai ki tum google par se ya fir kisi AI chatbot se likhate hoge to mai un sabko batana chahunga ki in sabko maine khud se likha hai kahi se bhi copy nahi kiya hai. aur agar aapko ab bhi biswash nahi to mai kuchh aur nahi kah sakta....
+		  </div>
+		</div>
+
+		<div class="faq-item fade-in fade-in-delay-3">
+		  <div class="faq-q">
+			<span class="faq-q-text">Tum kis country ko support karte ho?</span>
+			<span class="faq-icon">+</span>
+		  </div>
+		  <div class="faq-a">
+			🇮🇳India aur 🇨🇳China. Bharat mera ghar hai, aur China mera favourite vacation spot! Sach kahu to india wife jaisi hai jise 7 janam tak chhor nahi sakta, aur China girlfriend jaisi hai jiske bina kuchh achha nahi lagta 😅🤣. simple kahe to China aur india dono hi mere jaan hai, par agar ek choose karne ko kaha jaye to mai india ko choose karunga kyunki pasand apni jagah hai aur jimmedari apni jagah hai. 
+		  </div>
+		</div>
+
+		<div class="faq-item fade-in fade-in-delay-4">
+		  <div class="faq-q">
+			<span class="faq-q-text">Pink to ladkiyo ka fav colour hota hai lekin tum to ladke ho?</span>
+			<span class="faq-icon">+</span>
+		  </div>
+		  <div class="faq-a">
+			ha mujhe pink pasand hai kyunki Pink ek sundar rang hai aur rang ka gender se koi sambandh nahi hota. Sabka apna-apna pasand hota hai. So, don't be judge colour depending by gender
+		  </div>
+		</div>
+
+		  	<div class="faq-item fade-in fade-in-delay-4">
+		  <div class="faq-q">
+			<span class="faq-q-text">Kuchh achhi movie bata na yaar?</span>
+			<span class="faq-icon">+</span>
+		  </div>
+		  <div class="faq-a">
+			akshar mujhase kayi sare log ye swal puchhate rahte hai, to is <a href="/I-Like-This-Movie" class="cta-link">CLICK HERE</a> pe click karo, jaha se aap 30 aise Movies jo mujhe kafi jyada achhe lage, jisko mere anusar har kisi ko apne life me kam se kam ek bar jarur dekhana chahiye uski list hai. <a href="/I-Like-This-Movie" class="cta-link">CLICK HERE</a>
+		  </div>
+			</div>
+
+		<div class="faq-item fade-in fade-in-delay-1">
+		  <div class="faq-q">
+			<span class="faq-q-text">Your Girlfriend name?</span>
+			<span class="faq-icon">+</span>
+		  </div>
+		  <div class="faq-a">
+			abhi filhal to nahi hai, par ekdin swarg se utari koi pari jarur hi milegi. 
+		  </div>
+		</div>
+
+	<div class="faq-item fade-in fade-in-delay-2">
+  <div class="faq-q">
+    <span class="faq-q-text">Mujhe kuchh puchhana hai?</span>
+    <span class="faq-icon">+</span>
+  </div>
+  <div class="faq-a">
+    agar tumhe koi aur swal hai, to tum khul ke mujahse puchh sakte ho chahe wo kaisa bhi swal ho mai jabab dene ki puri koshish karunga. Swal puchhane ke liye yaha click karo. 
+    <a href="https://rahulkumarpuri.fun/X/AskQuestions" class="cta-link">CLICK HERE</a>
+  </div>
+	</div>
+	  </div>
+	</section>
+
+	<div class="divider"></div>
+
+	
+<!-- BIRTHDAY COUNTDOWN -->
+<section class="birthday-section">
+  <div class="birthday-inner fade-in">
+    
+    <div class="birthday-badge">✦ Special Moment ✦</div>
+    
+    <h2 class="birthday-title">My Birthday<br><em>Countdown</em></h2>
+    
+    <p class="birthday-sub">
+      My Birthday: <strong>25 July</strong>
+    </p>
+
+    <!-- NEW: Countdown Display -->
+    <div id="countdown-box" style="margin-top:20px;">
+      <p><strong>Time Remaining:</strong></p>
+      <div id="countdown" style="font-size: 1.5rem; font-weight: bold;"></div>
+    </div>
+
+    <!-- NEW: Exact Age -->
+    <div id="age-box" style="margin-top:20px;">
+      <p><strong>My Exact Age:</strong></p>
+      <div id="age" style="font-size: 1.3rem;"></div>
+    </div>
+
+    <!-- EXISTING BUTTON (HIDDEN, NOT REMOVED) -->
+    <a href="https://rahulkumarpuri.fun/Birthday/" target="_blank" class="btn-birthday hidden-btn">
+      <span>🎂 View Birthday Countdown</span>
+      <span class="arrow">→</span>
+    </a>
+
+  </div>
+</section>
+	  
+	<div class="divider"></div>
+
+	<!-- CONTACT -->
+	<section class="contact-section" id="contact">
+	  <div class="contact-grid">
+		<div class="contact-left fade-in">
+		  <div class="section-tag">Let's Connect</div>
+		  <h2 class="section-title">Send a <em>Message</em><br>or Call Me</h2>
+		  <p class="contact-tagline">
+			Have a project in mind, a question to ask, or just want to say hello? 
+			I'm always open to meaningful conversations.
+		  </p>
+		  <div class="contact-actions">
+			<a href="https://rahulkumarpuri.fun/X/Message/" target="_blank" class="contact-btn">
+			  <span class="contact-btn-icon">✉️</span>
+			  <span class="contact-btn-text">
+				<strong>Send a Message</strong>
+				<span>talk to Rahul Kumar Puri</span>
+			  </span>
+			  <span class="contact-arrow">→</span>
+			</a>
+				<a href="https://rahulkumarpuri.fun/X/SecretMessage/" target="_blank" class="contact-btn">
+			  <span class="contact-btn-icon">🔒</span>
+			  <span class="contact-btn-text">
+				<strong>Send a Secret Message</strong>
+				<span>talk to rahul kumar puri anonymously. </span>
+			  </span>
+			  <span class="contact-arrow">→</span>
+				</a>
+			<a href="https://rahulkumarpuri.fun/X/call" target="_blank" class="contact-btn">
+			  <span class="contact-btn-icon">📞</span>
+			  <span class="contact-btn-text">
+				<strong>Call Me Now!</strong>
+				<span>Schedule a conversation with Rahul Kumar Puri</span>
+			  </span>
+			  <span class="contact-arrow">→</span>
+			</a>
+		
+		  </div>
+		</div>
+	  </div>
+	</section>
+
+	<!-- FOOTER -->
+	<footer>
+	  <div class="footer-main">
+		<div class="footer-brand">
+		  <span class="footer-logo">Rahul Kumar Puri</span>
+		  <p class="footer-tagline">
+			Building digital experiences that inspire and empower.<br>
+			Writing words that speak to the soul.
+		  </p>
+		  <div class="footer-roles">
+			<span class="role-tag">Web Developer</span>
+			<span class="role-tag">Men Activist</span>
+			<span class="role-tag">Writer</span>
+			<span class="role-tag">Poet</span>
+			<span class="role-tag">Researcher</span>
+			<span class="role-tag">Guanxi & Mianzi Enthu</span>
+			
+		  </div>
+		</div>
+
+		<div class="footer-col">
+		  <h4>Social</h4>
+		  <ul class="footer-links">
+			<li>
+			  <a href="https://instagram.com/rahulkumarpurix" target="_blank">
+				<span class="social-icon">📸</span> Instagram
+			  </a>
+			</li>
+			<li>
+			  <a href="https://www.linkedin.com/in/rahulkumarpuri" target="_blank">
+				<span class="social-icon">💼</span> LinkedIn
+			  </a>
+			</li>
+			<li>
+			  <a href="https://www.snapchat.com/add/rahulkumarpurix" target="_blank">
+				<span class="social-icon">👻</span> Snapchat
+			  </a>
+			</li>
+		  </ul>
+		</div>
+
+		<div class="footer-col">
+		  <h4>Location</h4>
+		  <div class="footer-address">
+			<strong>📍 Address</strong>
+			Madhubani Ghat Road,<br>
+			Motihari, Bihar,<br>
+			India
+		  </div>
+		</div>
+	  </div>
+
+	  <div class="footer-bottom">
+		<div class="footer-copy">© 2027 Rahul Kumar Puri — All rights reserved.</div>
+		<div class="footer-made">Made by Rahul Kumar Puri ✦</div>
+	  </div>
+	</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 5 + 'px';
+    cursor.style.top = my - 5 + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx - 18) * 0.15;
+    ry += (my - ry - 18) * 0.15;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .faq-q, .book-card, .interest-card, .contact-btn').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2)';
+      ring.style.transform = 'scale(1.5)';
+      ring.style.borderColor = 'rgba(201,168,76,0.8)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      ring.style.transform = 'scale(1)';
+      ring.style.borderColor = 'rgba(201,168,76,0.5)';
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // Scroll fade in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(btn) {
+    const originalText = btn.textContent;
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '✓ Message Sent!';
+      btn.style.background = '#4caf50';
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 3000);
+    }, 1500);
+  }
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.background = 'rgba(7,7,16,0.97)';
+    } else {
+      nav.style.background = 'linear-gradient(180deg, rgba(10,10,15,0.95) 0%, transparent 100%)';
+    }
+  });
+
+
+	const birthDate = new Date("2007-07-25T00:00:00");
+
+function updateCountdown() {
+  const now = new Date();
+  let nextBirthday = new Date(now.getFullYear(), 6, 25); // July = 6 index
+
+  if (now > nextBirthday) {
+    nextBirthday = new Date(now.getFullYear() + 1, 6, 25);
+  }
+
+  const diff = nextBirthday - now;
+
+  const months = Math.floor(diff / (1000 * 60 * 60 * 24 * 30));
+  const days = Math.floor((diff / (1000 * 60 * 60 * 24)) % 30);
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("countdown").innerHTML = `
+    ${months} Months <br>
+    ${days} Days <br>
+    ${hours} Hours <br>
+    ${minutes} Minutes <br>
+    ${seconds} Seconds
+  `;
+}
+
+function updateAge() {
+  const now = new Date();
+
+  let years = now.getFullYear() - birthDate.getFullYear();
+  let months = now.getMonth() - birthDate.getMonth();
+  let days = now.getDate() - birthDate.getDate();
+
+  if (days < 0) {
+    months--;
+    const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+    days += prevMonth.getDate();
+  }
+
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  document.getElementById("age").innerHTML = `
+    ${years} Years ${months} Months ${days} Days
+  `;
+}
+
+// Run continuously
+setInterval(() => {
+  updateCountdown();
+  updateAge();
+}, 1000);
+
+// Initial call
+updateCountdown();
+updateAge();
+
+</script>
+  </body>
+</html>
